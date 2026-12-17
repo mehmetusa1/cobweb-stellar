@@ -1,5 +1,10 @@
 # Cobweb × Stellar — atılabilir prototip (spike)
 
+**Canlı demo:** https://mehmetusa1.github.io/cobweb-stellar/web/ (çiftçi planlama, Stellar testnet)
+**Simülatör:** https://mehmetusa1.github.io/cobweb-stellar/sim/
+
+İncelemek için cüzdan gerekmez; doluluk tablosu doğrudan testnet kontratından okunur. Niyet kaydetmek için Freighter (Test Net) gerekir.
+
 Örümcek Ağı Teoremi'ni (üreticiler geçen yılın fiyatına bakarak ekim yapar, fiyat salınır) Stellar/Soroban ile
 yumuşatma fikri. **Bu bir deneme prototipidir; üretime hazır değildir.** Sadece yerel/testnet.
 
