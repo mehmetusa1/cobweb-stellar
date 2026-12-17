@@ -49622,7 +49622,11 @@ ${JSON.stringify(sentTransaction)}`
   var readAccount;
   var wallet = null;
   var market = {};
-  var selected = CROPS[0].id;
+  var selected = "domates";
+  var plannedArea = () => {
+    const v = parseInt($("area").value, 10);
+    return v > 0 ? v : 0;
+  };
   var sym = (s) => nativeToScVal(s, { type: "symbol" });
   var i128 = (n) => nativeToScVal(BigInt(n), { type: "i128" });
   var xlm = (stroops) => (Number(stroops) / 1e7).toLocaleString("tr-TR", { maximumFractionDigits: 2 });
@@ -49671,7 +49675,6 @@ ${JSON.stringify(sentTransaction)}`
       return [c.id, { demand: Number(demand), supply: Number(supply), unit: Number(unit) }];
     }));
     market = Object.fromEntries(rows);
-    renderMarket();
     renderQuote();
   }
   var COLORS = { patates: "#86684a", sogan: "#94507f", domates: "#c4452d", nohut: "#d9bd62", mercimek: "#6f8a3c" };
@@ -49682,7 +49685,9 @@ ${JSON.stringify(sentTransaction)}`
     for (const c of CROPS) {
       const m = market[c.id];
       if (!m) continue;
-      const ratio = m.demand ? m.supply / m.demand : 0;
+      const ratioNow = m.demand ? m.supply / m.demand : 0;
+      const add = c.id === selected ? plannedArea() : 0;
+      const ratio = m.demand ? (m.supply + add) / m.demand : 0;
       const st = status(ratio);
       const b = document.createElement("button");
       b.type = "button";
@@ -49691,7 +49696,8 @@ ${JSON.stringify(sentTransaction)}`
       b.style.setProperty("--crop", COLORS[c.id]);
       b.setAttribute("aria-pressed", String(c.id === selected));
       b.setAttribute("aria-label", c.name + ": doluluk y\xFCzde " + Math.round(ratio * 100) + ", " + st.text);
-      const fillH = Math.min(ratio / capR, 1) * 100, dH = 100 / capR;
+      const fillH = Math.min(ratioNow / capR, 1) * 100, dH = 100 / capR;
+      const planH = Math.min(ratio / capR, 1) * 100;
       const mk = (cls) => {
         const s = document.createElement("span");
         s.className = cls;
@@ -49699,6 +49705,11 @@ ${JSON.stringify(sentTransaction)}`
         return s;
       };
       mk("fill").style.height = fillH + "%";
+      if (planH > fillH) {
+        const p = mk("plan");
+        p.style.bottom = fillH + "%";
+        p.style.height = planH - fillH + "%";
+      }
       const over = mk("over");
       over.style.bottom = dH + "%";
       over.style.height = Math.max(0, fillH - dH) + "%";
@@ -49711,21 +49722,26 @@ ${JSON.stringify(sentTransaction)}`
       tag.append(nm, pc);
       b.addEventListener("click", () => {
         selected = c.id;
-        renderMarket();
         renderQuote();
       });
       map.appendChild(b);
     }
   }
+  var quoteSeq = 0;
   async function renderQuote() {
+    const seq = ++quoteSeq;
     const m = market[selected];
     if (!m) return;
     const crop = CROPS.find((c) => c.id === selected);
-    const ratioNow = m.demand ? m.supply / m.demand : 0, stNow = status(ratioNow);
+    const add = plannedArea();
+    const ratioNow = m.demand ? m.supply / m.demand : 0;
+    const ratioAfter = m.demand ? (m.supply + add) / m.demand : 0, st = status(ratioAfter);
+    const pct = (r) => "%" + Math.round(r * 100);
     $("selName").textContent = crop.name;
-    $("selStatus").textContent = stNow.icon + " " + stNow.text + ", doluluk %" + Math.round(ratioNow * 100);
-    $("selStatus").className = "selstatus " + stNow.cls;
-    $("selMeta").textContent = m.supply + " d\xF6n\xFCm kay\u0131tl\u0131, talep " + m.demand + " d\xF6n\xFCm. Depozito \xE7arpan\u0131 " + multiplier(ratioNow).toFixed(2).replace(".", ",") + "\xD7, 1 d\xF6n\xFCm " + xlm(m.unit) + " XLM.";
+    $("selStatus").textContent = st.icon + " " + st.text + ", doluluk " + (add ? pct(ratioNow) + " \u2192 " + pct(ratioAfter) : pct(ratioNow));
+    $("selStatus").className = "selstatus " + st.cls;
+    $("selMeta").textContent = m.supply + " d\xF6n\xFCm kay\u0131tl\u0131" + (add ? ", seninle " + (m.supply + add) : "") + ", talep " + m.demand + " d\xF6n\xFCm. Depozito \xE7arpan\u0131 " + multiplier(ratioAfter).toFixed(2).replace(".", ",") + "\xD7.";
+    renderMarket();
     const area = parseInt($("area").value, 10);
     const room = Math.floor(m.demand * CAP_BPS / 1e4) - m.supply;
     $("room").textContent = "Kapasitede " + Math.max(0, room) + " d\xF6n\xFCm yer var." + (area > room ? " Bu miktar s\u0131n\u0131r\u0131 a\u015F\u0131yor, kontrat reddeder." : "");
@@ -49735,10 +49751,11 @@ ${JSON.stringify(sentTransaction)}`
     }
     try {
       const q = await read("quote_deposit", sym(selected), sym(REGION), i128(area));
+      if (seq !== quoteSeq) return;
       $("quote").textContent = xlm(q) + " XLM depozito yat\u0131r\u0131rs\u0131n";
       $("go").disabled = !wallet;
     } catch (e) {
-      $("quote").textContent = explain(e);
+      if (seq === quoteSeq) $("quote").textContent = explain(e);
     }
   }
   async function refreshMine() {

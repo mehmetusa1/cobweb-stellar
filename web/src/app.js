@@ -27,7 +27,8 @@ const server = new rpc.Server(RPC_URL);
 let contract, readAccount;
 let wallet = null; // kullanicinin public adresi
 let market = {};   // crop -> { demand, supply, unitDeposit }
-let selected = CROPS[0].id;
+let selected = 'domates';
+const plannedArea = () => { const v = parseInt($('area').value, 10); return v > 0 ? v : 0; };
 
 const sym = (s) => nativeToScVal(s, { type: 'symbol' });
 const i128 = (n) => nativeToScVal(BigInt(n), { type: 'i128' });
@@ -84,7 +85,6 @@ async function refreshMarket() {
     return [c.id, { demand: Number(demand), supply: Number(supply), unit: Number(unit) }];
   }));
   market = Object.fromEntries(rows);
-  renderMarket();
   renderQuote();
 }
 
@@ -95,7 +95,9 @@ function renderMarket() {
   const capR = CAP_BPS / 10000;
   for (const c of CROPS) {
     const m = market[c.id]; if (!m) continue;
-    const ratio = m.demand ? m.supply / m.demand : 0;
+    const ratioNow = m.demand ? m.supply / m.demand : 0;
+    const add = c.id === selected ? plannedArea() : 0;
+    const ratio = m.demand ? (m.supply + add) / m.demand : 0;
     const st = status(ratio);
     const b = document.createElement('button');
     b.type = 'button';
@@ -104,29 +106,38 @@ function renderMarket() {
     b.style.setProperty('--crop', COLORS[c.id]);
     b.setAttribute('aria-pressed', String(c.id === selected));
     b.setAttribute('aria-label', c.name + ': doluluk yüzde ' + Math.round(ratio * 100) + ', ' + st.text);
-    const fillH = Math.min(ratio / capR, 1) * 100, dH = 100 / capR;
+    const fillH = Math.min(ratioNow / capR, 1) * 100, dH = 100 / capR;
+    const planH = Math.min(ratio / capR, 1) * 100;
     const mk = (cls) => { const s = document.createElement('span'); s.className = cls; b.appendChild(s); return s; };
     mk('fill').style.height = fillH + '%';
+    if (planH > fillH) { const p = mk('plan'); p.style.bottom = fillH + '%'; p.style.height = (planH - fillH) + '%'; }
     const over = mk('over'); over.style.bottom = dH + '%'; over.style.height = Math.max(0, fillH - dH) + '%';
     mk('dline').style.bottom = dH + '%';
     const tag = mk('tag');
     const nm = document.createElement('b'); nm.textContent = c.name;
     const pc = document.createElement('span'); pc.textContent = st.icon + ' %' + Math.round(ratio * 100);
     tag.append(nm, pc);
-    b.addEventListener('click', () => { selected = c.id; renderMarket(); renderQuote(); });
+    b.addEventListener('click', () => { selected = c.id; renderQuote(); });
     map.appendChild(b);
   }
 }
 
+let quoteSeq = 0;
 async function renderQuote() {
+  const seq = ++quoteSeq;
   const m = market[selected]; if (!m) return;
   const crop = CROPS.find((c) => c.id === selected);
-  const ratioNow = m.demand ? m.supply / m.demand : 0, stNow = status(ratioNow);
+  const add = plannedArea();
+  const ratioNow = m.demand ? m.supply / m.demand : 0;
+  const ratioAfter = m.demand ? (m.supply + add) / m.demand : 0, st = status(ratioAfter);
+  const pct = (r) => '%' + Math.round(r * 100);
   $('selName').textContent = crop.name;
-  $('selStatus').textContent = stNow.icon + ' ' + stNow.text + ', doluluk %' + Math.round(ratioNow * 100);
-  $('selStatus').className = 'selstatus ' + stNow.cls;
-  $('selMeta').textContent = m.supply + ' dönüm kayıtlı, talep ' + m.demand + ' dönüm. Depozito çarpanı ' +
-    multiplier(ratioNow).toFixed(2).replace('.', ',') + '×, 1 dönüm ' + xlm(m.unit) + ' XLM.';
+  $('selStatus').textContent = st.icon + ' ' + st.text + ', doluluk ' +
+    (add ? pct(ratioNow) + ' → ' + pct(ratioAfter) : pct(ratioNow));
+  $('selStatus').className = 'selstatus ' + st.cls;
+  $('selMeta').textContent = m.supply + ' dönüm kayıtlı' + (add ? ', seninle ' + (m.supply + add) : '') +
+    ', talep ' + m.demand + ' dönüm. Depozito çarpanı ' + multiplier(ratioAfter).toFixed(2).replace('.', ',') + '×.';
+  renderMarket();
   const area = parseInt($('area').value, 10);
   const room = Math.floor(m.demand * CAP_BPS / 10000) - m.supply;
   $('room').textContent = 'Kapasitede ' + Math.max(0, room) + ' dönüm yer var.' +
@@ -134,9 +145,10 @@ async function renderQuote() {
   if (!(area > 0)) { $('quote').textContent = '—'; return; }
   try {
     const q = await read('quote_deposit', sym(selected), sym(REGION), i128(area));
+    if (seq !== quoteSeq) return;
     $('quote').textContent = xlm(q) + ' XLM depozito yatırırsın';
     $('go').disabled = !wallet;
-  } catch (e) { $('quote').textContent = explain(e); }
+  } catch (e) { if (seq === quoteSeq) $('quote').textContent = explain(e); }
 }
 
 async function refreshMine() {
