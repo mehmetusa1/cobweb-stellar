@@ -1,0 +1,17 @@
+[package]
+name = "cobweb"
+description = "Cobweb x Stellar: ekim niyeti, kapasite siniri ve depozito (THROWAWAY SPIKE, testnet/yerel)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = "=30.0.0"
+
+[dev-dependencies]
+soroban-sdk = { version = "=30.0.0", features = ["testutils"] }

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bu sezon herkes ne ekiyor? · Cobweb × Stellar (testnet)</title>
+<style>
+  :root {
+    color-scheme: light;
+    --paper:#ebeee9; --ink:#17222a; --ink2:#4d5b63; --soil:#cfc7b4; --rule:#aeb6ad; --signal:#1d5fd1;
+    --bad:#a8341f; --ok:#2f6b27; --low:#7a5a00;
+    --display:Bahnschrift,"Arial Narrow","Segoe UI",sans-serif;
+    --text:Cambria,"Palatino Linotype",Georgia,serif;
+  }
+  * { box-sizing:border-box; }
+  html { background:var(--paper); }
+  body { margin:0; color:var(--ink); font:18px/1.6 var(--text); }
+  a { color:var(--signal); }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 clamp(18px,4vw,44px) 60px; }
+  .disp { font-family:var(--display); font-variation-settings:"wght" 700,"wdth" 75; letter-spacing:.005em; }
+
+  header.bar { display:flex; justify-content:space-between; align-items:baseline; gap:20px; padding:20px 0 0; font-size:15px; color:var(--ink2); }
+  header.bar .brand { font-family:var(--display); font-variation-settings:"wght" 700,"wdth" 75; font-size:20px; color:var(--ink); }
+  
+  .stage { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:clamp(28px,5vw,64px); align-items:start; padding-top:30px; }
+  @media (max-width:900px) { .stage { grid-template-columns:1fr; } .side { order:-1; } }
+
+  /* Sağ sütun: her şey sağa yaslı */
+  .side { text-align:right; }
+  h1 { margin:0 0 14px; font-family:var(--display); font-variation-settings:"wght" 700,"wdth" 75; font-weight:700;
+    font-size:clamp(52px,7.4vw,100px); line-height:.9; letter-spacing:-.005em; }
+  .lead { margin:0 0 20px auto; max-width:27em; color:var(--ink2); }
+  .wallet { display:flex; justify-content:flex-end; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:30px; font-size:15px; color:var(--ink2); }
+  .wallet b { color:var(--ink); font-weight:700; }
+
+  .btn { font-family:var(--display); font-variation-settings:"wght" 600,"wdth" 85; font-size:18px; padding:11px 22px; border:2px solid var(--ink);
+    border-radius:2px; background:var(--ink); color:var(--paper); cursor:pointer; }
+  .btn:hover:not(:disabled) { background:#2a3a45; }
+  .btn.ghost { background:transparent; color:var(--ink); }
+  .btn.ghost:hover:not(:disabled) { background:rgba(23,34,42,.08); }
+  .btn:disabled { background:transparent; color:#6f7a74; border:2px dashed var(--rule); cursor:not-allowed; }
+  a:focus-visible, .navbtn:focus-visible, .btn:focus-visible, input:focus-visible, .parcel:focus-visible { outline:3px solid var(--signal); outline-offset:3px; }
+
+  .selname { margin:0; font-family:var(--display); font-variation-settings:"wght" 700,"wdth" 75; font-size:clamp(40px,4.6vw,60px); line-height:1; }
+  .selstatus { margin:6px 0 0; font-size:19px; font-weight:700; }
+  .selstatus.bad { color:var(--bad); } .selstatus.ok { color:var(--ok); } .selstatus.low { color:var(--low); }
+  .selmeta { margin:4px 0 22px; color:var(--ink2); font-size:16px; }
+
+  .field { border-top:2px solid var(--ink); padding-top:18px; }
+  .field label { display:block; font-size:16px; color:var(--ink2); }
+  .field input[type=number] { display:block; margin:6px 0 0 auto; width:170px; font-family:var(--display); font-variation-settings:"wght" 600,"wdth" 85;
+    font-size:34px; text-align:right; padding:4px 10px; border:2px solid var(--ink); border-radius:2px; background:#f6f8f4; color:var(--ink); }
+  #quote { margin:12px 0 0; font-family:var(--display); font-variation-settings:"wght" 600,"wdth" 85; font-size:26px; }
+  #room { margin:2px 0 16px; font-size:15px; color:var(--ink2); }
+  .msg { margin:14px 0 0; min-height:24px; font-size:16px; }
+  .msg.ok { color:var(--ok); } .msg.err { color:var(--bad); font-weight:700; }
+
+  .ledger { margin-top:34px; border-top:2px solid var(--ink); padding-top:14px; }
+  .ledger h2 { margin:0 0 6px; font-family:var(--display); font-variation-settings:"wght" 700,"wdth" 75; font-size:30px; line-height:1.1; }
+  .mine { padding:7px 0; border-bottom:1px solid var(--rule); font-size:16px; }
+  .mine:last-child { border-bottom:0; }
+  .muted { color:var(--ink2); font-size:15px; }
+
+  /* Tarla haritası */
+  .mapwrap figcaption { text-align:right; margin-top:12px; font-size:14.5px; color:var(--ink2); }
+  .map { display:grid; gap:7px; aspect-ratio:1/1; position:sticky; top:16px; padding:7px; border:2px solid var(--ink); background:
+      linear-gradient(rgba(23,34,42,.06) 1px, transparent 1px) 0 0/40px 40px,
+      linear-gradient(90deg, rgba(23,34,42,.06) 1px, transparent 1px) 0 0/40px 40px, #dfe3dc;
+    grid-template-columns:1.25fr 1fr 1fr; grid-template-rows:1fr 1fr 0.9fr;
+    grid-template-areas:"patates patates sogan" "nohut domates sogan" "nohut mercimek mercimek"; }
+  .parcel { position:relative; overflow:hidden; padding:0; border:2px solid var(--ink); border-radius:0; cursor:pointer; text-align:right;
+    background:
+      repeating-linear-gradient(90deg, rgba(23,34,42,.07) 0 2px, transparent 2px 13px), var(--soil); font:inherit; color:var(--ink); }
+  .parcel .fill { position:absolute; left:0; right:0; bottom:0; background:
+      repeating-linear-gradient(90deg, rgba(0,0,0,.2) 0 2px, transparent 2px 13px), var(--crop); transition:height .6s ease; }
+  .parcel .over { position:absolute; left:0; right:0; background:repeating-linear-gradient(135deg, rgba(255,255,255,.55) 0 3px, transparent 3px 9px); }
+  .parcel .dline { position:absolute; left:0; right:0; border-top:2px dashed var(--ink); }
+  .parcel .tag { position:absolute; top:8px; right:8px; background:var(--paper); border:2px solid var(--ink); padding:3px 10px 4px; line-height:1.1; }
+  .parcel .tag b { display:block; font-family:var(--display); font-variation-settings:"wght" 700,"wdth" 75; font-size:clamp(20px,2.4vw,30px); }
+  .parcel .tag span { font-family:var(--display); font-variation-settings:"wght" 500,"wdth" 85; font-size:15px; }
+  .parcel.sel { outline:4px solid var(--ink); outline-offset:3px; z-index:1; }
+  .parcel:hover:not(.sel) { filter:brightness(1.06); }
+  @media (prefers-reduced-motion:reduce) { .parcel .fill { transition:none; } }
+
+
+  .navbtn { display:inline-block; font-family:var(--display); font-variation-settings:"wght" 600,"wdth" 85; font-size:17px; line-height:1;
+    padding:9px 18px; margin:0 0 0 22px; border:2px solid var(--ink); border-radius:2px; background:var(--ink); color:var(--paper); text-decoration:none; }
+  .navbtn:hover { background:#2a3a45; }
+  header.bar nav { display:flex; align-items:center; }
+  footer { margin-top:44px; text-align:right; font-size:14px; color:var(--ink2); }
+  footer a { word-break:break-all; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="bar">
+    <span>Prototip. Stellar testnet, değersiz test XLM'i, örnek veri.</span>
+    <nav><span class="brand">Cobweb × Stellar</span><a class="navbtn" href="../sim/index.html">Simülatör</a></nav>
+  </header>
+
+  <div class="stage">
+    <figure class="mapwrap" style="margin:0">
+      <div class="map" id="map" role="group" aria-label="Konya parselleri: ürün başına kayıtlı niyet"></div>
+      <figcaption>Renkli alan kayıtlı niyet. Kesikli çizgi talebin tamamı (%100), çizgili alan talebin üstü. Üst kenar talebin %120'si, yani kapasite sınırı.</figcaption>
+    </figure>
+
+    <div class="side">
+      <h1>Bu sezon herkes ne ekiyor?</h1>
+      <p class="lead">Konya, 2027 ekim sezonu için kayıtlı niyetler. Bir parsele tıkla, doluluğunu ve depozitosunu gör, sonra kendi niyetini yaz.</p>
+      <div class="wallet">
+        <span>Cüzdan: <b id="wallet">bağlı değil</b></span>
+        <span id="balance"></span>
+        <button id="connect" class="btn ghost">Freighter ile bağlan</button>
+      </div>
+
+      <section aria-live="polite">
+        <h2 class="selname" id="selName">Patates</h2>
+        <p class="selstatus" id="selStatus"></p>
+        <p class="selmeta" id="selMeta"></p>
+      </section>
+
+      <div class="field">
+        <label for="area">Kaç dönüm ekeceksin?</label>
+        <input id="area" type="number" min="1" step="1" value="50">
+        <p id="quote">—</p>
+        <p id="room"></p>
+        <button id="go" class="btn" disabled>Niyeti kaydet</button>
+        <p class="msg" id="msg"></p>
+      </div>
+
+      <section class="ledger">
+        <h2>Kayıtlarım</h2>
+        <div id="mine" class="muted">Cüzdan bağlı değil.</div>
+      </section>
+    </div>
+  </div>
+
+  <footer>Kontrat: <a id="cid" target="_blank" rel="noopener"></a><br>Talep ve hasat onayı şimdilik admin girdisi. Zincirdeki işlem argümanları herkese açık, bireysel gizlilik yok.</footer>
+</div>
+<script src="dist/app.js"></script>
+</body>
+</html>
