@@ -49901,6 +49901,56 @@ ${JSON.stringify(sentTransaction)}`
       lvlHigh: "high"
     }
   };
+  Object.assign(STR.tr, {
+    demoRow: "Demo ara\xE7lar\u0131 (sim\xFCle, ger\xE7ek servis yok):",
+    passkeyBtn: "Passkey ile giri\u015F (demo)",
+    sepBtn: "TL \u2194 XLM (SEP-24 demo)",
+    passkeyOk: (id) => `Demo passkey olu\u015Fturuldu (kimlik ${id}\u2026). Yaln\u0131zca bu taray\u0131c\u0131da durur, bir Stellar hesab\u0131na ba\u011Fl\u0131 de\u011Fildir; i\u015Flemler yine Freighter ile imzalan\u0131r.`,
+    passkeyNo: "Bu taray\u0131c\u0131 veya ba\u011Flam passkey olu\u015Fturmay\u0131 desteklemiyor (https veya localhost gerekir). Demo olarak atland\u0131.",
+    passkeyCancel: "Passkey olu\u015Fturma iptal edildi.",
+    sepTitle: "TL \u2194 XLM (SEP-24 demo)",
+    sepNote: "Bu bir demodur: ger\xE7ek bir anchor'a ba\u011Fl\u0131 de\u011Fildir, para hareketi olmaz, banka veya kimlik bilgisi istemez. Ger\xE7ekte SEP-24 ile TL giri\u015F/\xE7\u0131k\u0131\u015F\u0131 bir anchor \xFCzerinden yap\u0131l\u0131r.",
+    sepDir: "Y\xF6n",
+    sepIn: "TL \u2192 XLM (giri\u015F)",
+    sepOut: "XLM \u2192 TL (\xE7\u0131k\u0131\u015F)",
+    sepAmt: "Tutar",
+    sepRate: (r) => `Demo kuru: 1 XLM = ${r} TL`,
+    sepGo: "Ba\u015Flat (demo)",
+    sepClose: "Kapat",
+    sepSteps: ["Kimlik do\u011Frulama (demo)", "Havale bekleniyor (demo)", "XLM g\xF6nderildi (demo)"],
+    sepDoneIn: (x) => `Demo sonucu: ${x} XLM g\xF6nderilmi\u015F say\u0131l\u0131r. Ger\xE7ek bir i\u015Flem yap\u0131lmad\u0131.`,
+    sepDoneOut: (x) => `Demo sonucu: ${x} TL g\xF6nderilmi\u015F say\u0131l\u0131r. Ger\xE7ek bir i\u015Flem yap\u0131lmad\u0131.`,
+    ndviH: "Uydu (NDVI) do\u011Frulamas\u0131, sim\xFCle",
+    ndviOk: (w) => `Ekim do\u011Fruland\u0131 (sim\xFCle): ${w}. haftada e\u015Fik a\u015F\u0131ld\u0131.`,
+    ndviWait: "E\u015Fik hen\xFCz a\u015F\u0131lmad\u0131.",
+    ndviAria: "Sim\xFCle NDVI serisi",
+    halH: "Hal fiyat\u0131 (\xF6rnek veri, T\xDC\u0130K/hal ba\u011Fl\u0131 de\u011Fil)"
+  });
+  Object.assign(STR.en, {
+    demoRow: "Demo tools (simulated, no real service):",
+    passkeyBtn: "Sign in with passkey (demo)",
+    sepBtn: "TRY \u2194 XLM (SEP-24 demo)",
+    passkeyOk: (id) => `Demo passkey created (id ${id}\u2026). It exists only in this browser and is not linked to a Stellar account; transactions are still signed with Freighter.`,
+    passkeyNo: "This browser or context does not support creating passkeys (https or localhost required). Skipped as a demo.",
+    passkeyCancel: "Passkey creation was cancelled.",
+    sepTitle: "TRY \u2194 XLM (SEP-24 demo)",
+    sepNote: "This is a demo: it is not connected to a real anchor, no money moves, and it asks for no bank or identity details. In production, SEP-24 TRY on/off-ramps go through an anchor.",
+    sepDir: "Direction",
+    sepIn: "TRY \u2192 XLM (on-ramp)",
+    sepOut: "XLM \u2192 TRY (off-ramp)",
+    sepAmt: "Amount",
+    sepRate: (r) => `Demo rate: 1 XLM = ${r} TRY`,
+    sepGo: "Start (demo)",
+    sepClose: "Close",
+    sepSteps: ["Identity check (demo)", "Waiting for transfer (demo)", "XLM sent (demo)"],
+    sepDoneIn: (x) => `Demo result: ${x} XLM counts as sent. No real transaction was made.`,
+    sepDoneOut: (x) => `Demo result: ${x} TRY counts as sent. No real transaction was made.`,
+    ndviH: "Satellite (NDVI) verification, simulated",
+    ndviOk: (w) => `Planting verified (simulated): threshold crossed in week ${w}.`,
+    ndviWait: "Threshold not crossed yet.",
+    ndviAria: "Simulated NDVI series",
+    halH: "Market price (sample data, not connected to T\xDC\u0130K / wholesale markets)"
+  });
   var lang = (() => {
     const s = localStorage.getItem("cobweb:lang");
     if (s === "tr" || s === "en") return s;
@@ -50001,6 +50051,108 @@ ${JSON.stringify(sentTransaction)}`
     const hz = { frost: w.tmin.some((x) => x <= 0), heat: w.tmax.some((x) => x >= 35), dry: rain < 5, wet: rain > 40 };
     const score = Object.keys(hz).reduce((s, k) => s + (hz[k] ? SENS[crop][k] : 0), 0);
     return { hz, level: score >= 4 ? "lvlHigh" : score >= 2 ? "lvlMid" : "lvlLow" };
+  }
+  var SVGNS = "http://www.w3.org/2000/svg";
+  function spark(values, { min, max, threshold, mark, label }) {
+    const W = 170, H = 46, p = 4;
+    const x = (i) => p + i * (W - 2 * p) / (values.length - 1), y = (v) => H - p - (v - min) / (max - min) * (H - 2 * p);
+    const s = document.createElementNS(SVGNS, "svg");
+    s.setAttribute("viewBox", "0 0 " + W + " " + H);
+    s.setAttribute("class", "spark");
+    s.setAttribute("role", "img");
+    s.setAttribute("aria-label", label);
+    const add = (tag, attrs) => {
+      const e = document.createElementNS(SVGNS, tag);
+      for (const k in attrs) e.setAttribute(k, attrs[k]);
+      s.appendChild(e);
+      return e;
+    };
+    if (threshold !== void 0) add("line", { x1: p, x2: W - p, y1: y(threshold), y2: y(threshold), stroke: "#6f7a74", "stroke-dasharray": "4 3", "stroke-width": 1 });
+    add("polyline", { points: values.map((v, i) => x(i) + "," + y(v)).join(" "), fill: "none", stroke: "#17222a", "stroke-width": 2, "stroke-linejoin": "round" });
+    values.forEach((v, i) => add("circle", { cx: x(i), cy: y(v), r: i === mark ? 4.5 : 2.2, fill: i === mark ? "#2f6b27" : "#17222a" }));
+    return s;
+  }
+  function ndviSeries(commit) {
+    const b = [...commit];
+    const pts = [];
+    let v = 0.18;
+    for (let i = 0; i < 8; i++) {
+      v += 0.05 + b[i] % 10 / 200;
+      pts.push(Math.min(0.85, +v.toFixed(2)));
+    }
+    return pts;
+  }
+  function halSeries(id) {
+    const base = AGRO[id].price, seed = id.length;
+    return Array.from({ length: 8 }, (_, i) => +(base * (1 + 0.12 * Math.sin(i * 0.9 + seed) + 0.015 * i)).toFixed(2));
+  }
+  function renderHal() {
+    const v = halSeries(selected);
+    $("halSpark").replaceChildren(
+      h("div", { class: "muted" }, t("halH") + ": " + v[v.length - 1].toLocaleString(locale()) + " TL/kg"),
+      spark(v, { min: Math.min(...v) * 0.97, max: Math.max(...v) * 1.03, label: t("halH") })
+    );
+  }
+  var SEP_RATE = 12.5;
+  function openSep() {
+    const dlg = $("sepDlg"), body = $("sepBody");
+    body.replaceChildren();
+    const dir = h("select", { id: "sepDir" }, h("option", { value: "in" }, t("sepIn")), h("option", { value: "out" }, t("sepOut")));
+    const amt = h("input", { id: "sepAmt", type: "number", min: "1", step: "1", value: "500" });
+    const list = h("ol", { class: "sepsteps" }, ...t("sepSteps").map((s) => h("li", {}, s)));
+    const res = h("p", { class: "muted", id: "sepRes" });
+    const go = h("button", { type: "button", class: "btn small" }, t("sepGo"));
+    go.addEventListener("click", () => {
+      const n = parseFloat(amt.value);
+      if (!(n > 0)) return;
+      go.disabled = true;
+      [...list.children].forEach((li) => li.removeAttribute("class"));
+      const out = dir.value === "out";
+      const done = (n_) => {
+        list.children[n_].className = "done";
+      };
+      done(0);
+      setTimeout(() => done(1), 1200);
+      setTimeout(() => {
+        done(2);
+        res.textContent = out ? t("sepDoneOut", (n * SEP_RATE).toLocaleString(locale(), { maximumFractionDigits: 2 })) : t("sepDoneIn", (n / SEP_RATE).toLocaleString(locale(), { maximumFractionDigits: 2 }));
+        go.disabled = false;
+      }, 2600);
+    });
+    const close = h("button", { type: "button", class: "btn ghost small" }, t("sepClose"));
+    close.addEventListener("click", () => dlg.close());
+    body.append(
+      h("h2", {}, t("sepTitle")),
+      h("p", { class: "muted" }, t("sepNote")),
+      h("label", { for: "sepDir" }, t("sepDir")),
+      dir,
+      h("label", { for: "sepAmt" }, t("sepAmt") + " (TRY / XLM)"),
+      amt,
+      h("p", { class: "muted" }, t("sepRate", SEP_RATE.toLocaleString(locale()))),
+      list,
+      res,
+      h("div", { class: "row" }, go, close)
+    );
+    dlg.showModal();
+  }
+  async function passkeyDemo() {
+    const m = $("demoMsg");
+    m.className = "msg";
+    try {
+      if (!window.PublicKeyCredential || !navigator.credentials) throw Object.assign(new Error("x"), { name: "NotSupportedError" });
+      const cred = await navigator.credentials.create({ publicKey: {
+        challenge: crypto.getRandomValues(new Uint8Array(32)),
+        rp: { name: "Cobweb \xD7 Stellar (demo)" },
+        user: { id: crypto.getRandomValues(new Uint8Array(16)), name: "demo-farmer", displayName: "Demo farmer" },
+        pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
+        authenticatorSelection: { userVerification: "preferred" },
+        timeout: 6e4
+      } });
+      m.textContent = t("passkeyOk", toHex(new Uint8Array(cred.rawId)).slice(0, 8));
+      m.className = "msg ok";
+    } catch (e) {
+      m.textContent = e && e.name === "NotAllowedError" ? t("passkeyCancel") : t("passkeyNo");
+    }
   }
   async function refreshMarket() {
     const reg = region;
@@ -50116,6 +50268,7 @@ ${JSON.stringify(sentTransaction)}`
     const tl = Math.round(f.profit / 1e3) * 1e3;
     $("forecast").textContent = t("forecast", Math.round(f.idx), (tl < 0 ? "\u2212" : "") + Math.abs(tl).toLocaleString(locale()), t(st.cls === "bad" ? "riskHigh" : "riskLow"));
     renderWeather();
+    renderHal();
     renderMarket();
     const area = parseInt($("area").value, 10);
     const room = Math.floor(m.demand * CAP_BPS / 1e4) - m.supply;
@@ -50234,6 +50387,12 @@ ${JSON.stringify(sentTransaction)}`
         h("div", { class: "muted" }, t("mineMeta", xlm(it.deposit), xlm(it.deposit - it.premium), xlm(it.premium), it.settled, Number(it.contracted) ? it.contracted : 0)),
         h("div", { class: "muted" }, t("mineCommit", [...it.commit].slice(0, 4).map((x) => x.toString(16).padStart(2, "0")).join("")))
       );
+      const nd = ndviSeries(it.commit), cross = nd.findIndex((v) => v >= 0.4);
+      el.append(
+        h("div", { class: "muted" }, t("ndviH")),
+        spark(nd, { min: 0, max: 1, threshold: 0.4, mark: cross, label: t("ndviAria") }),
+        h("div", { class: "muted" }, cross >= 0 ? t("ndviOk", cross + 1) : t("ndviWait"))
+      );
       const rev = localStorage.getItem(revealKey(id));
       if (!it.settled) {
         if (rev) el.append(copyBtn(`node scripts/oracle.mjs harvest ${wallet} ${id} ${rev}${regionFlag(region)}`, t("copyCmd") + t("cmdHarvest")));
@@ -50265,6 +50424,9 @@ ${JSON.stringify(sentTransaction)}`
     $("footer2").textContent = t("footer2", oracleShort || t("oracleUndef"));
     $("wallet").textContent = wallet ? short(wallet) : t("notConnected");
     $("connect").textContent = wallet ? t("connectedBtn") : t("connectBtn");
+    $("demoLbl").textContent = t("demoRow");
+    $("passkeyBtn").textContent = t("passkeyBtn");
+    $("sepBtn").textContent = t("sepBtn");
     $("bcrop").replaceChildren(...CROP_IDS.map((c) => h("option", { value: c }, cropName(c))));
     updateBuyerTotal();
     renderPool();
@@ -50438,6 +50600,8 @@ ${JSON.stringify(sentTransaction)}`
     $("langBtn").addEventListener("click", () => setLang(lang === "tr" ? "en" : "tr"));
     $("connect").addEventListener("click", connect);
     $("go").addEventListener("click", declare);
+    $("passkeyBtn").addEventListener("click", passkeyDemo);
+    $("sepBtn").addEventListener("click", openSep);
     $("area").addEventListener("input", renderQuote);
     $("buyer").addEventListener("submit", createOffer);
     for (const id of ["barea", "bprice"]) $(id).addEventListener("input", updateBuyerTotal);

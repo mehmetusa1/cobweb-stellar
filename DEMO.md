@@ -40,7 +40,8 @@ Seed data (Konya): potato 110%, onion 105%, tomato 70%, chickpea 40%, lentil 30%
    - Optionally run `attest_harvest` with a wrong parcel: the contract rejects it with `BadReveal` (the parcel commitment).
    - Pick **Potato**, enter 200 dönüm, register: before Freighter opens, the chain simulation returns **"Capacity reached"**. The contract, not the UI, enforces the limit.
    - Open "View the transaction on stellar.expert".
-4. **Honest limits (20 s):** The oracle is a script for now (production: NDVI / ÇKS / cooperative). Crop and area are public on-chain, only the parcel is hidden; this is not zero-knowledge. The weather panel and forecast model are simulated samples, not AI. Passkey and SEP-24 are on the roadmap.
+   - Optional extras (all labeled demo): the **Sign in with passkey** and **TRY ↔ XLM (SEP-24 demo)** buttons under the wallet row, the simulated NDVI chart in "My intentions", the weather panel. Say clearly that they are simulated.
+4. **Honest limits (20 s):** The oracle is a script for now (production: NDVI / ÇKS / cooperative). Crop and area are public on-chain, only the parcel is hidden; this is not zero-knowledge. The weather panel and forecast model are simulated samples, not AI. Passkey, SEP-24 and satellite data are demo mocks here; real ones are on the roadmap.
 
 ## Oracle commands
 

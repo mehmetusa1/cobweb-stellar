@@ -28,7 +28,7 @@ kırmaya çalışan bir fikir: ortak ekim niyeti kaydı, kalabalığa pahalı / 
 |-----|----|
 | `sim/index.html` | Cobweb simülatörü. Derleme yok; tarayıcıda aç. Sistemsiz ve sistemli piyasayı yan yana gösterir. |
 | `contracts/cobweb/` | Soroban kontratı (19 test): niyet, teminat, Denge havuzu, escrow, oracle rolü. |
-| `web/` | Testnet arayüzü (Freighter ile imza), TR/EN. Bölge seçici (Konya / Çukurova / Ege), parsel haritası, teklifler, sözleşme aşamaları, alıcı formu, tahmin modeli, simüle hava paneli. |
+| `web/` | Testnet arayüzü (Freighter ile imza), TR/EN. Bölge seçici (Konya / Çukurova / Ege), parsel haritası, teklifler, sözleşme aşamaları, alıcı formu, tahmin modeli, simüle hava paneli ve açıkça etiketli demo taklitler (passkey, SEP-24 TL giriş/çıkış, uydu NDVI, hal fiyatı). |
 | `scripts/seed.mjs` | Demo sıfırlama: yeni kontrat kurar, ayarlar, örnek veri ve alıcı teklifleri yazar. |
 | `scripts/oracle.mjs` | Oracle simülasyonu: ekim / teslim / hasat doğrulama, ceza, talep güncelleme. |
 | `scripts/e2e.mjs` | Zincirde uçtan uca kontrol (niyet → kabul → ekim → teslim → hasat → prim). |
@@ -68,7 +68,7 @@ node scripts/oracle.mjs status --region=ege   # bölge: konya (varsayılan) | cu
 - **Prim havuz bakiyesiyle sınırlıdır** ve ilk doğrulanan alır; havuz bitince prim 0 olur.
 - Ödeme birimi testnet XLM'idir. Üretimde stabil coin (USDC / TRYB) kullanılabilir; bu projede üçüncü taraf testnet stabil coini bağımlılığı bilerek yoktur.
 - **Tahmin modeli ve hava paneli** örnektir. Fiyat modeli örnek parametrelerle çalışan basit bir modeldir (`P = A − B·Q`); hava verisi **simüle edilmiştir** (gerçek değil, dış servis çağrılmaz) ve risk kural tabanlıdır (don, sıcak, kuru/aşırı yağış). İkisi de yapay zekâ değildir; gerçek TÜİK/hal/meteoroloji verisi bağlı değildir.
-- Passkey akıllı cüzdan ve SEP-24 (banka/TL) entegrasyonu **yok**; yol haritasındadır. Arayüz Freighter kullanır.
+- **Demo taklitler, gerçek servis yok:** passkey düğmesi yalnızca tarayıcıda bir WebAuthn kimliği oluşturur, hiçbir Stellar hesabına bağlı değildir (işlemler yine Freighter ile imzalanır); SEP-24 TL ↔ XLM penceresi uydurma kurlu bir animasyondur, anchor yok, banka/kimlik alanı yok, para hareketi yok; NDVI serisi parsel taahhüdü özetinden üretilir; hal fiyatı çizgisi örnek veridir. Hepsi arayüzde demo / simüle diye etiketlidir. Gerçek passkey akıllı cüzdan, gerçek SEP-24 anchor'ı, uydu NDVI ve hal fiyat akışı yol haritasındadır.
 - Freighter imza adımı otomatik test edilemedi; aynı kontrat çağrıları anahtar-imzalı betikle (`e2e.mjs`) ve SDK benzetimiyle test edildi.
 - `@stellar/freighter-api` bağımlılığında orta şiddette bir `semver` ReDoS uyarısı var (`npm audit`); demo için kabul edildi.
 - Testnet'e dağıtıldı (kontrat kimliği `contract-id.testnet.txt` ve `web/config.json`). Mainnet yok.

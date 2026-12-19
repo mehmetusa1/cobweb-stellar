@@ -28,7 +28,7 @@ A design for breaking the **Cobweb cycle** in agriculture before it starts. Farm
 |---|---|
 | `sim/index.html` | Cobweb simulator, no build step, TR/EN. Shows the market without and with the system side by side. |
 | `contracts/cobweb/` | Soroban contract (19 tests): intentions, deposits, Balance pool, escrow, oracle role. |
-| `web/` | Testnet web app (Freighter signing), TR/EN. Region switch (Konya / Çukurova / Ege), parcel map, offers, contract stages, buyer form, forecast model, simulated weather panel. |
+| `web/` | Testnet web app (Freighter signing), TR/EN. Region switch (Konya / Çukurova / Ege), parcel map, offers, contract stages, buyer form, forecast model, simulated weather panel, and clearly labeled demo mocks (passkey, SEP-24 TRY on/off-ramp, satellite NDVI, market price). |
 | `scripts/seed.mjs` | Demo reset: deploys a fresh contract, configures it, writes sample data for three regions and buyer offers. |
 | `scripts/oracle.mjs` | Oracle simulation: verify planting / delivery / harvest, slash, update demand. |
 | `scripts/e2e.mjs` | End-to-end check on chain (intention → accept → planting → delivery → harvest → bonus). |
@@ -68,7 +68,7 @@ node scripts/oracle.mjs status --region=ege   # region: konya (default) | cukuro
 - **The bonus is capped by the pool balance** and goes to whoever is verified first; when the pool is empty the bonus is 0.
 - The payment unit is testnet XLM. In production a stablecoin (USDC / TRYB) could be used; there is deliberately no dependency on a third-party testnet stablecoin.
 - **The forecast model and the weather panel are samples.** The price model is a simple linear model (`P = A − B·Q`) with example parameters. The weather data is **simulated** (not real, no external service is called) and the risk is rule-based (frost, heat, dry / excessive rain). **Neither is AI**, and no real TÜİK / market / meteorological data is connected.
-- Passkey smart wallets and SEP-24 (bank / TRY on-ramp) are **not implemented**; they are on the roadmap. The web app uses Freighter.
+- **Demo mocks, no real services:** the passkey button only creates a browser WebAuthn credential that is not linked to any Stellar account (transactions are still signed with Freighter); the SEP-24 TRY ↔ XLM dialog is a scripted animation with a made-up rate, no anchor, no bank or identity fields, no money movement; the NDVI series is generated from the parcel commitment hash; the market price sparkline is sample data. All are labeled demo / simulated in the UI. Real passkey smart wallets, a real SEP-24 anchor, satellite NDVI and wholesale-market price feeds are roadmap items.
 - The Freighter signing step could not be automated in tests; the same contract calls were tested with a key-signed script (`e2e.mjs`) and with SDK simulations.
 - `@stellar/freighter-api` carries a moderate `semver` ReDoS advisory (`npm audit`); accepted for the demo.
 - Deployed to testnet only (contract ID in `contract-id.testnet.txt` and `web/config.json`). No mainnet.

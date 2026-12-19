@@ -17,7 +17,7 @@ Her şey ücretsizdir: testnet XLM'i Friendbot'tan gelir, GitHub Pages ve yerel 
 ## Temiz başlangıç (her çekimden önce)
 
 ```
-node scripts/seed.mjs      # yeni kontrat + örnek veri + 2 alıcı teklifi (yaklaşık 2 dk)
+node scripts/seed.mjs      # yeni kontrat + örnek veri + 2 alıcı teklifi (üç bölge için yaklaşık 5 dk)
 node scripts/apply.mjs     # arayüzü yeni kontrata bağla
 ```
 Sonra arayüzü yenile. Aynı çiftçi hesabı aynı ürüne yalnızca bir kez niyet kaydedebilir; bu betik temiz bir kontrat verir. Canlı Pages sitesi için `web/config.json` değişikliğini `git push` etmen gerekir.
@@ -39,7 +39,7 @@ Tohum verisi (Konya): patates %110, soğan %105, domates %70, nohut %40, mercime
    - İstersen sahte parselle `attest_harvest`: kontrat `BadReveal` ile reddeder (parsel taahhüdü).
    - **Patates** seç, 200 dönüm yaz, kaydet: Freighter açılmadan önce zincir benzetimi **"Kapasite doldu"** hatasını verir. Sınırı arayüz değil kontrat uyguluyor.
    - "İşlemi stellar.expert'te gör" bağlantısını aç.
-4. **Dürüst sınırlar (20 sn):** Oracle şimdilik betik (gerçekte NDVI/ÇKS/kooperatif). Ürün/dönüm zincirde açık, yalnızca parsel gizli; sıfır bilgi değil. Passkey/SEP-24 yol haritasında.
+4. **Dürüst sınırlar (20 sn):** Oracle şimdilik betik (gerçekte NDVI/ÇKS/kooperatif). Ürün/dönüm zincirde açık, yalnızca parsel gizli; sıfır bilgi değil. Passkey, SEP-24, uydu verisi ve hava paneli burada simüle demodur; gerçekleri yol haritasında. İsteğe bağlı: cüzdan satırı altındaki demo düğmeleri ve "Kayıtlarım"daki NDVI grafiği.
 
 ## Oracle komutları
 
