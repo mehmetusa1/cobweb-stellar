@@ -117,15 +117,32 @@ fn harvest_refunds_base_part_and_keeps_crowding_premium_in_pool() {
     assert_eq!(it.deposit, 1_100 * BASE * 24 / 10);
     assert_eq!(it.premium, it.deposit - 1_100 * BASE);
 
+    // Bos urunu tek hamlede %110'a sisirdi: prim hakki 0, kalabalik payi havuzda kalir.
+    assert_eq!(it.bonus_bps, 0);
     let paid = c.client.attest_harvest(&f, &crop(), &region(), &reveal);
-    // bu ciftci dolulugun %0'inda kaydoldu -> prim hakki var, ama havuz = kendi payi
-    let base_part = 1_100 * BASE;
-    assert!(paid >= base_part);
-    assert_eq!(c.token.balance(&f), 5_000_000 - it.deposit + paid);
-    assert_eq!(c.client.pool(), it.premium - (paid - base_part));
+    assert_eq!(paid, 1_100 * BASE);
+    assert_eq!(c.token.balance(&f), 5_000_000 - it.premium);
+    assert_eq!(c.client.pool(), it.premium);
 
     let again = c.client.try_attest_harvest(&f, &crop(), &region(), &reveal);
     assert_eq!(again, Err(Ok(Error::AlreadySettled)));
+}
+
+#[test]
+fn bonus_right_is_zero_when_a_single_entry_pushes_fill_past_full() {
+    let c = setup();
+    // Ayni bos urun: kucuk giris prim hakki alir, tasiran giris almaz.
+    let small = funded(&c, 1_000_000);
+    declare(&c, &small, &crop(), 100, 1);
+    assert_eq!(
+        c.client.get_intent(&small, &crop(), &region()).unwrap().bonus_bps,
+        5_000
+    );
+    let big = funded(&c, 50_000_000);
+    declare(&c, &big, &crop(), 1_100, 2); // 100 + 1100 = %120 (kapasite sinirinda)
+    let it = c.client.get_intent(&big, &crop(), &region()).unwrap();
+    assert!(it.premium > 0);
+    assert_eq!(it.bonus_bps, 0);
 }
 
 #[test]
@@ -141,7 +158,7 @@ fn wrong_reveal_is_refused() {
 #[test]
 fn balance_bonus_goes_to_gap_fillers_and_never_exceeds_pool() {
     let c = setup();
-    // A: patatesi %110'a doldurur -> buyuk kalabalik payi
+    // A: patatesi %110'a doldurur -> buyuk kalabalik payi (kendisi prim alamaz)
     let a = funded(&c, 50_000_000);
     let ra = declare(&c, &a, &crop(), 1_100, 1);
     c.client.attest_harvest(&a, &crop(), &region(), &ra);

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fiyat neden bir yıl tavan, bir yıl taban? · Cobweb × Stellar</title>
+<title>Cobweb × Stellar</title>
 <style>
   :root {
     color-scheme: light;
@@ -67,6 +67,7 @@
     padding:9px 18px; margin:0 0 0 22px; border:2px solid var(--ink); border-radius:2px; background:var(--ink); color:var(--paper); text-decoration:none; }
   .navbtn:hover { background:#2a3a45; }
   header.bar nav { display:flex; align-items:center; }
+  button.navbtn { cursor:pointer; margin-left:10px; font-size:16px; }
   footer { margin-top:20px; text-align:right; font-size:14.5px; color:var(--ink2); }
   code { background:var(--grid); padding:1px 6px; border-radius:2px; }
 </style>
@@ -74,68 +75,120 @@
 <body>
 <div class="wrap">
   <header class="bar">
-    <span>Örnek model, gerçek veri değil. Atılabilir prototip.</span>
-    <nav><span class="brand">Cobweb × Stellar</span><a class="navbtn" href="../web/">Çiftçi planlama</a></nav>
+    <span data-i18n="hdrNote"></span>
+    <nav><span class="brand">Cobweb × Stellar</span><a class="navbtn" href="../web/" data-i18n="navApp"></a><button class="navbtn" id="langBtn" type="button">EN</button></nav>
   </header>
 
   <div class="stage">
     <div class="charts">
       <section class="block">
-        <h2>Fiyat, sezon sezon</h2>
-        <p class="hint">Denge fiyatı 100. Kesikli çizgi dengeyi gösterir.</p>
+        <h2 data-i18n="lineH"></h2>
+        <p class="hint" data-i18n="lineHint"></p>
         <div class="legend">
-          <span><i style="background:var(--c2)"></i>Sistemsiz: geçen yılın fiyatına göre ekim</span>
-          <span><i style="background:var(--c1)"></i>Sistemli: niyet turları ve kapasite sınırı</span>
+          <span><i style="background:var(--c2)"></i><span data-i18n="legFree"></span></span>
+          <span><i style="background:var(--c1)"></i><span data-i18n="legSys"></span></span>
         </div>
-        <div class="chartwrap" id="lineWrap"><svg id="line" viewBox="0 0 660 340" role="img" aria-label="Sezonlara göre fiyat grafiği"></svg><div class="tip" id="tip"></div></div>
+        <div class="chartwrap" id="lineWrap"><svg id="line" viewBox="0 0 660 340" role="img"></svg><div class="tip" id="tip"></div></div>
       </section>
 
       <div class="stats" id="stats"></div>
 
       <div class="pair">
         <section class="block">
-          <h2>Örümcek ağı</h2>
-          <p class="hint">Sistemsiz piyasanın fiyat ve miktar yolu. Dışa açılıyorsa salınım büyüyor.</p>
-          <div class="chartwrap"><svg id="web" viewBox="0 0 330 300" role="img" aria-label="Örümcek ağı diyagramı"></svg></div>
+          <h2 data-i18n="webH"></h2>
+          <p class="hint" data-i18n="webHint"></p>
+          <div class="chartwrap"><svg id="web" viewBox="0 0 330 300" role="img"></svg></div>
         </section>
       </div>
 
       <section class="block">
-        <details><summary>Tablo görünümü</summary><table id="tbl"></table></details>
+        <details><summary data-i18n="tblSum"></summary><table id="tbl"></table></details>
       </section>
     </div>
 
     <div class="side">
-      <h1>Fiyat neden bir yıl tavan, bir yıl taban?</h1>
-      <p class="lead">Çiftçi geçen yılın fiyatına bakıp ekerse arz ve fiyat birbirini kovalar. Aynı piyasayı iki kez çalıştırıyorum: geçen yılın fiyatıyla ve ekimden önce herkesin niyetini görerek.</p>
+      <h1 data-i18n="h1"></h1>
+      <p class="lead" data-i18n="lead"></p>
       <div class="controls">
-        <label class="ctl">Arz tepkisi (s) <b id="vS"></b>
+        <label class="ctl"><span data-i18n="lS"></span> <b id="vS"></b>
           <input id="s" type="range" min="0.2" max="2" step="0.05" value="1.1"></label>
-        <label class="ctl">Talep eğimi (B) <b id="vB"></b>
+        <label class="ctl"><span data-i18n="lB"></span> <b id="vB"></b>
           <input id="B" type="range" min="0.5" max="2" step="0.05" value="1"></label>
-        <label class="ctl">Kapasite sınırı, talebin yüzdesi <b id="vCap"></b>
+        <label class="ctl"><span data-i18n="lCap"></span> <b id="vCap"></b>
           <input id="cap" type="range" min="100" max="160" step="5" value="120"></label>
-        <label class="ctl">Niyet turu sayısı <b id="vR"></b>
+        <label class="ctl"><span data-i18n="lR"></span> <b id="vR"></b>
           <input id="R" type="range" min="0" max="6" step="1" value="3"></label>
-        <label class="ctl">Turda uyum hızı <b id="vL"></b>
+        <label class="ctl"><span data-i18n="lL"></span> <b id="vL"></b>
           <input id="lam" type="range" min="0.1" max="0.9" step="0.05" value="0.4"></label>
-        <label class="check"><span>6. sezonda kuraklık, hasat %30 az</span><input id="shock" type="checkbox" checked></label>
+        <label class="check"><span data-i18n="lShock"></span><input id="shock" type="checkbox" checked></label>
       </div>
       <p class="verdict" id="verdict"></p>
     </div>
   </div>
 
-  <footer>
-    Model: talep <code>P = A − B·Q</code>, arz <code>Q = Q₀ + s·(P − P₀)</code>. <code>s·B</code> 1'den büyükse salınım büyür, 1'e eşitse sürer, küçükse söner.
-    Sistemli kolda çiftçiler ekimden önce toplam niyeti görüp planı birkaç turda günceller; toplam talebin kapasite yüzdesini aşamaz.
-    Depozito çarpanı yalnızca gösterilir, simülasyonu etkilemez; kontrattaki formülle aynıdır: doluluk %75'e kadar 1×, sonrasında artar.
-    Kapasite sınırının etkisi en çok niyet turu 0–1 iken görünür.
-  </footer>
+  <footer data-i18n="footer" data-i18n-html></footer>
 </div>
 
 <script>
 const P0 = 100, Q0 = 100, SHOCK_T = 5, N = 20;
 const $ = id => document.getElementById(id);
+const STR = {
+  tr: {
+    title: 'Fiyat neden bir yıl tavan, bir yıl taban? · Cobweb × Stellar',
+    hdrNote: 'Örnek model, gerçek veri değil. Testnet MVP\'nin simülatörü.', navApp: 'Çiftçi planlama', langBtn: 'EN', langAria: 'Switch to English',
+    lineH: 'Fiyat, sezon sezon', lineHint: 'Denge fiyatı 100. Kesikli çizgi dengeyi gösterir.',
+    legFree: 'Sistemsiz: geçen yılın fiyatına göre ekim', legSys: 'Sistemli: niyet turları ve kapasite sınırı',
+    webH: 'Örümcek ağı', webHint: 'Sistemsiz piyasanın fiyat ve miktar yolu. Dışa açılıyorsa salınım büyüyor.', tblSum: 'Tablo görünümü',
+    h1: 'Fiyat neden bir yıl tavan, bir yıl taban?',
+    lead: 'Çiftçi geçen yılın fiyatına bakıp ekerse arz ve fiyat birbirini kovalar. Aynı piyasayı iki kez çalıştırıyorum: geçen yılın fiyatıyla ve ekimden önce herkesin niyetini görerek.',
+    lS: 'Arz tepkisi (s)', lB: 'Talep eğimi (B)', lCap: 'Kapasite sınırı, talebin yüzdesi', lR: 'Niyet turu sayısı', lL: 'Turda uyum hızı',
+    lShock: '6. sezonda kuraklık, hasat %30 az',
+    footer: 'Model: talep <code>P = A − B·Q</code>, arz <code>Q = Q₀ + s·(P − P₀)</code>. <code>s·B</code> 1\'den büyükse salınım büyür, 1\'e eşitse sürer, küçükse söner. Sistemli kolda çiftçiler ekimden önce toplam niyeti görüp planı birkaç turda günceller; toplam talebin kapasite yüzdesini aşamaz. Depozito çarpanı yalnızca gösterilir, simülasyonu etkilemez; kontrattaki formülle aynıdır: doluluk %75\'e kadar 1×, sonrasında artar. Kapasite sınırının etkisi en çok niyet turu 0–1 iken görünür.',
+    chartAria: 'Sezonlara göre fiyat grafiği', webAria: 'Örümcek ağı diyagramı',
+    balance: 'denge', drought: 'kuraklık', free: 'Sistemsiz', sys: 'Sistemli', demand: 'Talep', supply: 'Arz', qty: 'Miktar',
+    tipSeason: (n) => 'Sezon ' + n, tipFill: (p) => '(doluluk %' + p + ')',
+    kDecay: 'söner', kHold: 'aynı şiddette sürer', kGrow: 'büyür (fiyat sınıra çarpınca sınırlı döngüye döner)',
+    verdict: (k, kind) => '<strong>s·B = ' + k + '</strong>: sistemsiz piyasada salınım <strong>' + kind + '</strong>.',
+    verdictR0: ' Niyet turu 0: yalnızca kapasite sınırı çalışıyor; salınım sınırlanıyor ama sönmüyor.',
+    sStd: 'Fiyat dalgalanması (standart sapma)', sRange: 'En düşük – en yüksek fiyat', sIncome: 'Çiftçi geliri dalgalanması (fiyat × miktar, std)',
+    sFill: 'Sistemli kolda doluluk ve depozito çarpanı', unitFree: 'sistemsiz', unitSys: 'sistemli',
+    lastSeason: (m) => 'son sezon, ' + m + '×', highest: (m) => 'en yüksek, ' + m + '×', pc: (v) => '%' + v,
+    thSeason: 'Sezon', thFree: 'Sistemsiz fiyat', thSys: 'Sistemli fiyat', thFill: 'Sistemli doluluk',
+  },
+  en: {
+    title: 'Why is the price a ceiling one year and a floor the next? · Cobweb × Stellar',
+    hdrNote: 'Sample model, not real data. Simulator for the Testnet MVP.', navApp: 'Farmer planning', langBtn: 'TR', langAria: 'Türkçe\'ye geç',
+    lineH: 'Price, season by season', lineHint: 'The equilibrium price is 100. The dashed line marks it.',
+    legFree: 'Without the system: planting by last year\'s price', legSys: 'With the system: intention rounds and capacity limit',
+    webH: 'Cobweb diagram', webHint: 'Price and quantity path of the market without the system. If it spirals outward, the oscillation grows.', tblSum: 'Table view',
+    h1: 'Why is the price a ceiling one year and a floor the next?',
+    lead: 'If farmers plant by last year\'s price, supply and price chase each other. We run the same market twice: once on last year\'s price, and once with everyone\'s intentions visible before planting.',
+    lS: 'Supply response (s)', lB: 'Demand slope (B)', lCap: 'Capacity limit, % of demand', lR: 'Intention rounds', lL: 'Adjustment speed per round',
+    lShock: 'Drought in season 6, harvest 30% lower',
+    footer: 'Model: demand <code>P = A − B·Q</code>, supply <code>Q = Q₀ + s·(P − P₀)</code>. If <code>s·B</code> is above 1 the oscillation grows, at 1 it persists, below 1 it decays. In the system arm, farmers see the total intention before planting and update their plan over a few rounds; the total cannot exceed the capacity percentage of demand. The deposit multiplier is only displayed and does not affect the simulation; it matches the contract formula: 1× up to 75% fill, rising after that. The effect of the capacity limit is most visible with 0–1 intention rounds.',
+    chartAria: 'Price chart by season', webAria: 'Cobweb diagram',
+    balance: 'equilibrium', drought: 'drought', free: 'Without system', sys: 'With system', demand: 'Demand', supply: 'Supply', qty: 'Quantity',
+    tipSeason: (n) => 'Season ' + n, tipFill: (p) => '(fill ' + p + '%)',
+    kDecay: 'decays', kHold: 'persists at the same strength', kGrow: 'grows (once the price hits its bounds it settles into a bounded cycle)',
+    verdict: (k, kind) => '<strong>s·B = ' + k + '</strong>: in the market without the system the oscillation <strong>' + kind + '</strong>.',
+    verdictR0: ' Intention rounds is 0: only the capacity limit is active; it bounds the oscillation but does not damp it.',
+    sStd: 'Price volatility (standard deviation)', sRange: 'Lowest – highest price', sIncome: 'Farmer income volatility (price × quantity, std)',
+    sFill: 'Fill and deposit multiplier in the system arm', unitFree: 'without', unitSys: 'with',
+    lastSeason: (m) => 'last season, ' + m + '×', highest: (m) => 'highest, ' + m + '×', pc: (v) => v + '%',
+    thSeason: 'Season', thFree: 'Price without system', thSys: 'Price with system', thFill: 'Fill with system',
+  },
+};
+let lang = (() => { const s = localStorage.getItem('cobweb:lang'); if (s === 'tr' || s === 'en') return s;
+  return (navigator.language || '').toLowerCase().startsWith('tr') ? 'tr' : 'en'; })();
+const t = (k, ...a) => { const v = STR[lang][k]; return typeof v === 'function' ? v(...a) : v; };
+function applyStatic() {
+  document.documentElement.lang = lang; document.title = t('title');
+  for (const e of document.querySelectorAll('[data-i18n]')) {
+    if (e.dataset.i18nHtml !== undefined) e.innerHTML = t(e.dataset.i18n); else e.textContent = t(e.dataset.i18n);
+  }
+  $('langBtn').textContent = t('langBtn'); $('langBtn').setAttribute('aria-label', t('langAria'));
+  $('line').setAttribute('aria-label', t('chartAria')); $('web').setAttribute('aria-label', t('webAria'));
+}
 const NS = 'http://www.w3.org/2000/svg';
 const el = (n, a = {}, parent) => { const e = document.createElementNS(NS, n);
   for (const k in a) e.setAttribute(k, a[k]); if (parent) parent.appendChild(e); return e; };
@@ -193,10 +246,10 @@ function drawLine(sim) {
   }
   const xl = el('text', { x: (m.l + W - m.r) / 2, y: H - 0, 'text-anchor': 'middle' }, svg); xl.textContent = '';
   el('line', { x1: m.l, x2: W - m.r, y1: y(P0), y2: y(P0), stroke: css('--axis'), 'stroke-dasharray': '4 4' }, svg);
-  const dl = el('text', { x: m.l + 4, y: y(P0) - 5 }, svg); dl.textContent = 'denge';
+  const dl = el('text', { x: m.l + 4, y: y(P0) - 5 }, svg); dl.textContent = t('balance');
   if ($('shock').checked) {
     el('line', { x1: x(SHOCK_T + 1), x2: x(SHOCK_T + 1), y1: m.t, y2: H - m.b, stroke: css('--axis'), 'stroke-width': 1 }, svg);
-    const sl = el('text', { x: x(SHOCK_T + 1) + 4, y: m.t + 9 }, svg); sl.textContent = 'kuraklık';
+    const sl = el('text', { x: x(SHOCK_T + 1) + 4, y: m.t + 9 }, svg); sl.textContent = t('drought');
   }
   const path = (data, color) => {
     el('path', { d: data.map((d, i) => (i ? 'L' : 'M') + x(d.t) + ',' + y(d.P)).join(''),
@@ -207,8 +260,8 @@ function drawLine(sim) {
   // dogrudan etiketler (carpisirsa ayir)
   let yf = y(sim.free[N - 1].P), ys = y(sim.sys[N - 1].P);
   if (Math.abs(yf - ys) < 15) { if (yf <= ys) { yf -= 8; ys += 8; } else { yf += 8; ys -= 8; } }
-  const l1 = el('text', { x: W - m.r + 8, y: yf + 4, class: 'lbl' }, svg); l1.textContent = 'Sistemsiz';
-  const l2 = el('text', { x: W - m.r + 8, y: ys + 4, class: 'lbl' }, svg); l2.textContent = 'Sistemli';
+  const l1 = el('text', { x: W - m.r + 8, y: yf + 4, class: 'lbl' }, svg); l1.textContent = t('free');
+  const l2 = el('text', { x: W - m.r + 8, y: ys + 4, class: 'lbl' }, svg); l2.textContent = t('sys');
 
   // hover katmani
   const cross = el('line', { y1: m.t, y2: H - m.b, stroke: css('--axis'), 'stroke-width': 1, visibility: 'hidden' }, svg);
@@ -224,9 +277,9 @@ function drawLine(sim) {
     cross.setAttribute('x1', x(f.t)); cross.setAttribute('x2', x(f.t)); cross.setAttribute('visibility', 'visible');
     d1.setAttribute('cx', x(f.t)); d1.setAttribute('cy', y(f.P)); d1.setAttribute('visibility', 'visible');
     d2.setAttribute('cx', x(s.t)); d2.setAttribute('cy', y(s.P)); d2.setAttribute('visibility', 'visible');
-    tip.innerHTML = `<b>Sezon ${f.t}</b>` +
-      `<div><i style="background:var(--c2)"></i>Sistemsiz: ${f.P.toFixed(0)}</div>` +
-      `<div><i style="background:var(--c1)"></i>Sistemli: ${s.P.toFixed(0)} <span style="color:var(--ink2)">(doluluk %${(s.ratio * 100).toFixed(0)})</span></div>`;
+    tip.innerHTML = `<b>${t('tipSeason', f.t)}</b>` +
+      `<div><i style="background:var(--c2)"></i>${t('free')}: ${f.P.toFixed(0)}</div>` +
+      `<div><i style="background:var(--c1)"></i>${t('sys')}: ${s.P.toFixed(0)} <span style="color:var(--ink2)">${t('tipFill', (s.ratio * 100).toFixed(0))}</span></div>`;
     tip.style.display = 'block';
     const wr = wrap.getBoundingClientRect();
     let left = ev.clientX - wr.left + 14; if (left > wr.width - 190) left = ev.clientX - wr.left - 190;
@@ -250,7 +303,7 @@ function drawWeb(sim, p) {
   for (let v = 0; v <= xmax; v += 50) {
     const t = el('text', { x: x(v), y: H - 14, 'text-anchor': 'middle' }, svg); t.textContent = v;
   }
-  const xt = el('text', { x: (m.l + W - m.r) / 2, y: H - 1, 'text-anchor': 'middle' }, svg); xt.textContent = 'Miktar';
+  const xt = el('text', { x: (m.l + W - m.r) / 2, y: H - 1, 'text-anchor': 'middle' }, svg); xt.textContent = t('qty');
   const g = el('g', { 'clip-path': 'url(#clipWeb)' }, svg);
   const dem = [0, xmax].map(q => [q, Math.max(0, sim.A - p.B * q)]);
   el('path', { d: dem.map((pt, i) => (i ? 'L' : 'M') + x(pt[0]) + ',' + y(pt[1])).join(''),
@@ -263,18 +316,17 @@ function drawWeb(sim, p) {
   el('path', { d: pts.map((pt, i) => (i ? 'L' : 'M') + x(pt[0]) + ',' + y(pt[1])).join(''),
     stroke: css('--c2'), 'stroke-width': 1.8, fill: 'none', 'stroke-linejoin': 'round' }, g);
   el('circle', { cx: x(pts[0][0]), cy: y(pts[0][1]), r: 4, fill: css('--c2'), stroke: css('--card'), 'stroke-width': 2 }, svg);
-  const lt = el('text', { x: x(14), y: y(sim.A) + 26, class: 'lbl' }, svg); lt.textContent = 'Talep';
-  const ls = el('text', { x: x(xmax) - 28, y: y(P0 + (xmax - Q0) / p.s) + 14, class: 'lbl' }, svg); ls.textContent = 'Arz';
+  const lt = el('text', { x: x(14), y: y(sim.A) + 26, class: 'lbl' }, svg); lt.textContent = t('demand');
+  const ls = el('text', { x: x(xmax) - 28, y: y(P0 + (xmax - Q0) / p.s) + 14, class: 'lbl' }, svg); ls.textContent = t('supply');
 }
 
 function render() {
   const p = readParams();
   $('vS').textContent = p.s.toFixed(2); $('vB').textContent = p.B.toFixed(2);
-  $('vCap').textContent = '%' + p.cap; $('vR').textContent = p.R; $('vL').textContent = p.lam.toFixed(2);
+  $('vCap').textContent = t('pc', p.cap); $('vR').textContent = p.R; $('vL').textContent = p.lam.toFixed(2);
   const sim = simulate(p), k = p.s * p.B;
-  const kind = k < 0.98 ? 'söner' : k <= 1.02 ? 'aynı şiddette sürer' : 'büyür (fiyat sınıra çarpınca sınırlı döngüye döner)';
-  $('verdict').innerHTML = `<strong>s·B = ${k.toFixed(2)}</strong>: sistemsiz piyasada salınım <strong>${kind}</strong>.` +
-    (p.R === 0 ? ' Niyet turu 0: yalnızca kapasite sınırı çalışıyor; salınım sınırlanıyor ama sönmüyor.' : '');
+  const kind = t(k < 0.98 ? 'kDecay' : k <= 1.02 ? 'kHold' : 'kGrow');
+  $('verdict').innerHTML = t('verdict', k.toFixed(2), kind) + (p.R === 0 ? t('verdictR0') : '');
   drawLine(sim); drawWeb(sim, p);
 
   const fp = sim.free.map(d => d.P), sp = sim.sys.map(d => d.P);
@@ -282,25 +334,27 @@ function render() {
   const peak = Math.max(...sim.sys.map(d => d.ratio)), last = sim.sys[N - 1].ratio;
   const dot = c => `<span class="dot" style="background:var(${c})"></span>`;
   $('stats').innerHTML =
-    `<div class="stat"><div class="k">Fiyat dalgalanması (standart sapma)</div>
-       <div class="v">${dot('--c2')}${std(fp).toFixed(1)} <small>sistemsiz</small></div>
-       <div class="v">${dot('--c1')}${std(sp).toFixed(1)} <small>sistemli</small></div></div>` +
-    `<div class="stat"><div class="k">En düşük – en yüksek fiyat</div>
+    `<div class="stat"><div class="k">${t('sStd')}</div>
+       <div class="v">${dot('--c2')}${std(fp).toFixed(1)} <small>${t('unitFree')}</small></div>
+       <div class="v">${dot('--c1')}${std(sp).toFixed(1)} <small>${t('unitSys')}</small></div></div>` +
+    `<div class="stat"><div class="k">${t('sRange')}</div>
        <div class="v">${dot('--c2')}${Math.min(...fp).toFixed(0)} – ${Math.max(...fp).toFixed(0)}</div>
        <div class="v">${dot('--c1')}${Math.min(...sp).toFixed(0)} – ${Math.max(...sp).toFixed(0)}</div></div>` +
-    `<div class="stat"><div class="k">Çiftçi geliri dalgalanması (fiyat × miktar, std)</div>
-       <div class="v">${dot('--c2')}${std(fR).toFixed(0)} <small>sistemsiz</small></div>
-       <div class="v">${dot('--c1')}${std(sR).toFixed(0)} <small>sistemli</small></div></div>` +
-    `<div class="stat"><div class="k">Sistemli kolda doluluk ve depozito çarpanı</div>
-       <div class="v">%${(last * 100).toFixed(0)} <small>son sezon, ${multiplier(last).toFixed(2)}×</small></div>
-       <div class="v">%${(peak * 100).toFixed(0)} <small>en yüksek, ${multiplier(peak).toFixed(2)}×</small></div></div>`;
+    `<div class="stat"><div class="k">${t('sIncome')}</div>
+       <div class="v">${dot('--c2')}${std(fR).toFixed(0)} <small>${t('unitFree')}</small></div>
+       <div class="v">${dot('--c1')}${std(sR).toFixed(0)} <small>${t('unitSys')}</small></div></div>` +
+    `<div class="stat"><div class="k">${t('sFill')}</div>
+       <div class="v">${t('pc', (last * 100).toFixed(0))} <small>${t('lastSeason', multiplier(last).toFixed(2))}</small></div>
+       <div class="v">${t('pc', (peak * 100).toFixed(0))} <small>${t('highest', multiplier(peak).toFixed(2))}</small></div></div>`;
 
-  $('tbl').innerHTML = '<tr><th>Sezon</th><th>Sistemsiz fiyat</th><th>Sistemli fiyat</th><th>Sistemli doluluk</th></tr>' +
-    sim.free.map((f, i) => `<tr><td>${f.t}</td><td>${f.P.toFixed(1)}</td><td>${sim.sys[i].P.toFixed(1)}</td><td>%${(sim.sys[i].ratio * 100).toFixed(0)}</td></tr>`).join('');
+  $('tbl').innerHTML = `<tr><th>${t('thSeason')}</th><th>${t('thFree')}</th><th>${t('thSys')}</th><th>${t('thFill')}</th></tr>` +
+    sim.free.map((f, i) => `<tr><td>${f.t}</td><td>${f.P.toFixed(1)}</td><td>${sim.sys[i].P.toFixed(1)}</td><td>${t('pc', (sim.sys[i].ratio * 100).toFixed(0))}</td></tr>`).join('');
 }
 
 ['s', 'B', 'cap', 'R', 'lam', 'shock'].forEach(id => $(id).addEventListener('input', render));
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', render);
+$('langBtn').addEventListener('click', () => { lang = lang === 'tr' ? 'en' : 'tr'; localStorage.setItem('cobweb:lang', lang); applyStatic(); render(); });
+applyStatic();
 render();
 </script>
 </body>

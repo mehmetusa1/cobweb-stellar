@@ -1,4 +1,4 @@
-//! Cobweb x Stellar v2: ATILABILIR PROTOTIP (hackathon demosu, yalnizca testnet).
+//! Cobweb x Stellar v2: Testnet MVP (hackathon prototipi, yalnizca testnet).
 //!
 //! Dongu:
 //! 1. Ciftci ekim niyetini (urun, bolge, donum) yazar ve teminat kilitler.
@@ -138,6 +138,7 @@ fn multiplier_bps(ratio_bps: i128) -> i128 {
 }
 
 /// Kayit oncesi doluluk (bps) -> prim hakki (bps). %85 alti tam, %100 ve ustu sifir.
+/// (declare_intent ayrica: kayit sonrasi doluluk %100'u asarsa hak sifirdir.)
 fn bonus_bps_for(fill_before_bps: i128) -> i128 {
     if fill_before_bps <= BONUS_FULL_UNTIL_BPS {
         BONUS_MAX_BPS
@@ -375,7 +376,14 @@ impl CobwebContract {
         }
         let deposit = Self::quote_deposit(env.clone(), crop.clone(), region.clone(), area)?;
         let premium = deposit - area * base_of(&env)?;
-        let bonus_bps = bonus_bps_for(supply * BPS / demand);
+        // Prim hakki kayit oncesi dolulukla olculur; ancak kayit dolulugu %100'un
+        // ustune tasiriyorsa hak YOKTUR. Aksi halde bos urunu tek hamlede sisiren
+        // uretici, odedigi kalabalik payinin bir kismini prim diye geri cekerdi.
+        let bonus_bps = if new_supply * BPS / demand > BPS {
+            0
+        } else {
+            bonus_bps_for(supply * BPS / demand)
+        };
 
         token_of(&env)?.transfer(&farmer, &env.current_contract_address(), &deposit);
 

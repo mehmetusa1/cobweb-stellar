@@ -34910,9 +34910,9 @@
       suffix: ""
     }, ALPHABET = "0123456789abcdefghijklmnopqrstuvwxyz";
     function BigNumber3(v, b) {
-      var e, i, str, t, x = this;
+      var e, i, str, t2, x = this;
       if (!(x instanceof BigNumber3)) return new BigNumber3(v, b);
-      t = typeof v;
+      t2 = typeof v;
       if (b == null) {
         if (isBigNumber(v)) {
           x.s = v.s;
@@ -34926,7 +34926,7 @@
           }
           return;
         }
-        if (t == "number") {
+        if (t2 == "number") {
           if (v * 0 != 0) {
             x.s = isNaN(v) ? null : v < 0 ? -1 : 1;
             x.c = x.e = null;
@@ -34945,11 +34945,11 @@
           }
           return parseValidString(x, String(v));
         }
-        if (t == "bigint") {
+        if (t2 == "bigint") {
           x.s = v < 0 ? (v = -v, -1) : 1;
           return parseValidString(x, String(v));
         }
-        if (t == "string") {
+        if (t2 == "string") {
           str = v;
         } else {
           if (STRICT) {
@@ -34984,7 +34984,7 @@
         }
         x.s = x.c = x.e = null;
       } else {
-        if (t != "string") {
+        if (t2 != "string") {
           if (STRICT) {
             throw Error(bignumberError + "String expected: " + v);
           }
@@ -35852,7 +35852,7 @@
       return !!this.c && this.c[0] == 0;
     };
     P2.minus = function(y, b) {
-      var i, j, t, xLTy, x = this, a = x.s;
+      var i, j, t2, xLTy, x = this, a = x.s;
       y = new BigNumber3(y, b);
       b = y.s;
       if (!a || !b) return new BigNumber3(NaN);
@@ -35876,14 +35876,14 @@
       if (a = xe - ye) {
         if (xLTy = a < 0) {
           a = -a;
-          t = xc;
+          t2 = xc;
         } else {
           ye = xe;
-          t = yc;
+          t2 = yc;
         }
-        t.reverse();
-        for (b = a; b--; t.push(0)) ;
-        t.reverse();
+        t2.reverse();
+        for (b = a; b--; t2.push(0)) ;
+        t2.reverse();
       } else {
         j = (xLTy = (a = xc.length) < (b = yc.length)) ? a : b;
         for (a = b = 0; b < j; b++) {
@@ -35894,9 +35894,9 @@
         }
       }
       if (xLTy) {
-        t = xc;
+        t2 = xc;
         xc = yc;
-        yc = t;
+        yc = t2;
         y.s = -y.s;
       }
       b = (j = yc.length) - (i = xc.length);
@@ -35997,7 +35997,7 @@
       return x;
     };
     P2.plus = function(y, b) {
-      var t, x = this, a = x.s;
+      var t2, x = this, a = x.s;
       y = new BigNumber3(y, b);
       b = y.s;
       if (!a || !b) return new BigNumber3(NaN);
@@ -36016,21 +36016,21 @@
       if (a = xe - ye) {
         if (a > 0) {
           ye = xe;
-          t = yc;
+          t2 = yc;
         } else {
           a = -a;
-          t = xc;
+          t2 = xc;
         }
-        t.reverse();
-        for (; a--; t.push(0)) ;
-        t.reverse();
+        t2.reverse();
+        for (; a--; t2.push(0)) ;
+        t2.reverse();
       }
       a = xc.length;
       b = yc.length;
       if (a - b < 0) {
-        t = yc;
+        t2 = yc;
         yc = xc;
-        xc = t;
+        xc = t2;
         b = a;
       }
       for (a = 0; b; ) {
@@ -36066,7 +36066,7 @@
       return this.times("1e" + intCheck(k, -MAX_SAFE_INTEGER, MAX_SAFE_INTEGER));
     };
     P2.squareRoot = P2.sqrt = function() {
-      var m, n, r, rep, t, x = this, c = x.c, s = x.s, e = x.e, dp = DECIMAL_PLACES + 4, half = new BigNumber3("0.5");
+      var m, n, r, rep, t2, x = this, c = x.c, s = x.s, e = x.e, dp = DECIMAL_PLACES + 4, half = new BigNumber3("0.5");
       if (s !== 1 || !c || !c[0]) {
         return new BigNumber3(!s || s < 0 && (!c || c[0]) ? NaN : c ? x : 1 / 0);
       }
@@ -36091,16 +36091,16 @@
         s = e + dp;
         if (s < 3) s = 0;
         for (; ; ) {
-          t = r;
-          r = half.times(t.plus(div(x, t, dp, 1)));
-          if (coeffToString(t.c).slice(0, s) === (n = coeffToString(r.c)).slice(0, s)) {
+          t2 = r;
+          r = half.times(t2.plus(div(x, t2, dp, 1)));
+          if (coeffToString(t2.c).slice(0, s) === (n = coeffToString(r.c)).slice(0, s)) {
             if (r.e < e) --s;
             n = n.slice(s - 3, s + 1);
             if (n == "9999" || !rep && n == "4999") {
               if (!rep) {
-                round(t, t.e + DECIMAL_PLACES + 2, 0);
-                if (t.times(t).eq(x)) {
-                  r = t;
+                round(t2, t2.e + DECIMAL_PLACES + 2, 0);
+                if (t2.times(t2).eq(x)) {
+                  r = t2;
                   break;
                 }
               }
@@ -44634,7 +44634,7 @@
     let dataVal;
     try {
       topicVals = topics.map(
-        (t) => typeof t === "string" ? ScVal.fromXdr(t, "base64") : t
+        (t2) => typeof t2 === "string" ? ScVal.fromXdr(t2, "base64") : t2
       );
       dataVal = typeof data === "string" ? ScVal.fromXdr(data, "base64") : data;
     } catch {
@@ -46121,13 +46121,13 @@
                preserving the behavior `basicNodeSigner` had before it delegated here. */
           // eslint-disable-next-line @typescript-eslint/require-await
           __publicField(this, "signTransaction", async (xdr, opts) => {
-            const t = TransactionBuilder.fromXdr(
+            const t2 = TransactionBuilder.fromXdr(
               xdr,
               opts?.networkPassphrase || this.networkPassphrase
             );
-            t.sign(this.keypair);
+            t2.sign(this.keypair);
             return {
-              signedTxXdr: t.toXdr(),
+              signedTxXdr: t2.toXdr(),
               signerAddress: this.address
             };
           });
@@ -49173,25 +49173,25 @@ ${JSON.stringify(sentTransaction)}`
       })(exports, () => (() => {
         "use strict";
         var r, e, s = { d: (r2, e2) => {
-          for (var t2 in e2) s.o(e2, t2) && !s.o(r2, t2) && Object.defineProperty(r2, t2, { enumerable: true, get: e2[t2] });
+          for (var t3 in e2) s.o(e2, t3) && !s.o(r2, t3) && Object.defineProperty(r2, t3, { enumerable: true, get: e2[t3] });
         }, o: (r2, e2) => Object.prototype.hasOwnProperty.call(r2, e2), r: (r2) => {
           "undefined" != typeof Symbol && Symbol.toStringTag && Object.defineProperty(r2, Symbol.toStringTag, { value: "Module" }), Object.defineProperty(r2, "__esModule", { value: true });
-        } }, t = {};
-        s.r(t), s.d(t, { WatchWalletChanges: () => u, addToken: () => S, default: () => D, getAddress: () => i, getNetwork: () => C, getNetworkDetails: () => O, isAllowed: () => I2, isBrowser: () => U, isConnected: () => c, requestAccess: () => w, setAllowed: () => R, signAuthEntry: () => N2, signMessage: () => l, signTransaction: () => d }), (function(r2) {
+        } }, t2 = {};
+        s.r(t2), s.d(t2, { WatchWalletChanges: () => u, addToken: () => S, default: () => D, getAddress: () => i, getNetwork: () => C, getNetworkDetails: () => O, isAllowed: () => I2, isBrowser: () => U, isConnected: () => c, requestAccess: () => w, setAllowed: () => R, signAuthEntry: () => N2, signMessage: () => l, signTransaction: () => d }), (function(r2) {
           r2.CREATE_ACCOUNT = "CREATE_ACCOUNT", r2.FUND_ACCOUNT = "FUND_ACCOUNT", r2.ADD_ACCOUNT = "ADD_ACCOUNT", r2.IMPORT_ACCOUNT = "IMPORT_ACCOUNT", r2.IMPORT_HARDWARE_WALLET = "IMPORT_HARDWARE_WALLET", r2.LOAD_ACCOUNT = "LOAD_ACCOUNT", r2.MAKE_ACCOUNT_ACTIVE = "MAKE_ACCOUNT_ACTIVE", r2.UPDATE_ACCOUNT_NAME = "UPDATE_ACCOUNT_NAME", r2.GET_MNEMONIC_PHRASE = "GET_MNEMONIC_PHRASE", r2.CONFIRM_MNEMONIC_PHRASE = "CONFIRM_MNEMONIC_PHRASE", r2.CONFIRM_MIGRATED_MNEMONIC_PHRASE = "CONFIRM_MIGRATED_MNEMONIC_PHRASE", r2.RECOVER_ACCOUNT = "RECOVER_ACCOUNT", r2.CONFIRM_PASSWORD = "CONFIRM_PASSWORD", r2.REJECT_ACCESS = "REJECT_ACCESS", r2.GRANT_ACCESS = "GRANT_ACCESS", r2.ADD_TOKEN = "ADD_TOKEN", r2.SIGN_TRANSACTION = "SIGN_TRANSACTION", r2.SIGN_BLOB = "SIGN_BLOB", r2.SIGN_AUTH_ENTRY = "SIGN_AUTH_ENTRY", r2.HANDLE_SIGNED_HW_PAYLOAD = "HANDLE_SIGNED_HW_PAYLOAD", r2.REJECT_TRANSACTION = "REJECT_TRANSACTION", r2.SIGN_FREIGHTER_TRANSACTION = "SIGN_FREIGHTER_TRANSACTION", r2.SIGN_FREIGHTER_SOROBAN_TRANSACTION = "SIGN_FREIGHTER_SOROBAN_TRANSACTION", r2.ADD_RECENT_ADDRESS = "ADD_RECENT_ADDRESS", r2.LOAD_RECENT_ADDRESSES = "LOAD_RECENT_ADDRESSES", r2.LOAD_LAST_USED_ACCOUNT = "LOAD_LAST_USED_ACCOUNT", r2.SIGN_OUT = "SIGN_OUT", r2.SHOW_BACKUP_PHRASE = "SHOW_BACKUP_PHRASE", r2.SAVE_ALLOWLIST = "SAVE_ALLOWLIST", r2.SAVE_SETTINGS = "SAVE_SETTINGS", r2.SAVE_EXPERIMENTAL_FEATURES = "SAVE_EXPERIMENTAL_FEATURES", r2.LOAD_SETTINGS = "LOAD_SETTINGS", r2.LOAD_BACKEND_SETTINGS = "LOAD_BACKEND_SETTINGS", r2.GET_CACHED_ASSET_ICON_LIST = "GET_CACHED_ASSET_ICON_LIST", r2.GET_CACHED_ASSET_ICON = "GET_CACHED_ASSET_ICON", r2.CACHE_ASSET_ICON = "CACHE_ASSET_ICON", r2.GET_CACHED_ASSET_DOMAIN = "GET_CACHED_ASSET_DOMAIN", r2.CACHE_ASSET_DOMAIN = "CACHE_ASSET_DOMAIN", r2.GET_MEMO_REQUIRED_ACCOUNTS = "GET_MEMO_REQUIRED_ACCOUNTS", r2.ADD_CUSTOM_NETWORK = "ADD_CUSTOM_NETWORK", r2.CHANGE_NETWORK = "CHANGE_NETWORK", r2.REMOVE_CUSTOM_NETWORK = "REMOVE_CUSTOM_NETWORK", r2.EDIT_CUSTOM_NETWORK = "EDIT_CUSTOM_NETWORK", r2.RESET_EXP_DATA = "RESET_EXP_DATA", r2.ADD_TOKEN_ID = "ADD_TOKEN_ID", r2.GET_TOKEN_IDS = "GET_TOKEN_IDS", r2.REMOVE_TOKEN_ID = "REMOVE_TOKEN_ID", r2.GET_MIGRATABLE_ACCOUNTS = "GET_MIGRATABLE_ACCOUNTS", r2.GET_MIGRATED_MNEMONIC_PHRASE = "GET_MIGRATED_MNEMONIC_PHRASE", r2.MIGRATE_ACCOUNTS = "MIGRATE_ACCOUNTS", r2.ADD_ASSETS_LIST = "ADD_ASSETS_LIST", r2.MODIFY_ASSETS_LIST = "MODIFY_ASSETS_LIST", r2.CHANGE_ASSET_VISIBILITY = "CHANGE_ASSET_VISIBILITY", r2.GET_HIDDEN_ASSETS = "GET_HIDDEN_ASSETS", r2.GET_IS_ACCOUNT_MISMATCH = "GET_IS_ACCOUNT_MISMATCH";
         })(r || (r = {})), (function(r2) {
           r2.REQUEST_ACCESS = "REQUEST_ACCESS", r2.REQUEST_PUBLIC_KEY = "REQUEST_PUBLIC_KEY", r2.SUBMIT_TOKEN = "SUBMIT_TOKEN", r2.SUBMIT_TRANSACTION = "SUBMIT_TRANSACTION", r2.SUBMIT_BLOB = "SUBMIT_BLOB", r2.SUBMIT_AUTH_ENTRY = "SUBMIT_AUTH_ENTRY", r2.REQUEST_NETWORK = "REQUEST_NETWORK", r2.REQUEST_NETWORK_DETAILS = "REQUEST_NETWORK_DETAILS", r2.REQUEST_CONNECTION_STATUS = "REQUEST_CONNECTION_STATUS", r2.REQUEST_ALLOWED_STATUS = "REQUEST_ALLOWED_STATUS", r2.SET_ALLOWED_STATUS = "SET_ALLOWED_STATUS", r2.REQUEST_USER_INFO = "REQUEST_USER_INFO";
         })(e || (e = {}));
         const n = (r2) => {
           const s2 = Date.now() + Math.random();
-          return window.postMessage({ source: "FREIGHTER_EXTERNAL_MSG_REQUEST", messageId: s2, ...r2 }, window.location.origin), new Promise((t2) => {
+          return window.postMessage({ source: "FREIGHTER_EXTERNAL_MSG_REQUEST", messageId: s2, ...r2 }, window.location.origin), new Promise((t3) => {
             let n2 = 0;
             r2.type !== e.REQUEST_CONNECTION_STATUS && r2.type !== e.REQUEST_PUBLIC_KEY || (n2 = setTimeout(() => {
-              t2({ isConnected: false, publicKey: "" }), window.removeEventListener("message", o2);
+              t3({ isConnected: false, publicKey: "" }), window.removeEventListener("message", o2);
             }, 2e3));
             const o2 = (r3) => {
               var e2, E2;
-              r3.source === window && "FREIGHTER_EXTERNAL_MSG_RESPONSE" === (null === (e2 = null == r3 ? void 0 : r3.data) || void 0 === e2 ? void 0 : e2.source) && (null === (E2 = null == r3 ? void 0 : r3.data) || void 0 === E2 ? void 0 : E2.messagedId) === s2 && (t2(r3.data), window.removeEventListener("message", o2), clearTimeout(n2));
+              r3.source === window && "FREIGHTER_EXTERNAL_MSG_RESPONSE" === (null === (e2 = null == r3 ? void 0 : r3.data) || void 0 === e2 ? void 0 : e2.source) && (null === (E2 = null == r3 ? void 0 : r3.data) || void 0 === E2 ? void 0 : E2.messagedId) === s2 && (t3(r3.data), window.removeEventListener("message", o2), clearTimeout(n2));
             };
             window.addEventListener("message", o2, false);
           });
@@ -49219,8 +49219,8 @@ ${JSON.stringify(sentTransaction)}`
           } catch (r3) {
             console.error(r3);
           }
-          const { networkDetails: s2, apiError: t2 } = r2 || { networkDetails: { network: "", networkName: "", networkUrl: "", networkPassphrase: "", sorobanRpcUrl: void 0, apiError: "" } }, { network: o2, networkUrl: E2, networkPassphrase: T2, sorobanRpcUrl: A2 } = s2;
-          return { network: o2, networkUrl: E2, networkPassphrase: T2, sorobanRpcUrl: A2, error: t2 };
+          const { networkDetails: s2, apiError: t3 } = r2 || { networkDetails: { network: "", networkName: "", networkUrl: "", networkPassphrase: "", sorobanRpcUrl: void 0, apiError: "" } }, { network: o2, networkUrl: E2, networkPassphrase: T2, sorobanRpcUrl: A2 } = s2;
+          return { network: o2, networkUrl: E2, networkPassphrase: T2, sorobanRpcUrl: A2, error: t3 };
         }, a = async () => {
           let r2;
           try {
@@ -49253,32 +49253,32 @@ ${JSON.stringify(sentTransaction)}`
           return { contractId: "", error: o };
         }, d = async (r2, s2) => {
           if (U) {
-            const t2 = await (async (r3, s3) => {
-              const t3 = null == s3 ? void 0 : s3.address, o2 = null == s3 ? void 0 : s3.networkPassphrase;
+            const t3 = await (async (r3, s3) => {
+              const t4 = null == s3 ? void 0 : s3.address, o2 = null == s3 ? void 0 : s3.networkPassphrase;
               let T2;
               try {
-                T2 = await n({ transactionXdr: r3, network: void 0, networkPassphrase: o2, accountToSign: t3, type: e.SUBMIT_TRANSACTION });
+                T2 = await n({ transactionXdr: r3, network: void 0, networkPassphrase: o2, accountToSign: t4, type: e.SUBMIT_TRANSACTION });
               } catch (r4) {
                 return { signedTransaction: "", signerAddress: "", error: E };
               }
               const { signedTransaction: A2, signerAddress: _2 } = T2;
               return { signedTransaction: A2, signerAddress: _2, error: null == T2 ? void 0 : T2.apiError };
             })(r2, s2);
-            return t2.error ? { signedTxXdr: "", signerAddress: "", error: t2.error } : { signedTxXdr: t2.signedTransaction, signerAddress: t2.signerAddress };
+            return t3.error ? { signedTxXdr: "", signerAddress: "", error: t3.error } : { signedTxXdr: t3.signedTransaction, signerAddress: t3.signerAddress };
           }
           return { signedTxXdr: "", signerAddress: "", error: o };
         }, l = async (r2, s2) => {
           if (U) {
-            const { isAllowed: t2 } = await a();
-            if (!t2) {
+            const { isAllowed: t3 } = await a();
+            if (!t3) {
               const r3 = await T();
               if (r3.error) return { signedMessage: null, signerAddress: "", error: r3.error };
             }
-            const o2 = await (async (r3, s3, t3) => {
+            const o2 = await (async (r3, s3, t4) => {
               let o3;
-              const T2 = (t3 || {}).address;
+              const T2 = (t4 || {}).address;
               try {
-                o3 = await n({ blob: r3, accountToSign: T2, apiVersion: "6.0.1", networkPassphrase: null == t3 ? void 0 : t3.networkPassphrase, type: e.SUBMIT_BLOB });
+                o3 = await n({ blob: r3, accountToSign: T2, apiVersion: "6.0.1", networkPassphrase: null == t4 ? void 0 : t4.networkPassphrase, type: e.SUBMIT_BLOB });
               } catch (r4) {
                 return { signedMessage: null, signerAddress: "", error: E };
               }
@@ -49290,16 +49290,16 @@ ${JSON.stringify(sentTransaction)}`
           return { signedMessage: null, signerAddress: "", error: o };
         }, N2 = async (r2, s2) => {
           if (U) {
-            const { isAllowed: t2 } = await a();
-            if (!t2) {
+            const { isAllowed: t3 } = await a();
+            if (!t3) {
               const r3 = await T();
               if (r3.error) return { signedAuthEntry: null, signerAddress: "", error: r3.error };
             }
-            const o2 = await (async (r3, s3, t3) => {
-              const o3 = (t3 || {}).address;
+            const o2 = await (async (r3, s3, t4) => {
+              const o3 = (t4 || {}).address;
               let T2;
               try {
-                T2 = await n({ entryXdr: r3, accountToSign: o3, apiVersion: "6.0.1", networkPassphrase: null == t3 ? void 0 : t3.networkPassphrase, type: e.SUBMIT_AUTH_ENTRY });
+                T2 = await n({ entryXdr: r3, accountToSign: o3, apiVersion: "6.0.1", networkPassphrase: null == t4 ? void 0 : t4.networkPassphrase, type: e.SUBMIT_AUTH_ENTRY });
               } catch (r4) {
                 return console.error(r4), { signedAuthEntry: null, signerAddress: "", error: E };
               }
@@ -49385,7 +49385,7 @@ ${JSON.stringify(sentTransaction)}`
           }
         }
         const U = "undefined" != typeof window, D = { getAddress: i, addToken: S, signTransaction: d, signMessage: l, signAuthEntry: N2, isConnected: c, getNetwork: C, getNetworkDetails: O, isAllowed: I2, setAllowed: R, requestAccess: w, WatchWalletChanges: u };
-        return t;
+        return t2;
       })());
     }
   });
@@ -49529,7 +49529,7 @@ ${JSON.stringify(sentTransaction)}`
         contractId: StrKey.encodeContract(contractId2.toBytes())
       },
       type: event.type.name,
-      topics: body.topics.map((t) => scValToNative(t)),
+      topics: body.topics.map((t2) => scValToNative(t2)),
       data: scValToNative(body.data)
     };
   }
@@ -49597,14 +49597,13 @@ ${JSON.stringify(sentTransaction)}`
   var RPC_URL = "https://soroban-testnet.stellar.org";
   var HORIZON = "https://horizon-testnet.stellar.org";
   var EXPLORER = "https://stellar.expert/explorer/testnet";
-  var REGION = "konya";
-  var CROPS = [
-    { id: "patates", name: "Patates" },
-    { id: "sogan", name: "So\u011Fan" },
-    { id: "domates", name: "Domates" },
-    { id: "nohut", name: "Nohut" },
-    { id: "mercimek", name: "Mercimek" }
-  ];
+  var CROP_IDS = ["patates", "sogan", "domates", "nohut", "mercimek"];
+  var CROP_NAMES = {
+    tr: { patates: "Patates", sogan: "So\u011Fan", domates: "Domates", nohut: "Nohut", mercimek: "Mercimek" },
+    en: { patates: "Potato", sogan: "Onion", domates: "Tomato", nohut: "Chickpea", mercimek: "Lentil" }
+  };
+  var REGION_IDS = ["konya", "cukurova", "ege"];
+  var REGION_NAMES = { konya: "Konya", cukurova: "\xC7ukurova", ege: "Ege" };
   var CAP_BPS = 12e3;
   var COLORS = { patates: "#86684a", sogan: "#94507f", domates: "#c4452d", nohut: "#d9bd62", mercimek: "#6f8a3c" };
   var AGRO = {
@@ -49614,36 +49613,319 @@ ${JSON.stringify(sentTransaction)}`
     nohut: { yield: 250, price: 45, cost: 9e3 },
     mercimek: { yield: 220, price: 50, cost: 8800 }
   };
-  var ERRORS = {
-    1: "Kontrat zaten ba\u015Flat\u0131lm\u0131\u015F.",
-    2: "Kontrat ba\u015Flat\u0131lmam\u0131\u015F.",
-    3: "Bu \xFCr\xFCn i\xE7in talep tan\u0131ml\u0131 de\u011Fil.",
-    4: "Kapasite doldu: bu \xFCr\xFCn i\xE7in s\u0131n\u0131r a\u015F\u0131l\u0131yor.",
-    5: "Ge\xE7ersiz miktar.",
-    6: "\xD6nce bu \xFCr\xFCn i\xE7in niyet kaydetmelisin.",
-    7: "Bu kay\u0131t zaten kapat\u0131lm\u0131\u015F.",
-    8: "Bu \xFCr\xFCn i\xE7in zaten niyet kaydettin.",
-    9: "Do\u011Frulama kodu parsel taahh\xFCd\xFCyle e\u015Fle\u015Fmiyor.",
-    10: "Teklif bulunamad\u0131.",
-    11: "Bu teklif kapanm\u0131\u015F.",
-    12: "Teklifte bu kadar d\xF6n\xFCm kalmad\u0131.",
-    13: "Niyetinde s\xF6zle\u015Fmeye ayr\u0131lmam\u0131\u015F bu kadar d\xF6n\xFCm yok.",
-    14: "S\xF6zle\u015Fme bu a\u015Famada de\u011Fil.",
-    15: "Kendi teklifini kabul edemezsin.",
-    16: "Bu i\u015Flem i\xE7in yetkin yok.",
-    17: "S\xF6zle\u015Fme bulunamad\u0131.",
-    18: "Bu teklifi zaten kabul ettin."
+  var WEATHER = {
+    konya: { tmin: [-1, 0, 2, 3, 1, -2, 0], tmax: [9, 11, 13, 14, 12, 8, 10], rain: [0, 0, 2, 0, 0, 0, 1] },
+    cukurova: { tmin: [8, 9, 10, 9, 11, 10, 9], tmax: [22, 24, 26, 27, 25, 24, 23], rain: [0, 5, 12, 0, 0, 3, 0] },
+    ege: { tmin: [6, 7, 5, 8, 9, 7, 6], tmax: [19, 21, 20, 23, 22, 22, 20], rain: [10, 14, 12, 0, 8, 6, 9] }
   };
+  var SENS = {
+    patates: { frost: 2, heat: 1, dry: 2, wet: 1 },
+    sogan: { frost: 1, heat: 1, dry: 2, wet: 1 },
+    domates: { frost: 3, heat: 3, dry: 2, wet: 1 },
+    nohut: { frost: 1, heat: 1, dry: 1, wet: 1 },
+    mercimek: { frost: 1, heat: 1, dry: 1, wet: 1 }
+  };
+  var ERRORS = {
+    tr: {
+      1: "Kontrat zaten ba\u015Flat\u0131lm\u0131\u015F.",
+      2: "Kontrat ba\u015Flat\u0131lmam\u0131\u015F.",
+      3: "Bu \xFCr\xFCn i\xE7in talep tan\u0131ml\u0131 de\u011Fil.",
+      4: "Kapasite doldu: bu \xFCr\xFCn i\xE7in s\u0131n\u0131r a\u015F\u0131l\u0131yor.",
+      5: "Ge\xE7ersiz miktar.",
+      6: "\xD6nce bu \xFCr\xFCn i\xE7in niyet kaydetmelisin.",
+      7: "Bu kay\u0131t zaten kapat\u0131lm\u0131\u015F.",
+      8: "Bu \xFCr\xFCn i\xE7in zaten niyet kaydettin.",
+      9: "Do\u011Frulama kodu parsel taahh\xFCd\xFCyle e\u015Fle\u015Fmiyor.",
+      10: "Teklif bulunamad\u0131.",
+      11: "Bu teklif kapanm\u0131\u015F.",
+      12: "Teklifte bu kadar d\xF6n\xFCm kalmad\u0131.",
+      13: "Niyetinde s\xF6zle\u015Fmeye ayr\u0131lmam\u0131\u015F bu kadar d\xF6n\xFCm yok.",
+      14: "S\xF6zle\u015Fme bu a\u015Famada de\u011Fil.",
+      15: "Kendi teklifini kabul edemezsin.",
+      16: "Bu i\u015Flem i\xE7in yetkin yok.",
+      17: "S\xF6zle\u015Fme bulunamad\u0131.",
+      18: "Bu teklifi zaten kabul ettin.",
+      19: "Bir niyete en fazla 8 s\xF6zle\u015Fme ba\u011Flanabilir."
+    },
+    en: {
+      1: "Contract is already initialized.",
+      2: "Contract is not initialized.",
+      3: "No demand is defined for this crop.",
+      4: "Capacity reached: this would exceed the limit for this crop.",
+      5: "Invalid amount.",
+      6: "Register an intention for this crop first.",
+      7: "This record is already closed.",
+      8: "You already registered an intention for this crop.",
+      9: "The reveal code does not match the parcel commitment.",
+      10: "Offer not found.",
+      11: "This offer is closed.",
+      12: "Not enough area left in the offer.",
+      13: "Your intention does not have that much unassigned area.",
+      14: "The contract is not at this stage.",
+      15: "You cannot accept your own offer.",
+      16: "You are not authorized for this action.",
+      17: "Contract not found.",
+      18: "You already accepted this offer.",
+      19: "At most 8 contracts can be linked to one intention."
+    }
+  };
+  var STR = {
+    tr: {
+      title: "Bu sezon herkes ne ekiyor? \xB7 Cobweb \xD7 Stellar (testnet)",
+      hdrNote: "Testnet MVP. De\u011Fersiz test XLM'i, \xF6rnek veri.",
+      navSim: "Sim\xFClat\xF6r",
+      langBtn: "EN",
+      langAria: "Switch to English",
+      h1: "Bu sezon herkes ne ekiyor?",
+      lead: (r) => `${r}, 2027 ekim sezonu i\xE7in kay\u0131tl\u0131 niyetler. Bir parsele t\u0131kla, dolulu\u011Funu ve teminat\u0131n\u0131 g\xF6r, sonra kendi niyetini yaz.`,
+      regionLbl: "B\xF6lge",
+      walletLbl: "C\xFCzdan:",
+      notConnected: "ba\u011Fl\u0131 de\u011Fil",
+      connectBtn: "Freighter ile ba\u011Flan",
+      connectedBtn: "Ba\u011Fland\u0131",
+      mapAria: (r) => `${r} parselleri: \xFCr\xFCn ba\u015F\u0131na kay\u0131tl\u0131 niyet`,
+      mapCap: "Renkli alan kay\u0131tl\u0131 niyet. Kesikli \xE7izgi talebin tamam\u0131 (%100), \xE7izgili alan talebin \xFCst\xFC. \xDCst kenar talebin %120'si, yani kapasite s\u0131n\u0131r\u0131.",
+      areaLbl: "Ka\xE7 d\xF6n\xFCm ekeceksin?",
+      parcelLbl: "Parsel bilgisi (ada/parsel no). Zincire yaln\u0131zca \xF6zeti gider.",
+      go: "Niyeti kaydet",
+      poolH: "Denge havuzu",
+      poolNote: "Kalabal\u0131k \xFCr\xFCne ekenlerin iade edilmeyen pay\u0131 burada birikir. Arz a\xE7\u0131\u011F\u0131 olan \xFCr\xFCne ge\xE7en \xE7ift\xE7i, hasad\u0131 do\u011Frulan\u0131nca bu havuzdan prim al\u0131r.",
+      offersH: "S\xF6zle\u015Fmeli al\u0131m teklifleri",
+      offersNote: "Al\u0131c\u0131 paray\u0131 kontrata kilitler. \xC7ift\xE7i kabul edince %20 hemen, ekim do\u011Frulan\u0131nca %20, teslimde kalan %60 \xF6denir.",
+      buyerSum: "Al\u0131c\u0131ysan teklif a\xE7",
+      bcropLbl: "\xDCr\xFCn",
+      bareaLbl: "Ka\xE7 d\xF6n\xFCm alacaks\u0131n?",
+      bpriceLbl: "D\xF6n\xFCm ba\u015F\u0131na fiyat (XLM)",
+      bsubmit: "Teklifi a\xE7 ve paray\u0131 kilitle",
+      mineH: "Kay\u0131tlar\u0131m",
+      dealsH: "S\xF6zle\u015Fmelerim",
+      weatherH: "Hava ve ekim riski (sim\xFCle)",
+      weatherNote: "Sim\xFCle edilmi\u015F \xF6rnek hava verisi; ger\xE7ek de\u011Fildir ve d\u0131\u015F servis \xE7a\u011Fr\u0131lmaz. Risk, kural tabanl\u0131d\u0131r (don \u2264 0\xB0, s\u0131cak \u2265 35\xB0, haftal\u0131k ya\u011F\u0131\u015F < 5 mm kuru, > 40 mm a\u015F\u0131r\u0131). Yapay zek\xE2 de\u011Fildir.",
+      footer1: "Kontrat:",
+      footer2: (o) => `Oracle: ${o}. Talep ve do\u011Frulama \u015Fimdilik bir betikle sim\xFCle ediliyor; ger\xE7ekte uydu (NDVI), \xC7KS veya kooperatif verisi olmal\u0131.`,
+      footer3: '\xDCr\xFCn, b\xF6lge ve d\xF6n\xFCm zincirde herkese a\xE7\u0131k (toplam doluluk bunlardan hesaplan\u0131yor). Gizlenen yaln\u0131zca parsel bilgisi: zincirde <code class="cmd">sha256(tuz \u2016 parsel)</code> durur, a\xE7\u0131l\u0131\u015F\u0131 hasat do\u011Frulamas\u0131nda yap\u0131l\u0131r. Bu s\u0131f\u0131r bilgi ispat\u0131 de\u011Fildir.',
+      footer4: "Tahmin modeli ve hava verisi \xF6rnektir; basit kurallarla \xE7al\u0131\u015F\u0131r, yapay zek\xE2 de\u011Fildir.",
+      oracleUndef: "tan\u0131ms\u0131z",
+      stHigh: "Y\xFCksek arz fazlas\u0131 riski",
+      stOk: "Dengeli",
+      stLow: "Arz a\xE7\u0131\u011F\u0131 potansiyeli",
+      aria: (n, p, s) => `${n}: doluluk y\xFCzde ${p}, ${s}`,
+      selStatus: (icon, s, a, b) => `${icon} ${s}, doluluk ${a}${b ? " \u2192 " + b : ""}`,
+      selMeta: (sup, plus, dem, mult) => `${sup} d\xF6n\xFCm kay\u0131tl\u0131${plus ? ", seninle " + plus : ""}, talep ${dem} d\xF6n\xFCm. Depozito \xE7arpan\u0131 ${mult}\xD7.`,
+      forecast: (idx, tl, risk) => `Tahmin modeli: fiyat endeksi ${idx} (denge 100). 100 d\xF6n\xFCmde tahmini net k\xE2r ${tl} TL. Fiyat riski: ${risk}.`,
+      riskHigh: "y\xFCksek",
+      riskLow: "d\xFC\u015F\xFCk",
+      room: (n, over) => `Kapasitede ${n} d\xF6n\xFCm yer var.${over ? " Bu miktar s\u0131n\u0131r\u0131 a\u015F\u0131yor, kontrat reddeder." : ""}`,
+      quote: (x) => `${x} XLM teminat yat\u0131r\u0131rs\u0131n`,
+      splitPrem: (back, prem) => `${back} XLM hasatta geri d\xF6ner. ${prem} XLM kalabal\u0131k pay\u0131d\u0131r, iade edilmez, Denge havuzuna gider. `,
+      splitFull: "Tamam\u0131 hasat do\u011Frulan\u0131nca geri d\xF6ner. ",
+      splitBonus: (x) => `Arz a\xE7\u0131\u011F\u0131n\u0131 kapatt\u0131\u011F\u0131n i\xE7in en \xE7ok ${x} XLM Denge Primi alabilirsin.`,
+      splitNoBonus: "Bu \xFCr\xFCn dolu oldu\u011Fu i\xE7in prim hakk\u0131 yok.",
+      stepAccept: "Kabul: %20",
+      stepPlant: "Ekim do\u011Fruland\u0131: %40",
+      stepDeliver: "Teslim: %100",
+      stepFailed: "Ba\u015Far\u0131s\u0131z: \xF6denmemi\u015F k\u0131s\u0131m al\u0131c\u0131ya d\xF6nd\xFC",
+      copyCmd: "Oracle komutunu kopyala: ",
+      copied: "Kopyaland\u0131",
+      cmdPlant: "ekim do\u011Frula",
+      cmdDeliver: "teslim do\u011Frula",
+      cmdHarvest: "hasat do\u011Frula",
+      noOffers: "Hen\xFCz bu b\xF6lgede al\u0131m teklifi yok.",
+      loading: "Y\xFCkleniyor\u2026",
+      offerHead: (n, l, m) => `${n}: ${l} / ${m} d\xF6n\xFCm a\xE7\u0131k`,
+      offerMeta: (p, b, locked) => `${p} XLM / d\xF6n\xFCm \xB7 al\u0131c\u0131 ${b} \xB7 kilitli tutar ${locked} XLM`,
+      hasDeal: (a) => `Bu teklifte ${a} d\xF6n\xFCml\xFCk s\xF6zle\u015Fmen var.`,
+      accept: "Kabul et",
+      acceptUnit: " d\xF6n\xFCm ",
+      acceptAria: "S\xF6zle\u015Fmeye ayr\u0131lacak d\xF6n\xFCm",
+      needWallet: "Kabul i\xE7in c\xFCzdan ba\u011Fla.",
+      needIntent: (n) => `\xD6nce ${n} i\xE7in niyet kaydet.`,
+      freeInfo: (n) => `Niyetinde s\xF6zle\u015Fmeye ayr\u0131lmam\u0131\u015F ${n} d\xF6n\xFCm var. Kabulde tutar\u0131n %20'si hemen c\xFCzdan\u0131na ge\xE7er.`,
+      noFree: "Niyetinin tamam\u0131 s\xF6zle\u015Fmeye ayr\u0131lm\u0131\u015F ya da kapanm\u0131\u015F.",
+      noWallet: "C\xFCzdan ba\u011Fl\u0131 de\u011Fil.",
+      noDeals: "Hen\xFCz s\xF6zle\u015Fmen yok.",
+      noIntents: "Hen\xFCz bu b\xF6lgede niyet kayd\u0131n yok.",
+      dealHead: (n, r, id, a) => `${n} \xB7 ${r} \xB7 teklif ${id}: ${a} d\xF6n\xFCm`,
+      dealMeta: (tot, got) => `Toplam ${tot} XLM, \u015Fimdiye kadar \xF6denen ${got} XLM`,
+      mineHead: (n, a) => `${n}: ${a} d\xF6n\xFCm`,
+      mineMeta: (dep, back, prem, settled, con) => `Teminat ${dep} XLM (geri d\xF6nen ${back}, kalabal\u0131k pay\u0131 ${prem}) \xB7 ${settled ? "kapat\u0131ld\u0131" : "hasat onay\u0131 bekliyor"}${con ? " \xB7 " + con + " d\xF6n\xFCm s\xF6zle\u015Fmeli" : ""}`,
+      mineCommit: (h2) => `Parsel taahh\xFCd\xFC: ${h2}\u2026`,
+      noReveal: "A\xE7\u0131l\u0131\u015F kodu bu taray\u0131c\u0131da yok; parsel bilgisini yaln\u0131zca sen bilirsin.",
+      txLink: "\u0130\u015Flemi stellar.expert'te g\xF6r",
+      waitSign: "Freighter'da imzalaman\u0131 bekliyorum\u2026",
+      needParcel: "Parsel bilgisini yaz (ada/parsel no). Zincire yaln\u0131zca \xF6zeti (hash) gider.",
+      declared: (x) => `Niyet kaydedildi, ${x} XLM teminat yat\u0131r\u0131ld\u0131. Parselin zincirde yaln\u0131zca \xF6zet olarak duruyor. `,
+      needArea: "D\xF6n\xFCm miktar\u0131n\u0131 yaz.",
+      accepted: (x) => `Teklif kabul edildi. \u0130lk \xF6deme olarak ${x} XLM c\xFCzdan\u0131na ge\xE7ti. `,
+      needWalletOffer: "Teklif a\xE7mak i\xE7in c\xFCzdan ba\u011Fla.",
+      needAreaPrice: "D\xF6n\xFCm ve fiyat gir.",
+      offerOpened: (id, x) => `Teklif ${id} a\xE7\u0131ld\u0131, ${x} XLM kontrata kilitlendi. `,
+      lockTotal: (x) => `Kilitlenecek tutar: ${x} XLM`,
+      noFreighter: "Freighter eklentisi bulunamad\u0131. freighter.app adresinden kurup sayfay\u0131 yenile.",
+      denied: (m) => `Ba\u011Flant\u0131 reddedildi: ${m}`,
+      wrongNet: `Freighter \u015Fu an testnet'te de\u011Fil. Freighter ayarlar\u0131ndan a\u011F\u0131 "Test Net" yap, sonra tekrar ba\u011Flan.`,
+      connected: "C\xFCzdan ba\u011Fland\u0131 (testnet).",
+      autoConnected: "C\xFCzdan otomatik ba\u011Fland\u0131 (testnet).",
+      unfunded: `Hesap testnet'te fonlanmam\u0131\u015F. Freighter'da "Fund with Friendbot" ile 10.000 XLM al.`,
+      marketFail: "Piyasa verisi okunamad\u0131: ",
+      signRejected: "Freighter imzay\u0131 reddetti.",
+      txRejected: "\u0130\u015Flem reddedildi.",
+      txFailed: "\u0130\u015Flem ba\u015Far\u0131s\u0131z: ",
+      wxDay: "G\xFCn",
+      wxTemp: "S\u0131cakl\u0131k \xB0C",
+      wxRain: "Ya\u011F\u0131\u015F mm",
+      wxFrost: "don",
+      wxHeat: "s\u0131cak stresi",
+      wxDry: "kuru hafta",
+      wxWet: "a\u015F\u0131r\u0131 ya\u011F\u0131\u015F",
+      wxNone: "Belirgin tehlike yok.",
+      wxHazards: (list) => "Tehlikeler: " + list + ".",
+      wxRisk: (c, lvl) => `${c} i\xE7in ekim riski: ${lvl}.`,
+      lvlLow: "d\xFC\u015F\xFCk",
+      lvlMid: "orta",
+      lvlHigh: "y\xFCksek"
+    },
+    en: {
+      title: "What is everyone planting this season? \xB7 Cobweb \xD7 Stellar (testnet)",
+      hdrNote: "Testnet MVP. Worthless test XLM, sample data.",
+      navSim: "Simulator",
+      langBtn: "TR",
+      langAria: "T\xFCrk\xE7e'ye ge\xE7",
+      h1: "What is everyone planting this season?",
+      lead: (r) => `Registered planting intentions for ${r}, 2027 season. Click a plot to see how full it is and what the deposit is, then register your own intention.`,
+      regionLbl: "Region",
+      walletLbl: "Wallet:",
+      notConnected: "not connected",
+      connectBtn: "Connect with Freighter",
+      connectedBtn: "Connected",
+      mapAria: (r) => `${r} plots: registered intention per crop`,
+      mapCap: "Colored area is registered intention. The dashed line is full demand (100%), the hatched area is above demand. The top edge is 120% of demand, the capacity limit.",
+      areaLbl: "How much will you plant (d\xF6n\xFCm)?",
+      parcelLbl: "Parcel info (block/parcel no). Only its hash goes on-chain.",
+      go: "Register intention",
+      poolH: "Balance pool",
+      poolNote: "The non-refundable crowding share paid by those who plant crowded crops accumulates here. A farmer who switches to an under-supplied crop gets a bonus from this pool once the harvest is verified.",
+      offersH: "Forward purchase offers",
+      offersNote: "The buyer locks the money in the contract. When a farmer accepts, 20% is paid at once, 20% when planting is verified, and the remaining 60% on delivery.",
+      buyerSum: "Open an offer as a buyer",
+      bcropLbl: "Crop",
+      bareaLbl: "How many d\xF6n\xFCm will you buy?",
+      bpriceLbl: "Price per d\xF6n\xFCm (XLM)",
+      bsubmit: "Open offer and lock funds",
+      mineH: "My intentions",
+      dealsH: "My contracts",
+      weatherH: "Weather and planting risk (simulated)",
+      weatherNote: "Simulated sample weather data; it is not real and no external service is called. Risk is rule-based (frost \u2264 0\xB0, heat \u2265 35\xB0, weekly rain < 5 mm dry, > 40 mm excessive). It is not AI.",
+      footer1: "Contract:",
+      footer2: (o) => `Oracle: ${o}. Demand and verification are simulated by a script for now; in production they should come from satellite (NDVI), farmer-registry or cooperative data.`,
+      footer3: 'Crop, region and area are public on-chain (total fill is computed from them). Only the parcel info is hidden: <code class="cmd">sha256(salt \u2016 parcel)</code> is stored on-chain and opened at harvest verification. This is not a zero-knowledge proof.',
+      footer4: "The forecast model and weather data are samples; they use simple rules and are not AI.",
+      oracleUndef: "undefined",
+      stHigh: "High oversupply risk",
+      stOk: "Balanced",
+      stLow: "Supply gap potential",
+      aria: (n, p, s) => `${n}: fill ${p} percent, ${s}`,
+      selStatus: (icon, s, a, b) => `${icon} ${s}, fill ${a}${b ? " \u2192 " + b : ""}`,
+      selMeta: (sup, plus, dem, mult) => `${sup} d\xF6n\xFCm registered${plus ? ", " + plus + " with you" : ""}, demand ${dem} d\xF6n\xFCm. Deposit multiplier ${mult}\xD7.`,
+      forecast: (idx, tl, risk) => `Forecast model: price index ${idx} (balance 100). Estimated net profit for 100 d\xF6n\xFCm: ${tl} TRY. Price risk: ${risk}.`,
+      riskHigh: "high",
+      riskLow: "low",
+      room: (n, over) => `There is room for ${n} more d\xF6n\xFCm.${over ? " This amount exceeds the limit; the contract will reject it." : ""}`,
+      quote: (x) => `You deposit ${x} XLM`,
+      splitPrem: (back, prem) => `${back} XLM comes back at harvest. ${prem} XLM is the crowding share: it is not refunded and goes to the Balance pool. `,
+      splitFull: "All of it comes back once the harvest is verified. ",
+      splitBonus: (x) => `For filling a supply gap you can earn up to ${x} XLM Balance Bonus.`,
+      splitNoBonus: "No bonus right: this crop is already full.",
+      stepAccept: "Accepted: 20%",
+      stepPlant: "Planting verified: 40%",
+      stepDeliver: "Delivered: 100%",
+      stepFailed: "Failed: the unpaid part went back to the buyer",
+      copyCmd: "Copy oracle command: ",
+      copied: "Copied",
+      cmdPlant: "verify planting",
+      cmdDeliver: "verify delivery",
+      cmdHarvest: "verify harvest",
+      noOffers: "No purchase offers in this region yet.",
+      loading: "Loading\u2026",
+      offerHead: (n, l, m) => `${n}: ${l} / ${m} d\xF6n\xFCm open`,
+      offerMeta: (p, b, locked) => `${p} XLM / d\xF6n\xFCm \xB7 buyer ${b} \xB7 locked ${locked} XLM`,
+      hasDeal: (a) => `You have a ${a} d\xF6n\xFCm contract on this offer.`,
+      accept: "Accept",
+      acceptUnit: " d\xF6n\xFCm ",
+      acceptAria: "Area to assign to the contract (d\xF6n\xFCm)",
+      needWallet: "Connect a wallet to accept.",
+      needIntent: (n) => `Register an intention for ${n} first.`,
+      freeInfo: (n) => `${n} d\xF6n\xFCm of your intention is not yet assigned to a contract. On accept, 20% of the amount reaches your wallet at once.`,
+      noFree: "Your whole intention is already assigned to contracts, or it is closed.",
+      noWallet: "Wallet not connected.",
+      noDeals: "You have no contracts yet.",
+      noIntents: "You have no intentions in this region yet.",
+      dealHead: (n, r, id, a) => `${n} \xB7 ${r} \xB7 offer ${id}: ${a} d\xF6n\xFCm`,
+      dealMeta: (tot, got) => `Total ${tot} XLM, paid so far ${got} XLM`,
+      mineHead: (n, a) => `${n}: ${a} d\xF6n\xFCm`,
+      mineMeta: (dep, back, prem, settled, con) => `Deposit ${dep} XLM (refundable ${back}, crowding share ${prem}) \xB7 ${settled ? "closed" : "awaiting harvest verification"}${con ? " \xB7 " + con + " d\xF6n\xFCm under contract" : ""}`,
+      mineCommit: (h2) => `Parcel commitment: ${h2}\u2026`,
+      noReveal: "The reveal code is not in this browser; only you know the parcel info.",
+      txLink: "View the transaction on stellar.expert",
+      waitSign: "Waiting for you to sign in Freighter\u2026",
+      needParcel: "Enter the parcel info (block/parcel no). Only its hash goes on-chain.",
+      declared: (x) => `Intention registered, ${x} XLM deposited. Your parcel is on-chain only as a hash. `,
+      needArea: "Enter the area in d\xF6n\xFCm.",
+      accepted: (x) => `Offer accepted. ${x} XLM reached your wallet as the first payment. `,
+      needWalletOffer: "Connect a wallet to open an offer.",
+      needAreaPrice: "Enter area and price.",
+      offerOpened: (id, x) => `Offer ${id} opened, ${x} XLM locked in the contract. `,
+      lockTotal: (x) => `Amount to lock: ${x} XLM`,
+      noFreighter: "Freighter extension not found. Install it from freighter.app and reload the page.",
+      denied: (m) => `Connection rejected: ${m}`,
+      wrongNet: 'Freighter is not on testnet. Switch the network to "Test Net" in Freighter settings, then connect again.',
+      connected: "Wallet connected (testnet).",
+      autoConnected: "Wallet connected automatically (testnet).",
+      unfunded: 'This account is not funded on testnet. Use "Fund with Friendbot" in Freighter to get 10,000 XLM.',
+      marketFail: "Could not read market data: ",
+      signRejected: "Freighter rejected the signature.",
+      txRejected: "Transaction rejected.",
+      txFailed: "Transaction failed: ",
+      wxDay: "Day",
+      wxTemp: "Temp \xB0C",
+      wxRain: "Rain mm",
+      wxFrost: "frost",
+      wxHeat: "heat stress",
+      wxDry: "dry week",
+      wxWet: "excess rain",
+      wxNone: "No notable hazard.",
+      wxHazards: (list) => "Hazards: " + list + ".",
+      wxRisk: (c, lvl) => `Planting risk for ${c}: ${lvl}.`,
+      lvlLow: "low",
+      lvlMid: "medium",
+      lvlHigh: "high"
+    }
+  };
+  var lang = (() => {
+    const s = localStorage.getItem("cobweb:lang");
+    if (s === "tr" || s === "en") return s;
+    return (navigator.language || "").toLowerCase().startsWith("tr") ? "tr" : "en";
+  })();
+  var t = (k, ...a) => {
+    const v = STR[lang][k];
+    return typeof v === "function" ? v(...a) : v;
+  };
+  var cropName = (id) => CROP_NAMES[lang][id] || id;
+  var locale = () => lang === "tr" ? "tr-TR" : "en-US";
   var $ = (id) => document.getElementById(id);
   var server = new rpc_exports.Server(RPC_URL);
   var contract;
   var contractId;
   var readAccount;
+  var oracleShort = "";
   var wallet = null;
+  var region = localStorage.getItem("cobweb:region");
+  if (!REGION_IDS.includes(region)) region = "konya";
   var market = {};
   var baseDeposit = 1e5;
   var pool = 0;
   var offers = [];
+  var myIntents = {};
   var selected = "domates";
   var plannedArea = () => {
     const v = parseInt($("area").value, 10);
@@ -49654,10 +49936,9 @@ ${JSON.stringify(sentTransaction)}`
   var u32 = (n) => nativeToScVal(Number(n), { type: "u32" });
   var bytes = (u8) => nativeToScVal(u8, { type: "bytes" });
   var addr = (a) => new Address(a).toScVal();
-  var xlm = (stroops) => (Number(stroops) / 1e7).toLocaleString("tr-TR", { maximumFractionDigits: 3 });
+  var xlm = (stroops) => (Number(stroops) / 1e7).toLocaleString(locale(), { maximumFractionDigits: 3 });
   var short = (a) => a.slice(0, 5) + "\u2026" + a.slice(-5);
-  var cropName = (id) => (CROPS.find((c) => c.id === id) || { name: id }).name;
-  var pct = (r) => "%" + Math.round(r * 100);
+  var pctText = (r) => lang === "tr" ? "%" + Math.round(r * 100) : Math.round(r * 100) + "%";
   function h(tag, props = {}, ...kids) {
     const e = document.createElement(tag);
     for (const [k, v] of Object.entries(props)) {
@@ -49671,7 +49952,7 @@ ${JSON.stringify(sentTransaction)}`
   }
   function explain(err) {
     const m = String(err && err.message ? err.message : err).match(/Error\(Contract, #(\d+)\)/);
-    if (m && ERRORS[m[1]]) return ERRORS[m[1]];
+    if (m && ERRORS[lang][m[1]]) return ERRORS[lang][m[1]];
     return String(err && err.message ? err.message : err).slice(0, 300);
   }
   async function read(method, ...args) {
@@ -49686,27 +49967,27 @@ ${JSON.stringify(sentTransaction)}`
     let tx = new TransactionBuilder(acc, { fee: BASE_FEE, networkPassphrase: Networks.TESTNET }).addOperation(contract.call(method, ...args)).setTimeout(60).build();
     tx = await server.prepareTransaction(tx);
     const signed = await freighter.signTransaction(tx.toXDR(), { networkPassphrase: Networks.TESTNET, address: wallet });
-    if (signed.error) throw new Error(signed.error.message || "Freighter imzay\u0131 reddetti.");
+    if (signed.error) throw new Error(signed.error.message || t("signRejected"));
     const signedTx = TransactionBuilder.fromXDR(signed.signedTxXdr, Networks.TESTNET);
     const res = await server.sendTransaction(signedTx);
-    if (res.status === "ERROR") throw new Error("\u0130\u015Flem reddedildi.");
+    if (res.status === "ERROR") throw new Error(t("txRejected"));
     let r = await server.getTransaction(res.hash);
     for (let i = 0; i < 30 && r.status === "NOT_FOUND"; i++) {
       await new Promise((ok) => setTimeout(ok, 1e3));
       r = await server.getTransaction(res.hash);
     }
-    if (r.status !== "SUCCESS") throw new Error("\u0130\u015Flem ba\u015Far\u0131s\u0131z: " + r.status);
+    if (r.status !== "SUCCESS") throw new Error(t("txFailed") + r.status);
     return { hash: res.hash, value: r.returnValue ? scValToNative(r.returnValue) : null };
   }
   function status(ratio) {
-    if (ratio > 1.05) return { text: "Y\xFCksek arz fazlas\u0131 riski", cls: "bad", icon: "\u25B2" };
-    if (ratio >= 0.85) return { text: "Dengeli", cls: "ok", icon: "\u25CF" };
-    return { text: "Arz a\xE7\u0131\u011F\u0131 potansiyeli", cls: "low", icon: "\u25BC" };
+    if (ratio > 1.05) return { text: t("stHigh"), cls: "bad", icon: "\u25B2" };
+    if (ratio >= 0.85) return { text: t("stOk"), cls: "ok", icon: "\u25CF" };
+    return { text: t("stLow"), cls: "low", icon: "\u25BC" };
   }
   var multiplier = (r) => 1 + Math.max(0, r - 0.75) * 4;
-  function bonusRate(fillBefore) {
+  function bonusRate(fillBefore, fillAfter) {
+    if (fillAfter > 1 || fillBefore >= 1) return 0;
     if (fillBefore <= 0.85) return 0.5;
-    if (fillBefore >= 1) return 0;
     return 0.5 * (1 - fillBefore) / 0.15;
   }
   function forecast(id, fill) {
@@ -49715,14 +49996,22 @@ ${JSON.stringify(sentTransaction)}`
     const profit = 100 * (a.yield * a.price * idx / 100 - a.cost);
     return { idx, profit };
   }
+  function weatherRisk(reg, crop) {
+    const w = WEATHER[reg], rain = w.rain.reduce((a, b) => a + b, 0);
+    const hz = { frost: w.tmin.some((x) => x <= 0), heat: w.tmax.some((x) => x >= 35), dry: rain < 5, wet: rain > 40 };
+    const score = Object.keys(hz).reduce((s, k) => s + (hz[k] ? SENS[crop][k] : 0), 0);
+    return { hz, level: score >= 4 ? "lvlHigh" : score >= 2 ? "lvlMid" : "lvlLow" };
+  }
   async function refreshMarket() {
+    const reg = region;
     const [rows, p] = await Promise.all([
-      Promise.all(CROPS.map(async (c) => {
-        const [demand, supply] = await Promise.all([read("demand", sym(c.id), sym(REGION)), read("supply", sym(c.id), sym(REGION))]);
-        return [c.id, { demand: Number(demand), supply: Number(supply) }];
+      Promise.all(CROP_IDS.map(async (c) => {
+        const [demand, supply] = await Promise.all([read("demand", sym(c), sym(reg)), read("supply", sym(c), sym(reg))]);
+        return [c, { demand: Number(demand), supply: Number(supply) }];
       })),
       read("pool")
     ]);
+    if (reg !== region) return;
     market = Object.fromEntries(rows);
     pool = Number(p);
     renderPool();
@@ -49733,23 +50022,25 @@ ${JSON.stringify(sentTransaction)}`
     const list = await Promise.all(Array.from({ length: n }, async (_, id) => {
       const o = await read("get_offer", u32(id));
       if (!o) return null;
+      const reg = String(o.region);
       const deal = wallet ? await read("get_deal", u32(id), addr(wallet)) : null;
-      return { id, buyer: o.buyer, crop: String(o.crop), price: Number(o.price), max: Number(o.max_area), left: Number(o.remaining), deal };
+      return { id, buyer: o.buyer, crop: String(o.crop), region: reg, price: Number(o.price), max: Number(o.max_area), left: Number(o.remaining), deal };
     }));
     offers = list.filter(Boolean);
     renderOffers();
     renderDeals();
   }
-  var revealKey = (crop) => "cobweb:reveal:" + contractId + ":" + wallet + ":" + crop;
-  var myIntents = {};
+  var revealKey = (crop) => "cobweb:reveal:" + contractId + ":" + region + ":" + wallet + ":" + crop;
   async function refreshMine() {
-    myIntents = {};
+    const reg = region, mine = {};
     if (wallet) {
-      await Promise.all(CROPS.map(async (c) => {
-        const it = await read("get_intent", addr(wallet), sym(c.id), sym(REGION));
-        if (it) myIntents[c.id] = it;
+      await Promise.all(CROP_IDS.map(async (c) => {
+        const it = await read("get_intent", addr(wallet), sym(c), sym(reg));
+        if (it) mine[c] = it;
       }));
     }
+    if (reg !== region) return;
+    myIntents = mine;
     renderMine();
   }
   function renderPool() {
@@ -49758,22 +50049,23 @@ ${JSON.stringify(sentTransaction)}`
   function renderMarket() {
     const map = $("map");
     map.replaceChildren();
+    map.setAttribute("aria-label", t("mapAria", REGION_NAMES[region]));
     const capR = CAP_BPS / 1e4;
-    for (const c of CROPS) {
-      const m = market[c.id];
+    for (const c of CROP_IDS) {
+      const m = market[c];
       if (!m) continue;
       const ratioNow = m.demand ? m.supply / m.demand : 0;
-      const add = c.id === selected ? plannedArea() : 0;
+      const add = c === selected ? plannedArea() : 0;
       const ratio = m.demand ? (m.supply + add) / m.demand : 0;
       const st = status(ratio);
       const b = h("button", {
         type: "button",
-        class: "parcel" + (c.id === selected ? " sel" : ""),
-        "aria-pressed": String(c.id === selected),
-        "aria-label": c.name + ": doluluk y\xFCzde " + Math.round(ratio * 100) + ", " + st.text
+        class: "parcel" + (c === selected ? " sel" : ""),
+        "aria-pressed": String(c === selected),
+        "aria-label": t("aria", cropName(c), Math.round(ratio * 100), st.text)
       });
-      b.style.gridArea = c.id;
-      b.style.setProperty("--crop", COLORS[c.id]);
+      b.style.gridArea = c;
+      b.style.setProperty("--crop", COLORS[c]);
       const fillH = Math.min(ratioNow / capR, 1) * 100, dH = 100 / capR;
       const planH = Math.min(ratio / capR, 1) * 100;
       const mk = (cls) => {
@@ -49791,54 +50083,63 @@ ${JSON.stringify(sentTransaction)}`
       over.style.bottom = dH + "%";
       over.style.height = Math.max(0, fillH - dH) + "%";
       mk("dline").style.bottom = dH + "%";
-      b.appendChild(h("span", { class: "tag" }, h("b", {}, c.name), h("span", {}, st.icon + " " + pct(ratio))));
+      b.appendChild(h("span", { class: "tag" }, h("b", {}, cropName(c)), h("span", {}, st.icon + " " + pctText(ratio))));
       b.addEventListener("click", () => {
-        selected = c.id;
+        selected = c;
         renderQuote();
       });
       map.appendChild(b);
     }
+  }
+  function renderWeather() {
+    const w = WEATHER[region], risk = weatherRisk(region, selected);
+    const head = h("tr", {}, h("th", {}, ""), ...w.tmin.map((_, i) => h("th", {}, (lang === "tr" ? "G" : "D") + (i + 1))));
+    const temp = h("tr", {}, h("th", {}, t("wxTemp")), ...w.tmin.map((lo, i) => h("td", {}, lo + "/" + w.tmax[i])));
+    const rain = h("tr", {}, h("th", {}, t("wxRain")), ...w.rain.map((r) => h("td", {}, String(r))));
+    $("wxTable").replaceChildren(head, temp, rain);
+    const list = Object.keys(risk.hz).filter((k) => risk.hz[k]).map((k) => t("wx" + k[0].toUpperCase() + k.slice(1)));
+    $("wxText").textContent = (list.length ? t("wxHazards", list.join(", ")) : t("wxNone")) + " " + t("wxRisk", cropName(selected), t(risk.level));
   }
   var quoteSeq = 0;
   async function renderQuote() {
     const seq = ++quoteSeq;
     const m = market[selected];
     if (!m) return;
-    const crop = CROPS.find((c) => c.id === selected);
     const add = plannedArea();
     const ratioNow = m.demand ? m.supply / m.demand : 0;
     const ratioAfter = m.demand ? (m.supply + add) / m.demand : 0, st = status(ratioAfter);
-    $("selName").textContent = crop.name;
-    $("selStatus").textContent = st.icon + " " + st.text + ", doluluk " + (add ? pct(ratioNow) + " \u2192 " + pct(ratioAfter) : pct(ratioNow));
+    $("selName").textContent = cropName(selected);
+    $("selStatus").textContent = t("selStatus", st.icon, st.text, pctText(ratioNow), add ? pctText(ratioAfter) : "");
     $("selStatus").className = "selstatus " + st.cls;
-    $("selMeta").textContent = m.supply + " d\xF6n\xFCm kay\u0131tl\u0131" + (add ? ", seninle " + (m.supply + add) : "") + ", talep " + m.demand + " d\xF6n\xFCm. Depozito \xE7arpan\u0131 " + multiplier(ratioAfter).toFixed(2).replace(".", ",") + "\xD7.";
+    $("selMeta").textContent = t("selMeta", m.supply, add ? m.supply + add : 0, m.demand, multiplier(ratioAfter).toFixed(2).replace(".", lang === "tr" ? "," : "."));
     const f = forecast(selected, ratioAfter);
     const tl = Math.round(f.profit / 1e3) * 1e3;
-    $("forecast").textContent = "Tahmin modeli: fiyat endeksi " + Math.round(f.idx) + " (denge 100). 100 d\xF6n\xFCmde tahmini net k\xE2r " + (tl < 0 ? "\u2212" : "") + Math.abs(tl).toLocaleString("tr-TR") + " TL. Fiyat riski: " + (st.cls === "bad" ? "y\xFCksek" : "d\xFC\u015F\xFCk") + ".";
+    $("forecast").textContent = t("forecast", Math.round(f.idx), (tl < 0 ? "\u2212" : "") + Math.abs(tl).toLocaleString(locale()), t(st.cls === "bad" ? "riskHigh" : "riskLow"));
+    renderWeather();
     renderMarket();
     const area = parseInt($("area").value, 10);
     const room = Math.floor(m.demand * CAP_BPS / 1e4) - m.supply;
-    $("room").textContent = "Kapasitede " + Math.max(0, room) + " d\xF6n\xFCm yer var." + (area > room ? " Bu miktar s\u0131n\u0131r\u0131 a\u015F\u0131yor, kontrat reddeder." : "");
+    $("room").textContent = t("room", Math.max(0, room), area > room);
     if (!(area > 0)) {
       $("quote").textContent = "\u2014";
       $("split").textContent = "";
       return;
     }
     try {
-      const q = Number(await read("quote_deposit", sym(selected), sym(REGION), i128(area)));
+      const q = Number(await read("quote_deposit", sym(selected), sym(region), i128(area)));
       if (seq !== quoteSeq) return;
       const back = area * baseDeposit, premium = q - back;
-      const bonus = Math.min(pool, area * baseDeposit * bonusRate(ratioNow));
-      $("quote").textContent = xlm(q) + " XLM teminat yat\u0131r\u0131rs\u0131n";
-      $("split").textContent = (premium > 0 ? xlm(back) + " XLM hasatta geri d\xF6ner. " + xlm(premium) + " XLM kalabal\u0131k pay\u0131d\u0131r, iade edilmez, Denge havuzuna gider. " : "Tamam\u0131 hasat do\u011Frulan\u0131nca geri d\xF6ner. ") + (bonus > 0 ? "Arz a\xE7\u0131\u011F\u0131n\u0131 kapatt\u0131\u011F\u0131n i\xE7in en \xE7ok " + xlm(bonus) + " XLM Denge Primi alabilirsin." : "Bu \xFCr\xFCn dolu oldu\u011Fu i\xE7in prim hakk\u0131 yok.");
+      const bonus = Math.min(pool, area * baseDeposit * bonusRate(ratioNow, ratioAfter));
+      $("quote").textContent = t("quote", xlm(q));
+      $("split").textContent = (premium > 0 ? t("splitPrem", xlm(back), xlm(premium)) : t("splitFull")) + (bonus > 0 ? t("splitBonus", xlm(bonus)) : t("splitNoBonus"));
       $("go").disabled = !wallet;
     } catch (e) {
       if (seq === quoteSeq) $("quote").textContent = explain(e);
     }
   }
   function steps(deal) {
-    const labels = ["Kabul: %20", "Ekim do\u011Fruland\u0131: %40", "Teslim: %100"];
-    if (deal.stage === 3) return h("div", { class: "steps failed" }, h("span", {}, "Ba\u015Far\u0131s\u0131z: \xF6denmemi\u015F k\u0131s\u0131m al\u0131c\u0131ya d\xF6nd\xFC"));
+    const labels = [t("stepAccept"), t("stepPlant"), t("stepDeliver")];
+    if (deal.stage === 3) return h("div", { class: "steps failed" }, h("span", {}, t("stepFailed")));
     return h("div", { class: "steps" }, ...labels.map((l, i) => h("span", { class: i <= deal.stage ? "done" : "" }, l)));
   }
   function copyBtn(text, label) {
@@ -49846,9 +50147,9 @@ ${JSON.stringify(sentTransaction)}`
     b.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(text);
-        b.textContent = "Kopyaland\u0131";
+        b.textContent = t("copied");
       } catch {
-        window.prompt("Komut:", text);
+        window.prompt("Command:", text);
       }
       setTimeout(() => {
         b.textContent = label;
@@ -49856,31 +50157,32 @@ ${JSON.stringify(sentTransaction)}`
     });
     return b;
   }
+  var regionFlag = (r) => r === "konya" ? "" : ` --region=${r}`;
   function renderOffers() {
     const box = $("offers");
     box.replaceChildren();
-    if (!offers.length) {
-      box.textContent = "Hen\xFCz al\u0131m teklifi yok.";
+    const list = offers.filter((o) => o.region === region);
+    if (!list.length) {
+      box.textContent = t("noOffers");
       return;
     }
-    for (const o of offers) {
-      const c = CROPS.find((x) => x.id === o.crop);
+    for (const o of list) {
       const el = h("div", { class: "offer", style: { borderRightColor: COLORS[o.crop] || "#17222a" } });
       el.append(
-        h("b", {}, (c ? c.name : o.crop) + ": " + o.left + " / " + o.max + " d\xF6n\xFCm a\xE7\u0131k"),
-        h("div", { class: "muted" }, xlm(o.price) + " XLM / d\xF6n\xFCm \xB7 al\u0131c\u0131 " + short(o.buyer) + " \xB7 kilitli tutar " + xlm(o.price * o.left) + " XLM")
+        h("b", {}, t("offerHead", cropName(o.crop), o.left, o.max)),
+        h("div", { class: "muted" }, t("offerMeta", xlm(o.price), short(o.buyer), xlm(o.price * o.left)))
       );
       if (o.deal) {
-        el.append(h("div", { class: "muted" }, "Bu teklifte " + o.deal.area + " d\xF6n\xFCml\xFCk s\xF6zle\u015Fmen var."), steps(o.deal));
+        el.append(h("div", { class: "muted" }, t("hasDeal", o.deal.area)), steps(o.deal));
       } else if (o.left > 0) {
         const mine = myIntents[o.crop];
         const free = mine && !mine.settled ? Number(mine.area) - Number(mine.contracted) : 0;
-        const inp = h("input", { type: "number", min: "1", step: "1", value: String(Math.min(free || 1, o.left)), "aria-label": "S\xF6zle\u015Fmeye ayr\u0131lacak d\xF6n\xFCm" });
-        const btn = h("button", { type: "button", class: "btn small" }, "Kabul et");
+        const inp = h("input", { type: "number", min: "1", step: "1", value: String(Math.min(free || 1, o.left)), "aria-label": t("acceptAria") });
+        const btn = h("button", { type: "button", class: "btn small" }, t("accept"));
         btn.disabled = !wallet || !free;
         btn.addEventListener("click", () => accept(o, parseInt(inp.value, 10), btn));
-        el.append(h("div", { class: "row" }, inp, " d\xF6n\xFCm ", btn));
-        el.append(h("div", { class: "muted" }, !wallet ? "Kabul i\xE7in c\xFCzdan ba\u011Fla." : !mine ? "\xD6nce " + cropName(o.crop) + " i\xE7in niyet kaydet." : free ? "Niyetinde s\xF6zle\u015Fmeye ayr\u0131lmam\u0131\u015F " + free + " d\xF6n\xFCm var. Kabulde tutar\u0131n %20'si hemen c\xFCzdan\u0131na ge\xE7er." : "Niyetinin tamam\u0131 s\xF6zle\u015Fmeye ayr\u0131lm\u0131\u015F ya da kapanm\u0131\u015F."));
+        el.append(h("div", { class: "row" }, inp, t("acceptUnit"), btn));
+        el.append(h("div", { class: "muted" }, !wallet ? t("needWallet") : !mine ? t("needIntent", cropName(o.crop)) : free ? t("freeInfo", free) : t("noFree")));
       }
       box.appendChild(el);
     }
@@ -49888,13 +50190,13 @@ ${JSON.stringify(sentTransaction)}`
   function renderDeals() {
     const box = $("deals");
     box.replaceChildren();
-    const mine = offers.filter((o) => o.deal);
     if (!wallet) {
-      box.textContent = "C\xFCzdan ba\u011Fl\u0131 de\u011Fil.";
+      box.textContent = t("noWallet");
       return;
     }
+    const mine = offers.filter((o) => o.deal);
     if (!mine.length) {
-      box.textContent = "Hen\xFCz s\xF6zle\u015Fmen yok.";
+      box.textContent = t("noDeals");
       return;
     }
     for (const o of mine) {
@@ -49902,12 +50204,12 @@ ${JSON.stringify(sentTransaction)}`
       const el = h(
         "div",
         { class: "mine" },
-        h("b", {}, cropName(o.crop) + " \xB7 teklif " + o.id + ": " + d.area + " d\xF6n\xFCm"),
-        h("div", { class: "muted" }, "Toplam " + xlm(total) + " XLM, \u015Fimdiye kadar \xF6denen " + xlm(got) + " XLM"),
+        h("b", {}, t("dealHead", cropName(o.crop), REGION_NAMES[o.region] || o.region, o.id, d.area)),
+        h("div", { class: "muted" }, t("dealMeta", xlm(total), xlm(got))),
         steps(d)
       );
-      if (d.stage === 0) el.append(copyBtn(`node scripts/oracle.mjs plant ${o.id} ${wallet}`, "Oracle komutunu kopyala: ekim do\u011Frula"));
-      if (d.stage === 1) el.append(copyBtn(`node scripts/oracle.mjs deliver ${o.id} ${wallet}`, "Oracle komutunu kopyala: teslim do\u011Frula"));
+      if (d.stage === 0) el.append(copyBtn(`node scripts/oracle.mjs plant ${o.id} ${wallet}`, t("copyCmd") + t("cmdPlant")));
+      if (d.stage === 1) el.append(copyBtn(`node scripts/oracle.mjs deliver ${o.id} ${wallet}`, t("copyCmd") + t("cmdDeliver")));
       box.appendChild(el);
     }
   }
@@ -49915,12 +50217,12 @@ ${JSON.stringify(sentTransaction)}`
     const box = $("mine");
     box.replaceChildren();
     if (!wallet) {
-      box.textContent = "C\xFCzdan ba\u011Fl\u0131 de\u011Fil.";
+      box.textContent = t("noWallet");
       return;
     }
     const ids = Object.keys(myIntents);
     if (!ids.length) {
-      box.textContent = "Hen\xFCz niyet kayd\u0131n yok.";
+      box.textContent = t("noIntents");
       return;
     }
     for (const id of ids) {
@@ -49928,14 +50230,14 @@ ${JSON.stringify(sentTransaction)}`
       const el = h(
         "div",
         { class: "mine" },
-        h("b", {}, cropName(id) + ": " + it.area + " d\xF6n\xFCm"),
-        h("div", { class: "muted" }, "Teminat " + xlm(it.deposit) + " XLM (geri d\xF6nen " + xlm(it.deposit - it.premium) + ", kalabal\u0131k pay\u0131 " + xlm(it.premium) + ") \xB7 " + (it.settled ? "kapat\u0131ld\u0131" : "hasat onay\u0131 bekliyor") + (Number(it.contracted) ? " \xB7 " + it.contracted + " d\xF6n\xFCm s\xF6zle\u015Fmeli" : "")),
-        h("div", { class: "muted" }, "Parsel taahh\xFCd\xFC: " + [...it.commit].slice(0, 4).map((x) => x.toString(16).padStart(2, "0")).join("") + "\u2026")
+        h("b", {}, t("mineHead", cropName(id), it.area)),
+        h("div", { class: "muted" }, t("mineMeta", xlm(it.deposit), xlm(it.deposit - it.premium), xlm(it.premium), it.settled, Number(it.contracted) ? it.contracted : 0)),
+        h("div", { class: "muted" }, t("mineCommit", [...it.commit].slice(0, 4).map((x) => x.toString(16).padStart(2, "0")).join("")))
       );
       const rev = localStorage.getItem(revealKey(id));
       if (!it.settled) {
-        if (rev) el.append(copyBtn(`node scripts/oracle.mjs harvest ${wallet} ${id} ${rev}`, "Oracle komutunu kopyala: hasat do\u011Frula"));
-        else el.append(h("div", { class: "muted" }, "A\xE7\u0131l\u0131\u015F kodu bu taray\u0131c\u0131da yok; parsel bilgisini yaln\u0131zca sen bilirsin."));
+        if (rev) el.append(copyBtn(`node scripts/oracle.mjs harvest ${wallet} ${id} ${rev}${regionFlag(region)}`, t("copyCmd") + t("cmdHarvest")));
+        else el.append(h("div", { class: "muted" }, t("noReveal")));
       }
       box.appendChild(el);
     }
@@ -49947,26 +50249,70 @@ ${JSON.stringify(sentTransaction)}`
     if (typeof msg === "string") n.textContent = msg;
     else n.appendChild(msg);
   }
-  var txLink = (hash2, text) => h("a", { href: EXPLORER + "/tx/" + hash2, target: "_blank", rel: "noopener" }, "\u0130\u015Flemi stellar.expert'te g\xF6r");
+  var txLink = (hash2) => h("a", { href: EXPLORER + "/tx/" + hash2, target: "_blank", rel: "noopener" }, t("txLink"));
+  function applyStatic() {
+    document.documentElement.lang = lang;
+    document.title = t("title");
+    for (const el of document.querySelectorAll("[data-i18n]")) {
+      const v = t(el.dataset.i18n);
+      if (el.dataset.i18nHtml !== void 0) el.innerHTML = v;
+      else el.textContent = v;
+    }
+    $("lead").textContent = t("lead", REGION_NAMES[region]);
+    $("langBtn").textContent = t("langBtn");
+    $("langBtn").setAttribute("aria-label", t("langAria"));
+    $("oracleAddr").textContent = oracleShort || t("oracleUndef");
+    $("footer2").textContent = t("footer2", oracleShort || t("oracleUndef"));
+    $("wallet").textContent = wallet ? short(wallet) : t("notConnected");
+    $("connect").textContent = wallet ? t("connectedBtn") : t("connectBtn");
+    $("bcrop").replaceChildren(...CROP_IDS.map((c) => h("option", { value: c }, cropName(c))));
+    updateBuyerTotal();
+    renderPool();
+    renderQuote();
+    renderOffers();
+    renderDeals();
+    renderMine();
+  }
+  function setLang(l) {
+    lang = l;
+    localStorage.setItem("cobweb:lang", l);
+    applyStatic();
+  }
+  async function setRegion(r) {
+    region = r;
+    localStorage.setItem("cobweb:region", r);
+    market = {};
+    myIntents = {};
+    $("map").replaceChildren();
+    $("lead").textContent = t("lead", REGION_NAMES[region]);
+    renderOffers();
+    renderMine();
+    try {
+      await Promise.all([refreshMarket(), refreshMine()]);
+      renderOffers();
+    } catch (e) {
+      note(t("marketFail") + explain(e), "err");
+    }
+  }
   async function connect() {
     try {
       const conn = await freighter.isConnected();
       if (!conn.isConnected) {
-        note("Freighter eklentisi bulunamad\u0131. freighter.app adresinden kurup sayfay\u0131 yenile.", "err");
+        note(t("noFreighter"), "err");
         return;
       }
       const acc = await freighter.requestAccess();
       if (acc.error) {
-        note("Ba\u011Flant\u0131 reddedildi: " + (acc.error.message || ""), "err");
+        note(t("denied", acc.error.message || ""), "err");
         return;
       }
       const net = await freighter.getNetworkDetails();
       if (net.networkPassphrase !== Networks.TESTNET) {
-        note(`Freighter \u015Fu an testnet'te de\u011Fil. Freighter ayarlar\u0131ndan a\u011F\u0131 "Test Net" yap, sonra tekrar ba\u011Flan.`, "err");
+        note(t("wrongNet"), "err");
         return;
       }
       await setWallet(acc.address);
-      note("C\xFCzdan ba\u011Fland\u0131 (testnet).", "ok");
+      note(t("connected"), "ok");
     } catch (e) {
       note(explain(e), "err");
     }
@@ -49974,7 +50320,7 @@ ${JSON.stringify(sentTransaction)}`
   async function setWallet(address) {
     wallet = address;
     $("wallet").textContent = short(wallet);
-    $("connect").textContent = "Ba\u011Fland\u0131";
+    $("connect").textContent = t("connectedBtn");
     $("connect").disabled = true;
     await refreshBalance();
     await refreshMine();
@@ -49990,7 +50336,7 @@ ${JSON.stringify(sentTransaction)}`
       const a = await freighter.getAddress();
       if (a.address) {
         await setWallet(a.address);
-        note("C\xFCzdan otomatik ba\u011Fland\u0131 (testnet).", "ok");
+        note(t("autoConnected"), "ok");
       }
     } catch {
     }
@@ -49999,12 +50345,12 @@ ${JSON.stringify(sentTransaction)}`
     try {
       const r = await fetch(HORIZON + "/accounts/" + wallet);
       if (r.status === 404) {
-        $("balance").textContent = `Hesap testnet'te fonlanmam\u0131\u015F. Freighter'da "Fund with Friendbot" ile 10.000 XLM al.`;
+        $("balance").textContent = t("unfunded");
         return;
       }
       const j = await r.json();
       const n = j.balances.find((b) => b.asset_type === "native");
-      $("balance").textContent = n ? Number(n.balance).toLocaleString("tr-TR") + " XLM (testnet)" : "";
+      $("balance").textContent = n ? Number(n.balance).toLocaleString(locale()) + " XLM (testnet)" : "";
     } catch {
       $("balance").textContent = "";
     }
@@ -50014,17 +50360,18 @@ ${JSON.stringify(sentTransaction)}`
     const area = parseInt($("area").value, 10);
     const parcel = $("parcel").value.trim();
     if (!parcel) {
-      note("Parsel bilgisini yaz (ada/parsel no). Zincire yaln\u0131zca \xF6zeti (hash) gider.", "err");
+      note(t("needParcel"), "err");
       return;
     }
+    const reg = region, crop = selected;
     $("go").disabled = true;
-    note("Freighter'da imzalaman\u0131 bekliyorum\u2026");
+    note(t("waitSign"));
     try {
       const reveal = new Uint8Array([...crypto.getRandomValues(new Uint8Array(16)), ...new TextEncoder().encode(parcel)]);
       const commit = new Uint8Array(await crypto.subtle.digest("SHA-256", reveal));
-      const out = await send("declare_intent", addr(wallet), sym(selected), sym(REGION), i128(area), bytes(commit));
-      localStorage.setItem(revealKey(selected), toHex(reveal));
-      note(h("span", {}, "Niyet kaydedildi, " + xlm(out.value) + " XLM teminat yat\u0131r\u0131ld\u0131. Parselin zincirde yaln\u0131zca \xF6zet olarak duruyor. ", txLink(out.hash)), "ok");
+      const out = await send("declare_intent", addr(wallet), sym(crop), sym(reg), i128(area), bytes(commit));
+      localStorage.setItem("cobweb:reveal:" + contractId + ":" + reg + ":" + wallet + ":" + crop, toHex(reveal));
+      note(h("span", {}, t("declared", xlm(out.value)), txLink(out.hash)), "ok");
       await refreshMarket();
       await refreshMine();
       await refreshOffers();
@@ -50036,14 +50383,14 @@ ${JSON.stringify(sentTransaction)}`
   }
   async function accept(o, area, btn) {
     if (!(area > 0)) {
-      note("D\xF6n\xFCm miktar\u0131n\u0131 yaz.", "err", "omsg");
+      note(t("needArea"), "err", "omsg");
       return;
     }
     btn.disabled = true;
-    note("Freighter'da imzalaman\u0131 bekliyorum\u2026", "", "omsg");
+    note(t("waitSign"), "", "omsg");
     try {
       const out = await send("accept_offer", addr(wallet), u32(o.id), i128(area));
-      note(h("span", {}, "Teklif kabul edildi. \u0130lk \xF6deme olarak " + xlm(out.value) + " XLM c\xFCzdan\u0131na ge\xE7ti. ", txLink(out.hash)), "ok", "omsg");
+      note(h("span", {}, t("accepted", xlm(out.value)), txLink(out.hash)), "ok", "omsg");
       await refreshOffers();
       await refreshMine();
       await refreshBalance();
@@ -50055,18 +50402,18 @@ ${JSON.stringify(sentTransaction)}`
   async function createOffer(ev) {
     ev.preventDefault();
     if (!wallet) {
-      note("Teklif a\xE7mak i\xE7in c\xFCzdan ba\u011Fla.", "err", "bmsg");
+      note(t("needWalletOffer"), "err", "bmsg");
       return;
     }
     const crop = $("bcrop").value, area = parseInt($("barea").value, 10), price = Math.round(parseFloat($("bprice").value) * 1e7);
     if (!(area > 0) || !(price > 0)) {
-      note("D\xF6n\xFCm ve fiyat gir.", "err", "bmsg");
+      note(t("needAreaPrice"), "err", "bmsg");
       return;
     }
-    note("Freighter'da imzalaman\u0131 bekliyorum\u2026", "", "bmsg");
+    note(t("waitSign"), "", "bmsg");
     try {
-      const out = await send("create_offer", addr(wallet), sym(crop), sym(REGION), i128(price), i128(area));
-      note(h("span", {}, "Teklif " + out.value + " a\xE7\u0131ld\u0131, " + xlm(price * area) + " XLM kontrata kilitlendi. ", txLink(out.hash)), "ok", "bmsg");
+      const out = await send("create_offer", addr(wallet), sym(crop), sym(region), i128(price), i128(area));
+      note(h("span", {}, t("offerOpened", out.value, xlm(price * area)), txLink(out.hash)), "ok", "bmsg");
       await refreshOffers();
       await refreshBalance();
     } catch (e) {
@@ -50075,23 +50422,26 @@ ${JSON.stringify(sentTransaction)}`
   }
   function updateBuyerTotal() {
     const a = parseInt($("barea").value, 10), p = parseFloat($("bprice").value);
-    $("btotal").textContent = a > 0 && p > 0 ? "Kilitlenecek tutar: " + (a * p).toLocaleString("tr-TR", { maximumFractionDigits: 3 }) + " XLM" : "";
+    $("btotal").textContent = a > 0 && p > 0 ? t("lockTotal", (a * p).toLocaleString(locale(), { maximumFractionDigits: 3 })) : "";
   }
   async function boot() {
     const cfg = await (await fetch("config.json")).json();
     contractId = cfg.contractId;
     contract = new Contract(contractId);
     readAccount = cfg.readAccount;
+    oracleShort = cfg.oracle ? short(cfg.oracle) : "";
     $("cid").textContent = contractId;
     $("cid").href = EXPLORER + "/contract/" + contractId;
-    $("oracleAddr").textContent = cfg.oracle ? short(cfg.oracle) : "tan\u0131ms\u0131z";
-    $("bcrop").replaceChildren(...CROPS.map((c) => h("option", { value: c.id }, c.name)));
+    $("region").replaceChildren(...REGION_IDS.map((r) => h("option", { value: r }, REGION_NAMES[r])));
+    $("region").value = region;
+    $("region").addEventListener("change", (e) => setRegion(e.target.value));
+    $("langBtn").addEventListener("click", () => setLang(lang === "tr" ? "en" : "tr"));
     $("connect").addEventListener("click", connect);
     $("go").addEventListener("click", declare);
     $("area").addEventListener("input", renderQuote);
     $("buyer").addEventListener("submit", createOffer);
     for (const id of ["barea", "bprice"]) $(id).addEventListener("input", updateBuyerTotal);
-    updateBuyerTotal();
+    applyStatic();
     try {
       baseDeposit = Number(await read("base_deposit"));
     } catch {
@@ -50100,7 +50450,7 @@ ${JSON.stringify(sentTransaction)}`
       await refreshMarket();
       await refreshOffers();
     } catch (e) {
-      note("Piyasa verisi okunamad\u0131: " + explain(e), "err");
+      note(t("marketFail") + explain(e), "err");
     }
     autoConnect();
     setInterval(() => {

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bu sezon herkes ne ekiyor? · Cobweb × Stellar (testnet)</title>
+<title>Cobweb × Stellar (testnet)</title>
 <style>
   :root {
     color-scheme: light;
@@ -107,6 +107,13 @@
   .steps span.done { background:var(--ink); color:var(--paper); }
   .steps.failed span { border-color:var(--bad); color:var(--bad); font-weight:700; }
   code.cmd { background:rgba(23,34,42,.1); padding:1px 6px; border-radius:2px; font-size:13.5px; word-break:break-all; }
+  .regionrow { margin:-6px 0 14px; font-size:15px; color:var(--ink2); }
+  .regionrow select { font:inherit; font-size:17px; padding:3px 8px; border:2px solid var(--ink); border-radius:2px; background:#f6f8f4; color:var(--ink); }
+  table.wx { margin-left:auto; border-collapse:collapse; font-size:13.5px; font-variant-numeric:tabular-nums; }
+  table.wx th, table.wx td { padding:3px 7px; border-bottom:1px solid var(--rule); text-align:right; font-weight:400; }
+  table.wx th:first-child { color:var(--ink2); }
+  #wxText { margin:8px 0 6px; }
+  button.navbtn { cursor:pointer; margin-left:10px; font-size:16px; }
   .navbtn { display:inline-block; font-family:var(--display); font-variation-settings:"wght" 600,"wdth" 85; font-size:17px; line-height:1;
     padding:9px 18px; margin:0 0 0 22px; border:2px solid var(--ink); border-radius:2px; background:var(--ink); color:var(--paper); text-decoration:none; }
   .navbtn:hover { background:#2a3a45; }
@@ -118,84 +125,92 @@
 <body>
 <div class="wrap">
   <header class="bar">
-    <span>Prototip. Stellar testnet, değersiz test XLM'i, örnek veri.</span>
-    <nav><span class="brand">Cobweb × Stellar</span><a class="navbtn" href="../sim/index.html">Simülatör</a></nav>
+    <span data-i18n="hdrNote"></span>
+    <nav><span class="brand">Cobweb × Stellar</span><a class="navbtn" id="navSim" href="../sim/index.html" data-i18n="navSim"></a><button class="navbtn" id="langBtn" type="button">EN</button></nav>
   </header>
 
   <div class="stage">
     <figure class="mapwrap" style="margin:0">
-      <div class="map" id="map" role="group" aria-label="Konya parselleri: ürün başına kayıtlı niyet"></div>
-      <figcaption>Renkli alan kayıtlı niyet. Kesikli çizgi talebin tamamı (%100), çizgili alan talebin üstü. Üst kenar talebin %120'si, yani kapasite sınırı.</figcaption>
+      <div class="map" id="map" role="group"></div>
+      <figcaption data-i18n="mapCap"></figcaption>
     </figure>
 
     <div class="side">
-      <h1>Bu sezon herkes ne ekiyor?</h1>
-      <p class="lead">Konya, 2027 ekim sezonu için kayıtlı niyetler. Bir parsele tıkla, doluluğunu ve depozitosunu gör, sonra kendi niyetini yaz.</p>
+      <h1 data-i18n="h1"></h1>
+      <p class="lead" id="lead"></p>
+      <div class="regionrow"><label for="region" data-i18n="regionLbl"></label> <select id="region"></select></div>
       <div class="wallet">
-        <span>Cüzdan: <b id="wallet">bağlı değil</b></span>
+        <span><span data-i18n="walletLbl"></span> <b id="wallet"></b></span>
         <span id="balance"></span>
-        <button id="connect" class="btn ghost">Freighter ile bağlan</button>
+        <button id="connect" class="btn ghost"></button>
       </div>
 
       <section aria-live="polite">
-        <h2 class="selname" id="selName">Patates</h2>
+        <h2 class="selname" id="selName"></h2>
         <p class="selstatus" id="selStatus"></p>
         <p class="selmeta" id="selMeta"></p>
         <p id="forecast"></p>
       </section>
 
       <div class="field">
-        <label for="area">Kaç dönüm ekeceksin?</label>
+        <label for="area" data-i18n="areaLbl"></label>
         <input id="area" type="number" min="1" step="1" value="50">
-        <label for="parcel" class="gap">Parsel bilgisi (ada/parsel no). Zincire yalnızca özeti gider.</label>
+        <label for="parcel" class="gap" data-i18n="parcelLbl"></label>
         <input id="parcel" type="text" value="Ada 112, Parsel 7" autocomplete="off" maxlength="60">
         <p id="quote">—</p>
         <p id="split"></p>
         <p id="room"></p>
-        <button id="go" class="btn" disabled>Niyeti kaydet</button>
+        <button id="go" class="btn" disabled data-i18n="go"></button>
         <p class="msg" id="msg"></p>
       </div>
 
       <section class="sec" aria-live="polite">
-        <h2>Denge havuzu</h2>
+        <h2 data-i18n="weatherH"></h2>
+        <table class="wx" id="wxTable"></table>
+        <p id="wxText"></p>
+        <p class="muted" data-i18n="weatherNote"></p>
+      </section>
+
+      <section class="sec" aria-live="polite">
+        <h2 data-i18n="poolH"></h2>
         <div class="bignum" id="pool">—</div>
-        <p class="muted">Kalabalık ürüne ekenlerin iade edilmeyen payı burada birikir. Arz açığı olan ürüne geçen çiftçi, hasadı doğrulanınca bu havuzdan prim alır.</p>
+        <p class="muted" data-i18n="poolNote"></p>
       </section>
 
       <section class="sec">
-        <h2>Sözleşmeli alım teklifleri</h2>
-        <p class="muted">Alıcı parayı kontrata kilitler. Çiftçi kabul edince %20 hemen, ekim doğrulanınca %20, teslimde kalan %60 ödenir.</p>
-        <div id="offers" class="muted">Yükleniyor…</div>
+        <h2 data-i18n="offersH"></h2>
+        <p class="muted" data-i18n="offersNote"></p>
+        <div id="offers" class="muted"></div>
         <p class="msg" id="omsg"></p>
         <details class="buyerbox">
-          <summary>Alıcıysan teklif aç</summary>
+          <summary data-i18n="buyerSum"></summary>
           <form id="buyer" class="buyerform">
-            <label for="bcrop">Ürün</label><select id="bcrop"></select>
-            <label for="barea">Kaç dönüm alacaksın?</label><input id="barea" type="number" min="1" step="1" value="100">
-            <label for="bprice">Dönüm başına fiyat (XLM)</label><input id="bprice" type="number" min="0.01" step="0.01" value="1">
+            <label for="bcrop" data-i18n="bcropLbl"></label><select id="bcrop"></select>
+            <label for="barea" data-i18n="bareaLbl"></label><input id="barea" type="number" min="1" step="1" value="100">
+            <label for="bprice" data-i18n="bpriceLbl"></label><input id="bprice" type="number" min="0.01" step="0.01" value="1">
             <p class="muted" id="btotal"></p>
-            <button class="btn small" type="submit">Teklifi aç ve parayı kilitle</button>
+            <button class="btn small" type="submit" data-i18n="bsubmit"></button>
             <p class="msg" id="bmsg"></p>
           </form>
         </details>
       </section>
 
       <section class="sec ledger">
-        <h2>Kayıtlarım</h2>
-        <div id="mine" class="muted">Cüzdan bağlı değil.</div>
+        <h2 data-i18n="mineH"></h2>
+        <div id="mine" class="muted"></div>
       </section>
 
       <section class="sec ledger">
-        <h2>Sözleşmelerim</h2>
-        <div id="deals" class="muted">Cüzdan bağlı değil.</div>
+        <h2 data-i18n="dealsH"></h2>
+        <div id="deals" class="muted"></div>
       </section>
     </div>
   </div>
 
-  <footer>Kontrat: <a id="cid" target="_blank" rel="noopener"></a><br>
-    Oracle: <span id="oracleAddr"></span>. Talep ve doğrulama şimdilik bir betikle simüle ediliyor; gerçekte uydu (NDVI), ÇKS veya kooperatif verisi olmalı.<br>
-    Ürün, bölge ve dönüm zincirde herkese açık (toplam doluluk bunlardan hesaplanıyor). Gizlenen yalnızca parsel bilgisi: zincirde <code class="cmd">sha256(tuz ‖ parsel)</code> durur, açılışı hasat doğrulamasında yapılır. Bu sıfır bilgi ispatı değildir.<br>
-    Tahmin modeli örnek parametrelerle çalışan basit bir fiyat modelidir (yapay zekâ değildir).</footer>
+  <footer><span data-i18n="footer1"></span> <a id="cid" target="_blank" rel="noopener"></a><br>
+    <span id="footer2"></span><br>
+    <span data-i18n="footer3" data-i18n-html></span><br>
+    <span data-i18n="footer4"></span><span id="oracleAddr" hidden></span></footer>
 </div>
 <script src="dist/app.js"></script>
 </body>
