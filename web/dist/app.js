@@ -249,7 +249,7 @@
       };
       DEFAULT_MAX_DEPTH = 1500;
       Reader = class {
-        constructor(bytes, maxDepth = DEFAULT_MAX_DEPTH) {
+        constructor(bytes2, maxDepth = DEFAULT_MAX_DEPTH) {
           __privateAdd(this, _Reader_instances);
           __privateAdd(this, _offset, 0);
           __privateAdd(this, _depth, 0);
@@ -273,10 +273,10 @@
             throw new XdrError(`invalid maxDepth ${maxDepth}`);
           }
           __privateSet(this, _maxDepth, maxDepth);
-          if (!ArrayBuffer.isView(bytes) || bytes.BYTES_PER_ELEMENT !== 1) {
+          if (!ArrayBuffer.isView(bytes2) || bytes2.BYTES_PER_ELEMENT !== 1) {
             throw new TypeError("Reader expects a Uint8Array");
           }
-          this.bytes = Object.getPrototypeOf(bytes) === Uint8Array.prototype ? bytes : bytes.byteLength === 0 ? new Uint8Array(0) : new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+          this.bytes = Object.getPrototypeOf(bytes2) === Uint8Array.prototype ? bytes2 : bytes2.byteLength === 0 ? new Uint8Array(0) : new Uint8Array(bytes2.buffer, bytes2.byteOffset, bytes2.byteLength);
           __privateSet(this, _view, this.bytes.buffer?.detached ? new DataView(new ArrayBuffer(0)) : new DataView(
             this.bytes.buffer,
             this.bytes.byteOffset,
@@ -414,10 +414,10 @@
         exit() {
           __privateSet(this, _depth2, __privateGet(this, _depth2) - 1);
         }
-        writeBytes(bytes) {
-          __privateMethod(this, _Writer_instances, ensureCapacity_fn).call(this, bytes.length);
-          __privateGet(this, _buffer).set(bytes, __privateGet(this, _offset2));
-          __privateSet(this, _offset2, __privateGet(this, _offset2) + bytes.length);
+        writeBytes(bytes2) {
+          __privateMethod(this, _Writer_instances, ensureCapacity_fn).call(this, bytes2.length);
+          __privateGet(this, _buffer).set(bytes2, __privateGet(this, _offset2));
+          __privateSet(this, _offset2, __privateGet(this, _offset2) + bytes2.length);
         }
         writePadding(length) {
           const padding = paddingLength(length);
@@ -743,9 +743,9 @@
           assertLength(length, "opaque length");
         }
         _read(reader, path) {
-          const bytes = reader.readBytes(this.length, path);
+          const bytes2 = reader.readBytes(this.length, path);
           reader.skipPadding(this.length, path);
-          return bytes;
+          return bytes2;
         }
         _write(value, writer, path) {
           assertUint8Array(value, path);
@@ -810,9 +810,9 @@
               `${path}: string byte length ${length} exceeds maximum ${this.maxLength}`
             );
           }
-          const bytes = reader.readBytes(length, path);
+          const bytes2 = reader.readBytes(length, path);
           reader.skipPadding(length, path);
-          return bytes;
+          return bytes2;
         }
         _write(value, writer, path) {
           assertUint8Array(value, path);
@@ -1019,9 +1019,9 @@
               `${path}: opaque length ${length} exceeds maximum ${this.maxLength}`
             );
           }
-          const bytes = reader.readBytes(length, path);
+          const bytes2 = reader.readBytes(length, path);
           reader.skipPadding(length, path);
-          return bytes;
+          return bytes2;
         }
         _write(value, writer, path) {
           assertUint8Array(value, path);
@@ -1238,16 +1238,16 @@
       throw new Error("Invalid Hex string length.");
     }
     const resultLength = hexString.length / 2;
-    const bytes = new Uint8Array(resultLength);
+    const bytes2 = new Uint8Array(resultLength);
     for (let index = 0; index < resultLength; index++) {
       const highNibble = hexToDecimalLookupTable[hexString[index * 2]];
       const lowNibble = hexToDecimalLookupTable[hexString[index * 2 + 1]];
       if (highNibble === void 0 || lowNibble === void 0) {
         throw new Error(`Invalid Hex character encountered at position ${index * 2}`);
       }
-      bytes[index] = highNibble << 4 | lowNibble;
+      bytes2[index] = highNibble << 4 | lowNibble;
     }
-    return bytes;
+    return bytes2;
   }
   var objectToString, uint8ArrayStringified, arrayBufferStringified, cachedDecoders, cachedEncoder, byteToHexLookupTable, hexToDecimalLookupTable;
   var init_uint8array_extras = __esm({
@@ -1294,19 +1294,19 @@
     }
     const normalized = base64.includes("-") || base64.includes("_") ? base64.replace(/-/g, "+").replace(/_/g, "/") : base64;
     const binary = atob(normalized);
-    const bytes = new Uint8Array(binary.length);
+    const bytes2 = new Uint8Array(binary.length);
     for (let i = 0; i < binary.length; i += 1) {
-      bytes[i] = binary.charCodeAt(i);
+      bytes2[i] = binary.charCodeAt(i);
     }
-    return bytes;
+    return bytes2;
   }
-  function uint8ArrayToBase64(bytes) {
-    if (!(bytes instanceof Uint8Array)) {
-      throw new TypeError(`Expected \`Uint8Array\`, got \`${typeof bytes}\``);
+  function uint8ArrayToBase64(bytes2) {
+    if (!(bytes2 instanceof Uint8Array)) {
+      throw new TypeError(`Expected \`Uint8Array\`, got \`${typeof bytes2}\``);
     }
     let base64 = "";
-    for (let i = 0; i < bytes.length; i += ENCODE_CHUNK_SIZE) {
-      const chunk = bytes.subarray(i, i + ENCODE_CHUNK_SIZE);
+    for (let i = 0; i < bytes2.length; i += ENCODE_CHUNK_SIZE) {
+      const chunk = bytes2.subarray(i, i + ENCODE_CHUNK_SIZE);
       base64 += btoa(
         String.fromCharCode.apply(null, chunk)
       );
@@ -2448,10 +2448,10 @@
     checksum[1] = crc16 >> 8 & 255;
     return checksum;
   }
-  function packMuxedContract(contractId, id) {
+  function packMuxedContract(contractId2, id) {
     assertBigIntFits(id, false, 64, "MuxedContract.id");
     const raw = new Uint8Array(40);
-    raw.set(contractId, 0);
+    raw.set(contractId2, 0);
     new DataView(raw.buffer).setBigUint64(32, id);
     return raw;
   }
@@ -2887,23 +2887,23 @@
       case "opaque":
       case "varOpaque": {
         assertJsonType(json, "string", schema);
-        let bytes;
+        let bytes2;
         try {
-          bytes = hexToUint8Array(json);
+          bytes2 = hexToUint8Array(json);
         } catch {
           throw new XdrError(`${schema.name ?? s.kind}: expected a hex string`);
         }
-        if (s.kind === "opaque" && bytes.length !== s.length) {
+        if (s.kind === "opaque" && bytes2.length !== s.length) {
           throw new XdrError(
-            `${schema.name ?? "opaque"}: expected ${s.length} byte(s), got ${bytes.length}`
+            `${schema.name ?? "opaque"}: expected ${s.length} byte(s), got ${bytes2.length}`
           );
         }
-        if (s.kind === "varOpaque" && bytes.length > s.maxLength) {
+        if (s.kind === "varOpaque" && bytes2.length > s.maxLength) {
           throw new XdrError(
-            `${schema.name ?? "varOpaque"}: length ${bytes.length} exceeds max ${s.maxLength}`
+            `${schema.name ?? "varOpaque"}: length ${bytes2.length} exceeds max ${s.maxLength}`
           );
         }
-        return bytes;
+        return bytes2;
       }
       case "enum": {
         const e = s;
@@ -3061,8 +3061,8 @@
   function isPlainObject2(value) {
     return typeof value === "object" && value !== null && !Array.isArray(value) && !(value instanceof Uint8Array);
   }
-  function asDataView(bytes) {
-    return new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
+  function asDataView(bytes2) {
+    return new DataView(bytes2.buffer, bytes2.byteOffset, bytes2.byteLength);
   }
   function med25519ToStrkey(w) {
     assertBigIntFits(w.id, false, 64, "MuxedEd25519Account.id");
@@ -3098,15 +3098,15 @@
       payload: raw.subarray(36, 36 + asDataView(raw).getUint32(32))
     };
   }
-  function trimTrailingZeros(bytes, minLen) {
-    let end = bytes.length;
-    while (end > minLen && bytes[end - 1] === 0) end -= 1;
-    return end === bytes.length ? bytes : bytes.slice(0, end);
+  function trimTrailingZeros(bytes2, minLen) {
+    let end = bytes2.length;
+    while (end > minLen && bytes2[end - 1] === 0) end -= 1;
+    return end === bytes2.length ? bytes2 : bytes2.slice(0, end);
   }
-  function padRightZeros(bytes, length) {
-    if (bytes.length >= length) return bytes;
+  function padRightZeros(bytes2, length) {
+    if (bytes2.length >= length) return bytes2;
     const out = new Uint8Array(length);
-    out.set(bytes);
+    out.set(bytes2);
     return out;
   }
   function roundUp4(n) {
@@ -3367,13 +3367,13 @@
           if (typeof json !== "string") {
             throw new XdrError("AssetCode12: expected escaped-string JSON");
           }
-          const bytes = XdrString.fromJson(json).bytes;
-          if (bytes.length < 5) {
+          const bytes2 = XdrString.fromJson(json).bytes;
+          if (bytes2.length < 5) {
             throw new XdrError(
               "AssetCode12: code must be at least 5 bytes; use AssetCode4 for shorter codes"
             );
           }
-          return padRightZeros(bytes, 12);
+          return padRightZeros(bytes2, 12);
         }
       });
       OVERRIDES.set("AssetCode", {
@@ -3387,8 +3387,8 @@
           if (typeof json !== "string") {
             throw new XdrError("AssetCode: expected escaped-string JSON");
           }
-          const bytes = XdrString.fromJson(json).bytes;
-          return bytes.length <= 4 ? { type: 1, assetCode4: padRightZeros(bytes, 4) } : { type: 2, assetCode12: padRightZeros(bytes, 12) };
+          const bytes2 = XdrString.fromJson(json).bytes;
+          return bytes2.length <= 4 ? { type: 1, assetCode4: padRightZeros(bytes2, 4) } : { type: 2, assetCode12: padRightZeros(bytes2, 12) };
         }
       });
       OVERRIDES.set("Int128Parts", {
@@ -3487,14 +3487,14 @@
       );
     }
   }
-  function encodeBytes(bytes, format) {
+  function encodeBytes(bytes2, format) {
     switch (format) {
       case "raw":
-        return bytes;
+        return bytes2;
       case "hex":
-        return uint8ArrayToHex(bytes);
+        return uint8ArrayToHex(bytes2);
       case "base64":
-        return uint8ArrayToBase64(bytes);
+        return uint8ArrayToBase64(bytes2);
       default:
         throw new XdrError(`toXdr: unknown format "${String(format)}"`);
     }
@@ -3535,8 +3535,8 @@
           if (!ctor.schema) {
             throw new XdrError(`${ctor.name}: missing static schema`);
           }
-          const bytes = ctor.schema.encode(this.toXdrObject(), DEPTH_OPTIONS);
-          return encodeBytes(bytes, format);
+          const bytes2 = ctor.schema.encode(this.toXdrObject(), DEPTH_OPTIONS);
+          return encodeBytes(bytes2, format);
         }
         toXDR(format = "raw") {
           return encodeBytes(this.toXdr(), format);
@@ -3572,39 +3572,39 @@
         }
         static fromXdr(input, format) {
           assertXdrType(this, "fromXdr", true);
-          const bytes = decodeBytes(input, format);
-          return this.fromXdrObject(this.schema.decode(bytes, DEPTH_OPTIONS));
+          const bytes2 = decodeBytes(input, format);
+          return this.fromXdrObject(this.schema.decode(bytes2, DEPTH_OPTIONS));
         }
         /**
          * @deprecated Use {@link XdrValue.fromXdr} instead.
          * Deprecated in version v17.0.0
          */
         static fromXDR(input, format) {
-          const bytes = decodeBytes(input, format);
-          return this.fromXdrObject(this.schema.decode(bytes, DEPTH_OPTIONS));
+          const bytes2 = decodeBytes(input, format);
+          return this.fromXdrObject(this.schema.decode(bytes2, DEPTH_OPTIONS));
         }
         static validateXdr(input, format) {
           assertXdrType(this, "validateXdr");
-          let bytes;
+          let bytes2;
           try {
-            bytes = decodeBytes(input, format);
+            bytes2 = decodeBytes(input, format);
           } catch {
             return false;
           }
-          return this.schema.validateXdr(bytes, DEPTH_OPTIONS);
+          return this.schema.validateXdr(bytes2, DEPTH_OPTIONS);
         }
         /**
          * @deprecated Use {@link XdrValue.validateXdr} instead.
          * Deprecated in version v17.0.0
          */
         static validateXDR(input, format) {
-          let bytes;
+          let bytes2;
           try {
-            bytes = decodeBytes(input, format);
+            bytes2 = decodeBytes(input, format);
           } catch {
             return false;
           }
-          return this.schema.validateXdr(bytes, DEPTH_OPTIONS);
+          return this.schema.validateXdr(bytes2, DEPTH_OPTIONS);
         }
         static fromJson(json) {
           assertXdrType(this, "fromJson", true);
@@ -3620,9 +3620,9 @@
     if (encoding === "ascii") return stringToUint8Array(input);
     return decodeBytes(input, encoding);
   }
-  function encodeBytesOutput(bytes, encoding) {
-    if (encoding === "ascii") return uint8ArrayToString(bytes);
-    return encodeBytes(bytes, encoding);
+  function encodeBytesOutput(bytes2, encoding) {
+    if (encoding === "ascii") return uint8ArrayToString(bytes2);
+    return encodeBytes(bytes2, encoding);
   }
   var BytesValue;
   var init_bytes_value = __esm({
@@ -3635,18 +3635,18 @@
           super();
           __publicField(this, "value");
           const ctor = this.constructor;
-          let bytes = decodeBytesInput(value, ctor.encoding);
-          if (typeof value === "string" && ctor.padTo !== void 0 && bytes.length < ctor.padTo) {
+          let bytes2 = decodeBytesInput(value, ctor.encoding);
+          if (typeof value === "string" && ctor.padTo !== void 0 && bytes2.length < ctor.padTo) {
             const padded = new Uint8Array(ctor.padTo);
-            padded.set(bytes);
-            bytes = padded;
+            padded.set(bytes2);
+            bytes2 = padded;
           }
-          if (ctor.byteLength !== void 0 && bytes.length !== ctor.byteLength) {
+          if (ctor.byteLength !== void 0 && bytes2.length !== ctor.byteLength) {
             throw new XdrError(
-              `${ctor.name}: expected ${ctor.byteLength} byte(s), got ${bytes.length}`
+              `${ctor.name}: expected ${ctor.byteLength} byte(s), got ${bytes2.length}`
             );
           }
-          this.value = bytes;
+          this.value = bytes2;
         }
         /**
          * Render the bytes in the class's declared `encoding`.
@@ -8370,8 +8370,8 @@
         static scAddressTypeAccount(accountId) {
           return new ScAddressAccount(accountId);
         }
-        static scAddressTypeContract(contractId) {
-          return new ScAddressContract(contractId);
+        static scAddressTypeContract(contractId2) {
+          return new ScAddressContract(contractId2);
         }
         static scAddressTypeMuxedAccount(muxedAccount) {
           return new ScAddressMuxedAccount(muxedAccount);
@@ -8465,11 +8465,11 @@
         }
       };
       ScAddressContract = class extends ScAddressBase {
-        constructor(contractId) {
+        constructor(contractId2) {
           super();
           __publicField(this, "type", "scAddressTypeContract");
           __publicField(this, "contractId");
-          this.contractId = contractId;
+          this.contractId = contractId2;
         }
         get value() {
           return this.contractId;
@@ -9455,8 +9455,8 @@
         static scvError(error) {
           return new ScValError(error);
         }
-        static scvU32(u32) {
-          return new ScValU32(u32);
+        static scvU32(u322) {
+          return new ScValU32(u322);
         }
         static scvI32(i32) {
           return new ScValI32(i32);
@@ -9485,8 +9485,8 @@
         static scvI256(i256) {
           return new ScValI256(i256);
         }
-        static scvBytes(bytes) {
-          return new ScValBytes(bytes);
+        static scvBytes(bytes2) {
+          return new ScValBytes(bytes2);
         }
         static scvString(str) {
           return new ScValString(str);
@@ -9689,11 +9689,11 @@
         }
       };
       ScValU32 = class extends ScValBase {
-        constructor(u32) {
+        constructor(u322) {
           super();
           __publicField(this, "type", "scvU32");
           __publicField(this, "u32");
-          this.u32 = u32;
+          this.u32 = u322;
         }
         get value() {
           return this.u32;
@@ -9829,11 +9829,11 @@
         }
       };
       ScValBytes = class extends ScValBase {
-        constructor(bytes) {
+        constructor(bytes2) {
           super();
           __publicField(this, "type", "scvBytes");
           __publicField(this, "bytes");
-          this.bytes = bytes instanceof ScBytes ? bytes : new ScBytes(bytes);
+          this.bytes = bytes2 instanceof ScBytes ? bytes2 : new ScBytes(bytes2);
         }
         get value() {
           return this.bytes;
@@ -21411,8 +21411,8 @@
         static envelopeTypePoolRevokeOpId(revokeId) {
           return new HashIdPreimagePoolRevokeOpId(revokeId);
         }
-        static envelopeTypeContractId(contractId) {
-          return new HashIdPreimageContractIdArm(contractId);
+        static envelopeTypeContractId(contractId2) {
+          return new HashIdPreimageContractIdArm(contractId2);
         }
         static envelopeTypeSorobanAuthorization(sorobanAuthorization) {
           return new HashIdPreimageSorobanAuthorizationArm(sorobanAuthorization);
@@ -21532,11 +21532,11 @@
         }
       };
       HashIdPreimageContractIdArm = class extends HashIdPreimageBase {
-        constructor(contractId) {
+        constructor(contractId2) {
           super();
           __publicField(this, "type", "envelopeTypeContractId");
           __publicField(this, "contractId");
-          this.contractId = contractId;
+          this.contractId = contractId2;
         }
         get value() {
           return this.contractId;
@@ -33181,14 +33181,14 @@
       return value;
     }
     Shim.fromXdr = (input, format = "raw") => {
-      const bytes = decodeBytes(input, format);
-      if (bytes.length !== 8) {
+      const bytes2 = decodeBytes(input, format);
+      if (bytes2.length !== 8) {
         throw new XdrError(
-          `${name}.fromXdr: expected exactly 8 bytes, got ${bytes.length}`
+          `${name}.fromXdr: expected exactly 8 bytes, got ${bytes2.length}`
         );
       }
       let value = 0n;
-      for (const byte of bytes) {
+      for (const byte of bytes2) {
         value = (value << 8n) + BigInt(byte);
       }
       return signed ? BigInt.asIntN(bits, value) : BigInt.asUintN(bits, value);
@@ -33220,13 +33220,13 @@
       return value;
     }
     Shim.fromXdr = (input, format = "raw") => {
-      const bytes = decodeBytes(input, format);
-      if (bytes.length !== 4) {
+      const bytes2 = decodeBytes(input, format);
+      if (bytes2.length !== 4) {
         throw new XdrError(
-          `${name}.fromXdr: expected exactly 4 bytes, got ${bytes.length}`
+          `${name}.fromXdr: expected exactly 4 bytes, got ${bytes2.length}`
         );
       }
-      const value = bytes[0] << 24 | bytes[1] << 16 | bytes[2] << 8 | bytes[3];
+      const value = bytes2[0] << 24 | bytes2[1] << 16 | bytes2[2] << 8 | bytes2[3];
       return signed ? value : value >>> 0;
     };
     Shim.fromString = (s) => {
@@ -33261,10 +33261,10 @@
 
   // node_modules/@noble/hashes/_u64.js
   function setU64FromNum(view, byteOffset, n, isLE2) {
-    const h = fromNumH(n);
+    const h2 = fromNumH(n);
     const l = fromNumL(n);
-    view.setUint32(byteOffset, isLE2 ? l : h, isLE2);
-    view.setUint32(byteOffset + 4, isLE2 ? h : l, isLE2);
+    view.setUint32(byteOffset, isLE2 ? l : h2, isLE2);
+    view.setUint32(byteOffset + 4, isLE2 ? h2 : l, isLE2);
   }
   var fromNumH, fromNumL;
   var init_u64 = __esm({
@@ -33295,11 +33295,11 @@
       return value;
     if (length !== void 0)
       anumber(length, "length");
-    const bytes = isBytes(value);
+    const bytes2 = isBytes(value);
     const ofLen = length !== void 0 ? ` of length ${length}` : "";
-    const got = bytes ? `length=${value.length}` : `type=${typeof value}`;
+    const got = bytes2 ? `length=${value.length}` : `type=${typeof value}`;
     const message = atitle(title) + "expected Uint8Array" + ofLen + ", got " + got;
-    if (!bytes)
+    if (!bytes2)
       throw new TypeError(message);
     throw new RangeError(message);
   }
@@ -33352,11 +33352,11 @@
   }
   function _createHasher(hashCons, info) {
     const hashC = (msg, opts) => {
-      const h = hashCons(opts);
+      const h2 = hashCons(opts);
       try {
-        return h.update(msg).digest();
+        return h2.update(msg).digest();
       } catch (error) {
-        h.destroy();
+        h2.destroy();
         throw error;
       }
     };
@@ -33376,7 +33376,7 @@
 
   // node_modules/@noble/hashes/_md.js
   function _primeRoots(out, fn, check) {
-    let h = 0;
+    let h2 = 0;
     for (let p = 2, i = 0; i < out.length; p++) {
       let d = 2;
       while (p % d)
@@ -33384,10 +33384,10 @@
       if (d === p) {
         const w = fn(p) % 1 * 2 ** 32 | 0;
         out[i++] = w;
-        h = (h << 5) - h + w | 0;
+        h2 = (h2 << 5) - h2 + w | 0;
       }
     }
-    if (h !== check)
+    if (h2 !== check)
       throw new Error("invalid SHA2 constants");
     return out;
   }
@@ -33927,21 +33927,21 @@
       abytes2 = (value, length, title = "") => {
         if (isBytes2(value) && (length === void 0 || value.length === length))
           return value;
-        const bytes = isBytes2(value);
+        const bytes2 = isBytes2(value);
         const ofLen = length !== void 0 ? ` of length ${length}` : "";
-        const got = bytes ? `length=${value.length}` : `type=${typeof value}`;
+        const got = bytes2 ? `length=${value.length}` : `type=${typeof value}`;
         const message = (title ? `"${title}" ` : "") + "expected Uint8Array" + ofLen + ", got " + got;
-        if (!bytes)
+        if (!bytes2)
           throw new TypeError(message);
         throw new RangeError(message);
       };
       snapshotBytes = (value, title = "", length) => Uint8Array.from(abytes2(value, length, title));
       padh = (n, pad) => n.toString(16).padStart(pad, "0");
       hexes = /* @__PURE__ */ Array.from({ length: 256 }, (_, i) => padh(i, 2));
-      bytesToHex = (bytes) => {
+      bytesToHex = (bytes2) => {
         const batch = [];
         let hex = "";
-        for (const byte of abytes2(bytes)) {
+        for (const byte of abytes2(bytes2)) {
           batch.push(hexes[byte]);
           if (batch.length === 4096) {
             hex += batch.join("");
@@ -34070,8 +34070,8 @@
           return new _Point(p.x, p.y, 1n, modP(p.x * p.y));
         }
         /** RFC8032 5.1.3: Uint8Array to Point. */
-        static fromBytes(bytes, zip215 = false) {
-          const normed = snapshotBytes(bytes, "point", LEN);
+        static fromBytes(bytes2, zip215 = false) {
+          const normed = snapshotBytes(bytes2, "point", LEN);
           abool2(zip215, "zip215");
           const lastByte = normed[31];
           normed[31] = lastByte & ~128;
@@ -34458,8 +34458,8 @@
 
   // node_modules/@stellar/stellar-sdk/lib/esm/base/hashing.js
   function hash(data) {
-    const bytes = typeof data === "string" ? stringToUint8Array(data) : data;
-    return sha256(bytes);
+    const bytes2 = typeof data === "string" ? stringToUint8Array(data) : data;
+    return sha256(bytes2);
   }
   var init_hashing = __esm({
     "node_modules/@stellar/stellar-sdk/lib/esm/base/hashing.js"() {
@@ -36400,12 +36400,12 @@
           `Continued fraction approximation failed: missing fraction elements at indices ${i - 1} and/or ${i - 2}`
         );
       }
-      const h = a.times(prev1[0]).plus(prev2[0]);
+      const h2 = a.times(prev1[0]).plus(prev2[0]);
       const k = a.times(prev1[1]).plus(prev2[1]);
-      if (h.gt(MAX_INT) || k.gt(MAX_INT)) {
+      if (h2.gt(MAX_INT) || k.gt(MAX_INT)) {
         break;
       }
-      fractions.push([h, k]);
+      fractions.push([h2, k]);
       if (f.eq(0)) {
         break;
       }
@@ -37119,11 +37119,11 @@
       }
       throw buildHttpError(response, config2, errBody);
     }
-    const bytes = await readBodyBounded(response, maxContentLength);
+    const bytes2 = await readBodyBounded(response, maxContentLength);
     strictUtf8Decoder ?? (strictUtf8Decoder = new TextDecoder("utf-8", { fatal: true }));
     let text;
     try {
-      text = strictUtf8Decoder.decode(bytes);
+      text = strictUtf8Decoder.decode(bytes2);
     } catch (err) {
       throw new Error("Response body is not valid UTF-8", { cause: err });
     }
@@ -37356,9 +37356,9 @@
           }
         }
         forEach(fn) {
-          this.handlers.forEach((h) => {
-            if (h !== null) {
-              fn(h);
+          this.handlers.forEach((h2) => {
+            if (h2 !== null) {
+              fn(h2);
             }
           });
         }
@@ -39629,9 +39629,9 @@
                 })
               );
             case "muxedContract": {
-              const { contractId, id } = unpackMuxedContract(this._key);
+              const { contractId: contractId2, id } = unpackMuxedContract(this._key);
               return ScAddress.scAddressTypeMuxedContract(
-                new MuxedContract({ id, contractId: new ContractId(contractId) })
+                new MuxedContract({ id, contractId: new ContractId(contractId2) })
               );
             }
             default:
@@ -41703,17 +41703,17 @@
          * @param contractId - ID of the contract (ex.
          *     `CA3D5KRYM6CB7OWQ6TWYRR3Z4T7GNZLKERYNZGGA5SOAOPIFY6YQGAXE`).
          */
-        constructor(contractId) {
+        constructor(contractId2) {
           __publicField(this, "_id");
           try {
-            this._id = StrKey.decodeContract(contractId);
+            this._id = StrKey.decodeContract(contractId2);
           } catch {
-            if (StrKey.isValidMuxedContract(contractId)) {
+            if (StrKey.isValidMuxedContract(contractId2)) {
               throw new Error(
-                `Invalid contract ID: ${contractId} is a muxed contract address; use its base address (C...)`
+                `Invalid contract ID: ${contractId2} is a muxed contract address; use its base address (C...)`
               );
             }
-            throw new Error(`Invalid contract ID: ${contractId}`);
+            throw new Error(`Invalid contract ID: ${contractId2}`);
           }
         }
         /**
@@ -43092,7 +43092,7 @@
               "networkPassphrase must be set to add a SAC transfer operation"
             );
           }
-          const contractId = asset.contractId(this.networkPassphrase);
+          const contractId2 = asset.contractId(this.networkPassphrase);
           const functionName = "transfer";
           const args = [
             nativeToScVal(source, { type: "address" }),
@@ -43105,7 +43105,7 @@
             rootInvocation: new SorobanAuthorizedInvocation({
               function: SorobanAuthorizedFunction.sorobanAuthorizedFunctionTypeContractFn(
                 new InvokeContractArgs({
-                  contractAddress: Address.fromString(contractId).toScAddress(),
+                  contractAddress: Address.fromString(contractId2).toScAddress(),
                   functionName,
                   args
                 })
@@ -43117,7 +43117,7 @@
             readOnly: [
               LedgerKey.contractData(
                 new LedgerKeyContractData({
-                  contract: Address.fromString(contractId).toScAddress(),
+                  contract: Address.fromString(contractId2).toScAddress(),
                   key: ScVal.scvLedgerKeyContractInstance(),
                   durability: ContractDataDurability.persistent
                 })
@@ -43129,7 +43129,7 @@
             footprint.readWrite.push(
               LedgerKey.contractData(
                 new LedgerKeyContractData({
-                  contract: Address.fromString(contractId).toScAddress(),
+                  contract: Address.fromString(contractId2).toScAddress(),
                   key: ScVal.scvVec([
                     nativeToScVal("Balance", { type: "symbol" }),
                     nativeToScVal(destinationBaseAddress, { type: "address" })
@@ -43210,7 +43210,7 @@
             )
           });
           const operation = Operation2.invokeContractFunction({
-            contract: contractId,
+            contract: contractId2,
             function: functionName,
             args,
             auth: [auths]
@@ -44477,9 +44477,9 @@
     const read2 = (length) => {
       if (offset + length > buffer.byteLength)
         throw new Error("WASM read out of bounds");
-      const bytes = buffer.subarray(offset, offset + length);
+      const bytes2 = buffer.subarray(offset, offset + length);
       offset += length;
-      return bytes;
+      return bytes2;
     };
     function readVarUint32() {
       let value = 0;
@@ -47342,12 +47342,12 @@ ${JSON.stringify(sentTransaction)}`
           if (!options || !options.rpcUrl || !options.contractId) {
             throw new TypeError("options must contain rpcUrl and contractId");
           }
-          const { rpcUrl, contractId, allowHttp, headers } = options;
+          const { rpcUrl, contractId: contractId2, allowHttp, headers } = options;
           const server2 = options.server ?? new RpcServer(rpcUrl, {
             allowHttp,
             headers
           });
-          const instance = await server2.getContractInstance(contractId);
+          const instance = await server2.getContractInstance(contractId2);
           const executable = instance.executable;
           if (executable.type === "contractExecutableStellarAsset") {
             const { SAC_SPEC: SAC_SPEC2 } = await Promise.resolve().then(() => (init_sac_spec(), sac_spec_exports));
@@ -47788,19 +47788,19 @@ ${JSON.stringify(sentTransaction)}`
          * ```
          */
         async getAssetBalance(address, asset, networkPassphrase) {
-          let addr = address;
+          let addr2 = address;
           if (typeof address === "string") {
-            addr = address;
+            addr2 = address;
           } else if (address instanceof Address) {
-            addr = address.toString();
+            addr2 = address.toString();
           } else if (address instanceof Contract) {
-            addr = address.toString();
+            addr2 = address.toString();
           } else {
             throw new TypeError(`invalid address: ${address}`);
           }
-          if (StrKey.isValidEd25519PublicKey(addr)) {
+          if (StrKey.isValidEd25519PublicKey(addr2)) {
             const [tl, ll] = await Promise.all([
-              this.getTrustline(addr, asset),
+              this.getTrustline(addr2, asset),
               this.getLatestLedger()
             ]);
             return {
@@ -47818,10 +47818,10 @@ ${JSON.stringify(sentTransaction)}`
                 // AUTHORIZED_TO_MAINTAIN_LIABILITIES_FLAG (deprecated, will be removed in a future major release)
               }
             };
-          } else if (StrKey.isValidContract(addr)) {
-            return this.getSACBalance(addr, asset, networkPassphrase);
+          } else if (StrKey.isValidContract(addr2)) {
+            return this.getSACBalance(addr2, asset, networkPassphrase);
           }
-          assertNotMuxed(addr, "has no balance of its own; use its base address");
+          assertNotMuxed(addr2, "has no balance of its own; use its base address");
           throw new Error(`invalid address: ${address}`);
         }
         /**
@@ -47952,8 +47952,8 @@ ${JSON.stringify(sentTransaction)}`
          * console.log(instance.executable.type);
          * ```
          */
-        async getContractInstance(contractId) {
-          const contractLedgerKey = new Contract(contractId).getFootprint();
+        async getContractInstance(contractId2) {
+          const contractLedgerKey = new Contract(contractId2).getFootprint();
           const response = await this.getLedgerEntries(contractLedgerKey);
           if (!response.entries.length || !response.entries[0]?.val) {
             return Promise.reject({
@@ -48061,13 +48061,13 @@ ${JSON.stringify(sentTransaction)}`
          * });
          * ```
          */
-        async getContractWasmByContractId(contractId) {
-          const instance = await this.getContractInstance(contractId);
+        async getContractWasmByContractId(contractId2) {
+          const instance = await this.getContractInstance(contractId2);
           const executable = instance.executable;
           if (executable.type === "contractExecutableStellarAsset") {
             return Promise.reject({
               code: 400,
-              message: `Contract ${contractId} is a Stellar Asset Contract (SAC), which has no Wasm bytecode. Use contract.Client.from() to build a client from the built-in SAC spec instead.`
+              message: `Contract ${contractId2} is a Stellar Asset Contract (SAC), which has no Wasm bytecode. Use contract.Client.from() to build a client from the built-in SAC spec instead.`
             });
           }
           if (executable.type === "contractExecutableExternalRef") {
@@ -48183,11 +48183,11 @@ ${JSON.stringify(sentTransaction)}`
          * );
          * ```
          */
-        async queryContract(contractId, method, args = {}, networkPassphrase) {
+        async queryContract(contractId2, method, args = {}, networkPassphrase) {
           const passphrase = networkPassphrase ?? (await this.getNetwork()).passphrase;
           const { Client: Client2 } = await Promise.resolve().then(() => (init_client(), client_exports));
           const client = await Client2.from({
-            contractId,
+            contractId: contractId2,
             rpcUrl: this.serverURL.toString(),
             networkPassphrase: passphrase,
             server: this
@@ -48231,11 +48231,11 @@ ${JSON.stringify(sentTransaction)}`
          * // ]
          * ```
          */
-        async getContractMethods(contractId, networkPassphrase) {
+        async getContractMethods(contractId2, networkPassphrase) {
           const passphrase = networkPassphrase ?? (await this.getNetwork()).passphrase;
           const { Client: Client2 } = await Promise.resolve().then(() => (init_client(), client_exports));
           const client = await Client2.from({
-            contractId,
+            contractId: contractId2,
             rpcUrl: this.serverURL.toString(),
             networkPassphrase: passphrase,
             server: this
@@ -49522,11 +49522,11 @@ ${JSON.stringify(sentTransaction)}`
   init_strkey();
   init_scval();
   function extractEvent(event) {
-    const contractId = event.contractId;
+    const contractId2 = event.contractId;
     const body = event.body.value;
     return {
-      ...contractId !== null && contractId !== void 0 && {
-        contractId: StrKey.encodeContract(contractId.toBytes())
+      ...contractId2 !== null && contractId2 !== void 0 && {
+        contractId: StrKey.encodeContract(contractId2.toBytes())
       },
       type: event.type.name,
       topics: body.topics.map((t) => scValToNative(t)),
@@ -49606,22 +49606,44 @@ ${JSON.stringify(sentTransaction)}`
     { id: "mercimek", name: "Mercimek" }
   ];
   var CAP_BPS = 12e3;
+  var COLORS = { patates: "#86684a", sogan: "#94507f", domates: "#c4452d", nohut: "#d9bd62", mercimek: "#6f8a3c" };
+  var AGRO = {
+    patates: { yield: 3500, price: 9, cost: 25e3 },
+    sogan: { yield: 4e3, price: 8, cost: 26e3 },
+    domates: { yield: 8e3, price: 9, cost: 58e3 },
+    nohut: { yield: 250, price: 45, cost: 9e3 },
+    mercimek: { yield: 220, price: 50, cost: 8800 }
+  };
   var ERRORS = {
     1: "Kontrat zaten ba\u015Flat\u0131lm\u0131\u015F.",
     2: "Kontrat ba\u015Flat\u0131lmam\u0131\u015F.",
     3: "Bu \xFCr\xFCn i\xE7in talep tan\u0131ml\u0131 de\u011Fil.",
     4: "Kapasite doldu: bu \xFCr\xFCn i\xE7in s\u0131n\u0131r a\u015F\u0131l\u0131yor.",
     5: "Ge\xE7ersiz miktar.",
-    6: "Kay\u0131t bulunamad\u0131.",
+    6: "\xD6nce bu \xFCr\xFCn i\xE7in niyet kaydetmelisin.",
     7: "Bu kay\u0131t zaten kapat\u0131lm\u0131\u015F.",
-    8: "Bu \xFCr\xFCn i\xE7in zaten niyet kaydettin."
+    8: "Bu \xFCr\xFCn i\xE7in zaten niyet kaydettin.",
+    9: "Do\u011Frulama kodu parsel taahh\xFCd\xFCyle e\u015Fle\u015Fmiyor.",
+    10: "Teklif bulunamad\u0131.",
+    11: "Bu teklif kapanm\u0131\u015F.",
+    12: "Teklifte bu kadar d\xF6n\xFCm kalmad\u0131.",
+    13: "Niyetinde s\xF6zle\u015Fmeye ayr\u0131lmam\u0131\u015F bu kadar d\xF6n\xFCm yok.",
+    14: "S\xF6zle\u015Fme bu a\u015Famada de\u011Fil.",
+    15: "Kendi teklifini kabul edemezsin.",
+    16: "Bu i\u015Flem i\xE7in yetkin yok.",
+    17: "S\xF6zle\u015Fme bulunamad\u0131.",
+    18: "Bu teklifi zaten kabul ettin."
   };
   var $ = (id) => document.getElementById(id);
   var server = new rpc_exports.Server(RPC_URL);
   var contract;
+  var contractId;
   var readAccount;
   var wallet = null;
   var market = {};
+  var baseDeposit = 1e5;
+  var pool = 0;
+  var offers = [];
   var selected = "domates";
   var plannedArea = () => {
     const v = parseInt($("area").value, 10);
@@ -49629,7 +49651,24 @@ ${JSON.stringify(sentTransaction)}`
   };
   var sym = (s) => nativeToScVal(s, { type: "symbol" });
   var i128 = (n) => nativeToScVal(BigInt(n), { type: "i128" });
-  var xlm = (stroops) => (Number(stroops) / 1e7).toLocaleString("tr-TR", { maximumFractionDigits: 2 });
+  var u32 = (n) => nativeToScVal(Number(n), { type: "u32" });
+  var bytes = (u8) => nativeToScVal(u8, { type: "bytes" });
+  var addr = (a) => new Address(a).toScVal();
+  var xlm = (stroops) => (Number(stroops) / 1e7).toLocaleString("tr-TR", { maximumFractionDigits: 3 });
+  var short = (a) => a.slice(0, 5) + "\u2026" + a.slice(-5);
+  var cropName = (id) => (CROPS.find((c) => c.id === id) || { name: id }).name;
+  var pct = (r) => "%" + Math.round(r * 100);
+  function h(tag, props = {}, ...kids) {
+    const e = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === "class") e.className = v;
+      else if (k === "style") Object.assign(e.style, v);
+      else if (k.startsWith("on")) e.addEventListener(k.slice(2), v);
+      else e.setAttribute(k, v);
+    }
+    e.append(...kids.filter((x) => x !== null && x !== void 0 && x !== false));
+    return e;
+  }
   function explain(err) {
     const m = String(err && err.message ? err.message : err).match(/Error\(Contract, #(\d+)\)/);
     if (m && ERRORS[m[1]]) return ERRORS[m[1]];
@@ -49640,7 +49679,7 @@ ${JSON.stringify(sentTransaction)}`
     const tx = new TransactionBuilder(acc, { fee: BASE_FEE, networkPassphrase: Networks.TESTNET }).addOperation(contract.call(method, ...args)).setTimeout(30).build();
     const sim = await server.simulateTransaction(tx);
     if (rpc_exports.Api.isSimulationError(sim)) throw new Error(sim.error);
-    return scValToNative(sim.result.retval);
+    return sim.result && sim.result.retval ? scValToNative(sim.result.retval) : null;
   }
   async function send(method, ...args) {
     const acc = await server.getAccount(wallet);
@@ -49665,19 +49704,57 @@ ${JSON.stringify(sentTransaction)}`
     return { text: "Arz a\xE7\u0131\u011F\u0131 potansiyeli", cls: "low", icon: "\u25BC" };
   }
   var multiplier = (r) => 1 + Math.max(0, r - 0.75) * 4;
+  function bonusRate(fillBefore) {
+    if (fillBefore <= 0.85) return 0.5;
+    if (fillBefore >= 1) return 0;
+    return 0.5 * (1 - fillBefore) / 0.15;
+  }
+  function forecast(id, fill) {
+    const a = AGRO[id];
+    const idx = Math.max(30, Math.min(170, 100 - 100 * (fill - 1)));
+    const profit = 100 * (a.yield * a.price * idx / 100 - a.cost);
+    return { idx, profit };
+  }
   async function refreshMarket() {
-    const rows = await Promise.all(CROPS.map(async (c) => {
-      const [demand, supply, unit] = await Promise.all([
-        read("demand", sym(c.id), sym(REGION)),
-        read("supply", sym(c.id), sym(REGION)),
-        read("quote_deposit", sym(c.id), sym(REGION), i128(1))
-      ]);
-      return [c.id, { demand: Number(demand), supply: Number(supply), unit: Number(unit) }];
-    }));
+    const [rows, p] = await Promise.all([
+      Promise.all(CROPS.map(async (c) => {
+        const [demand, supply] = await Promise.all([read("demand", sym(c.id), sym(REGION)), read("supply", sym(c.id), sym(REGION))]);
+        return [c.id, { demand: Number(demand), supply: Number(supply) }];
+      })),
+      read("pool")
+    ]);
     market = Object.fromEntries(rows);
+    pool = Number(p);
+    renderPool();
     renderQuote();
   }
-  var COLORS = { patates: "#86684a", sogan: "#94507f", domates: "#c4452d", nohut: "#d9bd62", mercimek: "#6f8a3c" };
+  async function refreshOffers() {
+    const n = Number(await read("offer_count"));
+    const list = await Promise.all(Array.from({ length: n }, async (_, id) => {
+      const o = await read("get_offer", u32(id));
+      if (!o) return null;
+      const deal = wallet ? await read("get_deal", u32(id), addr(wallet)) : null;
+      return { id, buyer: o.buyer, crop: String(o.crop), price: Number(o.price), max: Number(o.max_area), left: Number(o.remaining), deal };
+    }));
+    offers = list.filter(Boolean);
+    renderOffers();
+    renderDeals();
+  }
+  var revealKey = (crop) => "cobweb:reveal:" + contractId + ":" + wallet + ":" + crop;
+  var myIntents = {};
+  async function refreshMine() {
+    myIntents = {};
+    if (wallet) {
+      await Promise.all(CROPS.map(async (c) => {
+        const it = await read("get_intent", addr(wallet), sym(c.id), sym(REGION));
+        if (it) myIntents[c.id] = it;
+      }));
+    }
+    renderMine();
+  }
+  function renderPool() {
+    $("pool").textContent = xlm(pool) + " XLM";
+  }
   function renderMarket() {
     const map = $("map");
     map.replaceChildren();
@@ -49689,18 +49766,18 @@ ${JSON.stringify(sentTransaction)}`
       const add = c.id === selected ? plannedArea() : 0;
       const ratio = m.demand ? (m.supply + add) / m.demand : 0;
       const st = status(ratio);
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "parcel" + (c.id === selected ? " sel" : "");
+      const b = h("button", {
+        type: "button",
+        class: "parcel" + (c.id === selected ? " sel" : ""),
+        "aria-pressed": String(c.id === selected),
+        "aria-label": c.name + ": doluluk y\xFCzde " + Math.round(ratio * 100) + ", " + st.text
+      });
       b.style.gridArea = c.id;
       b.style.setProperty("--crop", COLORS[c.id]);
-      b.setAttribute("aria-pressed", String(c.id === selected));
-      b.setAttribute("aria-label", c.name + ": doluluk y\xFCzde " + Math.round(ratio * 100) + ", " + st.text);
       const fillH = Math.min(ratioNow / capR, 1) * 100, dH = 100 / capR;
       const planH = Math.min(ratio / capR, 1) * 100;
       const mk = (cls) => {
-        const s = document.createElement("span");
-        s.className = cls;
+        const s = h("span", { class: cls });
         b.appendChild(s);
         return s;
       };
@@ -49714,12 +49791,7 @@ ${JSON.stringify(sentTransaction)}`
       over.style.bottom = dH + "%";
       over.style.height = Math.max(0, fillH - dH) + "%";
       mk("dline").style.bottom = dH + "%";
-      const tag = mk("tag");
-      const nm = document.createElement("b");
-      nm.textContent = c.name;
-      const pc = document.createElement("span");
-      pc.textContent = st.icon + " %" + Math.round(ratio * 100);
-      tag.append(nm, pc);
+      b.appendChild(h("span", { class: "tag" }, h("b", {}, c.name), h("span", {}, st.icon + " " + pct(ratio))));
       b.addEventListener("click", () => {
         selected = c.id;
         renderQuote();
@@ -49736,54 +49808,146 @@ ${JSON.stringify(sentTransaction)}`
     const add = plannedArea();
     const ratioNow = m.demand ? m.supply / m.demand : 0;
     const ratioAfter = m.demand ? (m.supply + add) / m.demand : 0, st = status(ratioAfter);
-    const pct = (r) => "%" + Math.round(r * 100);
     $("selName").textContent = crop.name;
     $("selStatus").textContent = st.icon + " " + st.text + ", doluluk " + (add ? pct(ratioNow) + " \u2192 " + pct(ratioAfter) : pct(ratioNow));
     $("selStatus").className = "selstatus " + st.cls;
     $("selMeta").textContent = m.supply + " d\xF6n\xFCm kay\u0131tl\u0131" + (add ? ", seninle " + (m.supply + add) : "") + ", talep " + m.demand + " d\xF6n\xFCm. Depozito \xE7arpan\u0131 " + multiplier(ratioAfter).toFixed(2).replace(".", ",") + "\xD7.";
+    const f = forecast(selected, ratioAfter);
+    const tl = Math.round(f.profit / 1e3) * 1e3;
+    $("forecast").textContent = "Tahmin modeli: fiyat endeksi " + Math.round(f.idx) + " (denge 100). 100 d\xF6n\xFCmde tahmini net k\xE2r " + (tl < 0 ? "\u2212" : "") + Math.abs(tl).toLocaleString("tr-TR") + " TL. Fiyat riski: " + (st.cls === "bad" ? "y\xFCksek" : "d\xFC\u015F\xFCk") + ".";
     renderMarket();
     const area = parseInt($("area").value, 10);
     const room = Math.floor(m.demand * CAP_BPS / 1e4) - m.supply;
     $("room").textContent = "Kapasitede " + Math.max(0, room) + " d\xF6n\xFCm yer var." + (area > room ? " Bu miktar s\u0131n\u0131r\u0131 a\u015F\u0131yor, kontrat reddeder." : "");
     if (!(area > 0)) {
       $("quote").textContent = "\u2014";
+      $("split").textContent = "";
       return;
     }
     try {
-      const q = await read("quote_deposit", sym(selected), sym(REGION), i128(area));
+      const q = Number(await read("quote_deposit", sym(selected), sym(REGION), i128(area)));
       if (seq !== quoteSeq) return;
-      $("quote").textContent = xlm(q) + " XLM depozito yat\u0131r\u0131rs\u0131n";
+      const back = area * baseDeposit, premium = q - back;
+      const bonus = Math.min(pool, area * baseDeposit * bonusRate(ratioNow));
+      $("quote").textContent = xlm(q) + " XLM teminat yat\u0131r\u0131rs\u0131n";
+      $("split").textContent = (premium > 0 ? xlm(back) + " XLM hasatta geri d\xF6ner. " + xlm(premium) + " XLM kalabal\u0131k pay\u0131d\u0131r, iade edilmez, Denge havuzuna gider. " : "Tamam\u0131 hasat do\u011Frulan\u0131nca geri d\xF6ner. ") + (bonus > 0 ? "Arz a\xE7\u0131\u011F\u0131n\u0131 kapatt\u0131\u011F\u0131n i\xE7in en \xE7ok " + xlm(bonus) + " XLM Denge Primi alabilirsin." : "Bu \xFCr\xFCn dolu oldu\u011Fu i\xE7in prim hakk\u0131 yok.");
       $("go").disabled = !wallet;
     } catch (e) {
       if (seq === quoteSeq) $("quote").textContent = explain(e);
     }
   }
-  async function refreshMine() {
+  function steps(deal) {
+    const labels = ["Kabul: %20", "Ekim do\u011Fruland\u0131: %40", "Teslim: %100"];
+    if (deal.stage === 3) return h("div", { class: "steps failed" }, h("span", {}, "Ba\u015Far\u0131s\u0131z: \xF6denmemi\u015F k\u0131s\u0131m al\u0131c\u0131ya d\xF6nd\xFC"));
+    return h("div", { class: "steps" }, ...labels.map((l, i) => h("span", { class: i <= deal.stage ? "done" : "" }, l)));
+  }
+  function copyBtn(text, label) {
+    const b = h("button", { type: "button", class: "btn ghost small" }, label);
+    b.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        b.textContent = "Kopyaland\u0131";
+      } catch {
+        window.prompt("Komut:", text);
+      }
+      setTimeout(() => {
+        b.textContent = label;
+      }, 1800);
+    });
+    return b;
+  }
+  function renderOffers() {
+    const box = $("offers");
+    box.replaceChildren();
+    if (!offers.length) {
+      box.textContent = "Hen\xFCz al\u0131m teklifi yok.";
+      return;
+    }
+    for (const o of offers) {
+      const c = CROPS.find((x) => x.id === o.crop);
+      const el = h("div", { class: "offer", style: { borderRightColor: COLORS[o.crop] || "#17222a" } });
+      el.append(
+        h("b", {}, (c ? c.name : o.crop) + ": " + o.left + " / " + o.max + " d\xF6n\xFCm a\xE7\u0131k"),
+        h("div", { class: "muted" }, xlm(o.price) + " XLM / d\xF6n\xFCm \xB7 al\u0131c\u0131 " + short(o.buyer) + " \xB7 kilitli tutar " + xlm(o.price * o.left) + " XLM")
+      );
+      if (o.deal) {
+        el.append(h("div", { class: "muted" }, "Bu teklifte " + o.deal.area + " d\xF6n\xFCml\xFCk s\xF6zle\u015Fmen var."), steps(o.deal));
+      } else if (o.left > 0) {
+        const mine = myIntents[o.crop];
+        const free = mine && !mine.settled ? Number(mine.area) - Number(mine.contracted) : 0;
+        const inp = h("input", { type: "number", min: "1", step: "1", value: String(Math.min(free || 1, o.left)), "aria-label": "S\xF6zle\u015Fmeye ayr\u0131lacak d\xF6n\xFCm" });
+        const btn = h("button", { type: "button", class: "btn small" }, "Kabul et");
+        btn.disabled = !wallet || !free;
+        btn.addEventListener("click", () => accept(o, parseInt(inp.value, 10), btn));
+        el.append(h("div", { class: "row" }, inp, " d\xF6n\xFCm ", btn));
+        el.append(h("div", { class: "muted" }, !wallet ? "Kabul i\xE7in c\xFCzdan ba\u011Fla." : !mine ? "\xD6nce " + cropName(o.crop) + " i\xE7in niyet kaydet." : free ? "Niyetinde s\xF6zle\u015Fmeye ayr\u0131lmam\u0131\u015F " + free + " d\xF6n\xFCm var. Kabulde tutar\u0131n %20'si hemen c\xFCzdan\u0131na ge\xE7er." : "Niyetinin tamam\u0131 s\xF6zle\u015Fmeye ayr\u0131lm\u0131\u015F ya da kapanm\u0131\u015F."));
+      }
+      box.appendChild(el);
+    }
+  }
+  function renderDeals() {
+    const box = $("deals");
+    box.replaceChildren();
+    const mine = offers.filter((o) => o.deal);
+    if (!wallet) {
+      box.textContent = "C\xFCzdan ba\u011Fl\u0131 de\u011Fil.";
+      return;
+    }
+    if (!mine.length) {
+      box.textContent = "Hen\xFCz s\xF6zle\u015Fmen yok.";
+      return;
+    }
+    for (const o of mine) {
+      const d = o.deal, total = Number(d.locked), got = Number(d.released);
+      const el = h(
+        "div",
+        { class: "mine" },
+        h("b", {}, cropName(o.crop) + " \xB7 teklif " + o.id + ": " + d.area + " d\xF6n\xFCm"),
+        h("div", { class: "muted" }, "Toplam " + xlm(total) + " XLM, \u015Fimdiye kadar \xF6denen " + xlm(got) + " XLM"),
+        steps(d)
+      );
+      if (d.stage === 0) el.append(copyBtn(`node scripts/oracle.mjs plant ${o.id} ${wallet}`, "Oracle komutunu kopyala: ekim do\u011Frula"));
+      if (d.stage === 1) el.append(copyBtn(`node scripts/oracle.mjs deliver ${o.id} ${wallet}`, "Oracle komutunu kopyala: teslim do\u011Frula"));
+      box.appendChild(el);
+    }
+  }
+  function renderMine() {
     const box = $("mine");
     box.replaceChildren();
     if (!wallet) {
       box.textContent = "C\xFCzdan ba\u011Fl\u0131 de\u011Fil.";
       return;
     }
-    let any = false;
-    for (const c of CROPS) {
-      const it = await read("get_intent", new Address(wallet).toScVal(), sym(c.id), sym(REGION));
-      if (!it) continue;
-      any = true;
-      const li = document.createElement("div");
-      li.className = "mine";
-      li.textContent = `${c.name}: ${it.area} d\xF6n\xFCm \xB7 depozito ${xlm(it.deposit)} XLM \xB7 ` + (it.settled ? "kapat\u0131ld\u0131" : "hasat onay\u0131 bekliyor");
-      box.appendChild(li);
+    const ids = Object.keys(myIntents);
+    if (!ids.length) {
+      box.textContent = "Hen\xFCz niyet kayd\u0131n yok.";
+      return;
     }
-    if (!any) box.textContent = "Hen\xFCz niyet kayd\u0131n yok.";
+    for (const id of ids) {
+      const it = myIntents[id];
+      const el = h(
+        "div",
+        { class: "mine" },
+        h("b", {}, cropName(id) + ": " + it.area + " d\xF6n\xFCm"),
+        h("div", { class: "muted" }, "Teminat " + xlm(it.deposit) + " XLM (geri d\xF6nen " + xlm(it.deposit - it.premium) + ", kalabal\u0131k pay\u0131 " + xlm(it.premium) + ") \xB7 " + (it.settled ? "kapat\u0131ld\u0131" : "hasat onay\u0131 bekliyor") + (Number(it.contracted) ? " \xB7 " + it.contracted + " d\xF6n\xFCm s\xF6zle\u015Fmeli" : "")),
+        h("div", { class: "muted" }, "Parsel taahh\xFCd\xFC: " + [...it.commit].slice(0, 4).map((x) => x.toString(16).padStart(2, "0")).join("") + "\u2026")
+      );
+      const rev = localStorage.getItem(revealKey(id));
+      if (!it.settled) {
+        if (rev) el.append(copyBtn(`node scripts/oracle.mjs harvest ${wallet} ${id} ${rev}`, "Oracle komutunu kopyala: hasat do\u011Frula"));
+        else el.append(h("div", { class: "muted" }, "A\xE7\u0131l\u0131\u015F kodu bu taray\u0131c\u0131da yok; parsel bilgisini yaln\u0131zca sen bilirsin."));
+      }
+      box.appendChild(el);
+    }
   }
-  function note(msg, kind = "") {
-    const n = $("msg");
+  function note(msg, kind = "", id = "msg") {
+    const n = $(id);
     n.className = "msg " + kind;
     n.replaceChildren();
     if (typeof msg === "string") n.textContent = msg;
     else n.appendChild(msg);
   }
+  var txLink = (hash2, text) => h("a", { href: EXPLORER + "/tx/" + hash2, target: "_blank", rel: "noopener" }, "\u0130\u015Flemi stellar.expert'te g\xF6r");
   async function connect() {
     try {
       const conn = await freighter.isConnected();
@@ -49809,11 +49973,12 @@ ${JSON.stringify(sentTransaction)}`
   }
   async function setWallet(address) {
     wallet = address;
-    $("wallet").textContent = wallet.slice(0, 6) + "\u2026" + wallet.slice(-6);
+    $("wallet").textContent = short(wallet);
     $("connect").textContent = "Ba\u011Fland\u0131";
     $("connect").disabled = true;
     await refreshBalance();
     await refreshMine();
+    await refreshOffers();
     renderQuote();
   }
   async function autoConnect() {
@@ -49844,45 +50009,104 @@ ${JSON.stringify(sentTransaction)}`
       $("balance").textContent = "";
     }
   }
+  var toHex = (u8) => [...u8].map((x) => x.toString(16).padStart(2, "0")).join("");
   async function declare() {
     const area = parseInt($("area").value, 10);
+    const parcel = $("parcel").value.trim();
+    if (!parcel) {
+      note("Parsel bilgisini yaz (ada/parsel no). Zincire yaln\u0131zca \xF6zeti (hash) gider.", "err");
+      return;
+    }
     $("go").disabled = true;
     note("Freighter'da imzalaman\u0131 bekliyorum\u2026");
     try {
-      const out = await send("declare_intent", new Address(wallet).toScVal(), sym(selected), sym(REGION), i128(area));
-      const a = document.createElement("a");
-      a.href = EXPLORER + "/tx/" + out.hash;
-      a.target = "_blank";
-      a.rel = "noopener";
-      a.textContent = "\u0130\u015Flemi stellar.expert'te g\xF6r";
-      const wrap = document.createElement("span");
-      wrap.append("Niyet kaydedildi, " + xlm(out.value) + " XLM depozito yat\u0131r\u0131ld\u0131. ", a);
-      note(wrap, "ok");
+      const reveal = new Uint8Array([...crypto.getRandomValues(new Uint8Array(16)), ...new TextEncoder().encode(parcel)]);
+      const commit = new Uint8Array(await crypto.subtle.digest("SHA-256", reveal));
+      const out = await send("declare_intent", addr(wallet), sym(selected), sym(REGION), i128(area), bytes(commit));
+      localStorage.setItem(revealKey(selected), toHex(reveal));
+      note(h("span", {}, "Niyet kaydedildi, " + xlm(out.value) + " XLM teminat yat\u0131r\u0131ld\u0131. Parselin zincirde yaln\u0131zca \xF6zet olarak duruyor. ", txLink(out.hash)), "ok");
       await refreshMarket();
       await refreshMine();
+      await refreshOffers();
       await refreshBalance();
     } catch (e) {
       note(explain(e), "err");
     }
     $("go").disabled = !wallet;
   }
+  async function accept(o, area, btn) {
+    if (!(area > 0)) {
+      note("D\xF6n\xFCm miktar\u0131n\u0131 yaz.", "err", "omsg");
+      return;
+    }
+    btn.disabled = true;
+    note("Freighter'da imzalaman\u0131 bekliyorum\u2026", "", "omsg");
+    try {
+      const out = await send("accept_offer", addr(wallet), u32(o.id), i128(area));
+      note(h("span", {}, "Teklif kabul edildi. \u0130lk \xF6deme olarak " + xlm(out.value) + " XLM c\xFCzdan\u0131na ge\xE7ti. ", txLink(out.hash)), "ok", "omsg");
+      await refreshOffers();
+      await refreshMine();
+      await refreshBalance();
+    } catch (e) {
+      note(explain(e), "err", "omsg");
+      btn.disabled = false;
+    }
+  }
+  async function createOffer(ev) {
+    ev.preventDefault();
+    if (!wallet) {
+      note("Teklif a\xE7mak i\xE7in c\xFCzdan ba\u011Fla.", "err", "bmsg");
+      return;
+    }
+    const crop = $("bcrop").value, area = parseInt($("barea").value, 10), price = Math.round(parseFloat($("bprice").value) * 1e7);
+    if (!(area > 0) || !(price > 0)) {
+      note("D\xF6n\xFCm ve fiyat gir.", "err", "bmsg");
+      return;
+    }
+    note("Freighter'da imzalaman\u0131 bekliyorum\u2026", "", "bmsg");
+    try {
+      const out = await send("create_offer", addr(wallet), sym(crop), sym(REGION), i128(price), i128(area));
+      note(h("span", {}, "Teklif " + out.value + " a\xE7\u0131ld\u0131, " + xlm(price * area) + " XLM kontrata kilitlendi. ", txLink(out.hash)), "ok", "bmsg");
+      await refreshOffers();
+      await refreshBalance();
+    } catch (e) {
+      note(explain(e), "err", "bmsg");
+    }
+  }
+  function updateBuyerTotal() {
+    const a = parseInt($("barea").value, 10), p = parseFloat($("bprice").value);
+    $("btotal").textContent = a > 0 && p > 0 ? "Kilitlenecek tutar: " + (a * p).toLocaleString("tr-TR", { maximumFractionDigits: 3 }) + " XLM" : "";
+  }
   async function boot() {
     const cfg = await (await fetch("config.json")).json();
-    contract = new Contract(cfg.contractId);
+    contractId = cfg.contractId;
+    contract = new Contract(contractId);
     readAccount = cfg.readAccount;
-    $("cid").textContent = cfg.contractId;
-    $("cid").href = EXPLORER + "/contract/" + cfg.contractId;
+    $("cid").textContent = contractId;
+    $("cid").href = EXPLORER + "/contract/" + contractId;
+    $("oracleAddr").textContent = cfg.oracle ? short(cfg.oracle) : "tan\u0131ms\u0131z";
+    $("bcrop").replaceChildren(...CROPS.map((c) => h("option", { value: c.id }, c.name)));
     $("connect").addEventListener("click", connect);
     $("go").addEventListener("click", declare);
     $("area").addEventListener("input", renderQuote);
+    $("buyer").addEventListener("submit", createOffer);
+    for (const id of ["barea", "bprice"]) $(id).addEventListener("input", updateBuyerTotal);
+    updateBuyerTotal();
+    try {
+      baseDeposit = Number(await read("base_deposit"));
+    } catch {
+    }
     try {
       await refreshMarket();
+      await refreshOffers();
     } catch (e) {
       note("Piyasa verisi okunamad\u0131: " + explain(e), "err");
     }
     autoConnect();
-    setInterval(() => refreshMarket().catch(() => {
-    }), 15e3);
+    setInterval(() => {
+      refreshMarket().then(refreshOffers).catch(() => {
+      });
+    }, 2e4);
   }
   boot();
 })();

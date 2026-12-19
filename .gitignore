@@ -4,3 +4,4 @@ node_modules/
 .env
 .env.*
 test_snapshots/
+scripts/out/

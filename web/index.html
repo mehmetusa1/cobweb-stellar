@@ -62,8 +62,10 @@
   .muted { color:var(--ink2); font-size:15px; }
 
   /* Tarla haritası */
+  .mapwrap { position:sticky; top:16px; align-self:start; }
+  @media (max-width:900px) { .mapwrap { position:static; } }
   .mapwrap figcaption { text-align:right; margin-top:12px; font-size:14.5px; color:var(--ink2); }
-  .map { display:grid; gap:7px; aspect-ratio:1/1; position:sticky; top:16px; padding:7px; border:2px solid var(--ink); background:
+  .map { display:grid; gap:7px; aspect-ratio:1/1; padding:7px; border:2px solid var(--ink); background:
       linear-gradient(rgba(23,34,42,.06) 1px, transparent 1px) 0 0/40px 40px,
       linear-gradient(90deg, rgba(23,34,42,.06) 1px, transparent 1px) 0 0/40px 40px, #dfe3dc;
     grid-template-columns:1.25fr 1fr 1fr; grid-template-rows:1fr 1fr 0.9fr;
@@ -84,6 +86,27 @@
   @media (prefers-reduced-motion:reduce) { .parcel .fill { transition:none; } }
 
 
+  .btn.small { font-size:16px; padding:7px 14px; margin-top:8px; }
+  .sec { margin-top:34px; border-top:2px solid var(--ink); padding-top:14px; }
+  .sec h2 { margin:0 0 6px; font-family:var(--display); font-variation-settings:"wght" 700,"wdth" 75; font-size:30px; line-height:1.1; }
+  .sec p { margin:0 0 10px; }
+  .bignum { font-family:var(--display); font-variation-settings:"wght" 700,"wdth" 80; font-size:44px; line-height:1.1; }
+  #forecast { margin:0 0 18px; font-size:15.5px; color:var(--ink2); }
+  #split { margin:6px 0 0; font-size:15px; color:var(--ink2); }
+  .field input[type=text] { display:block; margin:6px 0 0 auto; width:100%; max-width:340px; font:inherit; font-size:18px; text-align:right; padding:6px 10px;
+    border:2px solid var(--ink); border-radius:2px; background:#f6f8f4; color:var(--ink); }
+  .field .gap { margin-top:16px; }
+  .offer { padding:10px 14px 10px 0; margin:10px 0; border-right:10px solid var(--ink); }
+  .offer .row { display:flex; justify-content:flex-end; align-items:center; gap:8px; flex-wrap:wrap; margin-top:6px; }
+  .offer input[type=number], .buyerform input, .buyerform select { font:inherit; font-size:17px; width:100px; text-align:right; padding:4px 8px;
+    border:2px solid var(--ink); border-radius:2px; background:#f6f8f4; color:var(--ink); }
+  .buyerform select { width:auto; } .buyerform label { display:block; margin-top:8px; font-size:15px; color:var(--ink2); }
+  details.buyerbox { margin-top:14px; } details.buyerbox summary { cursor:pointer; font-family:var(--display); font-variation-settings:"wght" 600,"wdth" 85; font-size:19px; }
+  .steps { display:flex; justify-content:flex-end; gap:0; margin:8px 0 2px; flex-wrap:wrap; }
+  .steps span { font-size:13.5px; padding:4px 10px; border:2px solid var(--ink); margin-left:-2px; background:transparent; color:var(--ink2); }
+  .steps span.done { background:var(--ink); color:var(--paper); }
+  .steps.failed span { border-color:var(--bad); color:var(--bad); font-weight:700; }
+  code.cmd { background:rgba(23,34,42,.1); padding:1px 6px; border-radius:2px; font-size:13.5px; word-break:break-all; }
   .navbtn { display:inline-block; font-family:var(--display); font-variation-settings:"wght" 600,"wdth" 85; font-size:17px; line-height:1;
     padding:9px 18px; margin:0 0 0 22px; border:2px solid var(--ink); border-radius:2px; background:var(--ink); color:var(--paper); text-decoration:none; }
   .navbtn:hover { background:#2a3a45; }
@@ -118,25 +141,61 @@
         <h2 class="selname" id="selName">Patates</h2>
         <p class="selstatus" id="selStatus"></p>
         <p class="selmeta" id="selMeta"></p>
+        <p id="forecast"></p>
       </section>
 
       <div class="field">
         <label for="area">Kaç dönüm ekeceksin?</label>
         <input id="area" type="number" min="1" step="1" value="50">
+        <label for="parcel" class="gap">Parsel bilgisi (ada/parsel no). Zincire yalnızca özeti gider.</label>
+        <input id="parcel" type="text" value="Ada 112, Parsel 7" autocomplete="off" maxlength="60">
         <p id="quote">—</p>
+        <p id="split"></p>
         <p id="room"></p>
         <button id="go" class="btn" disabled>Niyeti kaydet</button>
         <p class="msg" id="msg"></p>
       </div>
 
-      <section class="ledger">
+      <section class="sec" aria-live="polite">
+        <h2>Denge havuzu</h2>
+        <div class="bignum" id="pool">—</div>
+        <p class="muted">Kalabalık ürüne ekenlerin iade edilmeyen payı burada birikir. Arz açığı olan ürüne geçen çiftçi, hasadı doğrulanınca bu havuzdan prim alır.</p>
+      </section>
+
+      <section class="sec">
+        <h2>Sözleşmeli alım teklifleri</h2>
+        <p class="muted">Alıcı parayı kontrata kilitler. Çiftçi kabul edince %20 hemen, ekim doğrulanınca %20, teslimde kalan %60 ödenir.</p>
+        <div id="offers" class="muted">Yükleniyor…</div>
+        <p class="msg" id="omsg"></p>
+        <details class="buyerbox">
+          <summary>Alıcıysan teklif aç</summary>
+          <form id="buyer" class="buyerform">
+            <label for="bcrop">Ürün</label><select id="bcrop"></select>
+            <label for="barea">Kaç dönüm alacaksın?</label><input id="barea" type="number" min="1" step="1" value="100">
+            <label for="bprice">Dönüm başına fiyat (XLM)</label><input id="bprice" type="number" min="0.01" step="0.01" value="1">
+            <p class="muted" id="btotal"></p>
+            <button class="btn small" type="submit">Teklifi aç ve parayı kilitle</button>
+            <p class="msg" id="bmsg"></p>
+          </form>
+        </details>
+      </section>
+
+      <section class="sec ledger">
         <h2>Kayıtlarım</h2>
         <div id="mine" class="muted">Cüzdan bağlı değil.</div>
+      </section>
+
+      <section class="sec ledger">
+        <h2>Sözleşmelerim</h2>
+        <div id="deals" class="muted">Cüzdan bağlı değil.</div>
       </section>
     </div>
   </div>
 
-  <footer>Kontrat: <a id="cid" target="_blank" rel="noopener"></a><br>Talep ve hasat onayı şimdilik admin girdisi. Zincirdeki işlem argümanları herkese açık, bireysel gizlilik yok.</footer>
+  <footer>Kontrat: <a id="cid" target="_blank" rel="noopener"></a><br>
+    Oracle: <span id="oracleAddr"></span>. Talep ve doğrulama şimdilik bir betikle simüle ediliyor; gerçekte uydu (NDVI), ÇKS veya kooperatif verisi olmalı.<br>
+    Ürün, bölge ve dönüm zincirde herkese açık (toplam doluluk bunlardan hesaplanıyor). Gizlenen yalnızca parsel bilgisi: zincirde <code class="cmd">sha256(tuz ‖ parsel)</code> durur, açılışı hasat doğrulamasında yapılır. Bu sıfır bilgi ispatı değildir.<br>
+    Tahmin modeli örnek parametrelerle çalışan basit bir fiyat modelidir (yapay zekâ değildir).</footer>
 </div>
 <script src="dist/app.js"></script>
 </body>
