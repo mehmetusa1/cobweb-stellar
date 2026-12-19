@@ -351,6 +351,27 @@ fn accept_checks_intent_role_and_room() {
 }
 
 #[test]
+fn deals_per_intent_are_capped_so_slash_stays_cheap() {
+    let c = setup();
+    let nohut = symbol_short!("nohut");
+    let buyer = funded(&c, 10_000_000);
+    let farmer = funded(&c, 10_000_000);
+    declare(&c, &farmer, &nohut, 300, 1);
+    for _ in 0..MAX_DEALS {
+        let id = open_offer(&c, &buyer, 10);
+        c.client.accept_offer(&farmer, &id, &10);
+    }
+    let id = open_offer(&c, &buyer, 10);
+    assert_eq!(
+        c.client.try_accept_offer(&farmer, &id, &10),
+        Err(Ok(Error::TooManyDeals))
+    );
+    // sinira ragmen slash tum sozlesmeleri kapatir
+    c.client.slash(&farmer, &nohut, &region());
+    assert_eq!(c.client.get_deal(&0, &farmer).unwrap().stage, 3);
+}
+
+#[test]
 fn slash_returns_unreleased_escrow_to_buyer() {
     let c = setup();
     let buyer = funded(&c, 100_000);

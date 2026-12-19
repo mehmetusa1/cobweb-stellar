@@ -48,6 +48,7 @@ pub enum Error {
     Unauthorized = 16,
     NoDeal = 17,
     AlreadyDeal = 18,
+    TooManyDeals = 19,
 }
 
 #[contracttype]
@@ -123,6 +124,8 @@ const BONUS_MAX_BPS: i128 = 5_000;
 /// Alim sozlesmesi: kabulde %20, ekim dogrulamasinda toplam %40, teslimde %100.
 const STAGE0_BPS: i128 = 2_000;
 const STAGE1_BPS: i128 = 4_000;
+/// Bir niyete bagli en fazla sozlesme (slash dongusunun gaz sinirini asmamasi icin).
+const MAX_DEALS: u32 = 8;
 
 /// Doluluk (bps) -> depozito carpani (bps). %75'e kadar 1x, %100'de 2x, %130'da 3.2x.
 fn multiplier_bps(ratio_bps: i128) -> i128 {
@@ -561,6 +564,9 @@ impl CobwebContract {
             Self::open_intent(&env, &farmer, &offer.crop, &offer.region)?;
         if intent.area - intent.contracted < area {
             return Err(Error::NotEnoughIntent);
+        }
+        if intent.deals.len() >= MAX_DEALS {
+            return Err(Error::TooManyDeals);
         }
         let locked = offer.price * area;
         let first = locked * STAGE0_BPS / BPS;
