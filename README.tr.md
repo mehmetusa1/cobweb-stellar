@@ -79,4 +79,3 @@ node scripts/oracle.mjs status --region=ege   # bölge: konya (varsayılan) | cu
 2. Passkey akıllı cüzdan ve SEP-24 ile TL giriş/çıkış (çiftçi seed phrase görmeden).
 3. Gelecek hasat hakkını Stellar varlığı olarak temsil etmek ve SDEX'te nakde çevirmek.
 4. Sıfır bilgi veya zincir dışı toplayıcı ile ürün/dönüm gizliliği.
-5. Hackathon: Stellar Hacks: Full Orbit, son tarih 29 Aralık 2026.

@@ -79,4 +79,3 @@ node scripts/oracle.mjs status --region=ege   # region: konya (default) | cukuro
 2. Passkey smart wallets and SEP-24 for TRY in and out, so farmers never see a seed phrase.
 3. Represent the future harvest as a Stellar asset and let farmers turn part of it into cash on the SDEX.
 4. Zero-knowledge or an off-chain aggregator for crop and area privacy.
-5. Hackathon: Stellar Hacks: Full Orbit, deadline 29 December 2026.
